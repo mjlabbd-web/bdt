@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --coral-start: #ff5248;
+    --coral-mid: #f93b57;
+    --coral-end: #f22c64;
+    --surface-bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --lavender-soft: #f6f7fc;
+  }
+
+  html,
+  body {
+    font-family: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f5f6fa;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.coral-gradient {
+  background: linear-gradient(135deg, #ff5449 0%, #f93b57 52%, #f12d64 100%);
+}
+
+.coral-gradient-soft {
+  background: linear-gradient(90deg, #ff7d6b 0%, #fa4b5a 55%, #f53463 100%);
+}
+
+.coral-banner-gradient {
+  background: linear-gradient(100deg, #ff7a6e 0%, #fc5261 60%, #f73b5d 100%);
+}
+
+/* Marquee animation for announcement ticker */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: tickerScroll 18s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+/* Custom glossy 3D WinGo number balls */
+.wingo-ball {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.wingo-ball::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.wingo-ball-green {
+  background: radial-gradient(circle at 32% 28%, #5cf29c 0%, #19b85f 55%, #0c8a44 100%);
+}
+
+.wingo-ball-red {
+  background: radial-gradient(circle at 32% 28%, #ff7a7a 0%, #f13b3b 55%, #bf1d25 100%);
+}
+
+.wingo-ball-violet {
+  background: radial-gradient(circle at 32% 28%, #d294ff 0%, #9b4de0 55%, #6d26b3 100%);
+}
+
+/* 0 = Red + Violet split */
+.wingo-ball-0 {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.4) 0%, transparent 45%),
+    linear-gradient(135deg, #f13b3b 0%, #f13b3b 50%, #9b4de0 50%, #9b4de0 100%);
+}
+
+/* 5 = Green + Violet split */
+.wingo-ball-5 {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.4) 0%, transparent 45%),
+    linear-gradient(135deg, #19b85f 0%, #19b85f 50%, #9b4de0 50%, #9b4de0 100%);
+}
+
+/* Hide scrollbars cleanly where horizontal pills scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

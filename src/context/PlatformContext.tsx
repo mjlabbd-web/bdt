@@ -1,0 +1,360 @@
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import {
+  continueAsDemoUser,
+  getInitialSessionUser,
+  loginWithPhone,
+  logoutDemoSession,
+  registerWithPhone,
+  updateDemoUserProfile,
+} from '../services/authService';
+import { INITIAL_GAME_WALLETS, INITIAL_TRANSACTIONS } from '../services/paymentService';
+import {
+  DemoBet,
+  DemoUser,
+  GameWalletItem,
+  TransactionRecord,
+  TransactionStatus,
+  TransactionType,
+} from '../types/platform';
+
+interface ToastMessage {
+  id: number;
+  text: string;
+  tone?: 'success' | 'error' | 'info';
+}
+
+interface PlatformContextValue {
+  user: DemoUser | null;
+  balance: number;
+  thirdPartyBalance: number;
+  totalDepositAmount: number;
+  totalWithdrawAmount: number;
+  todayBonus: number;
+  totalBonus: number;
+  transactions: TransactionRecord[];
+  gameWallets: GameWalletItem[];
+  bets: DemoBet[];
+  boundBkash: string;
+  language: 'en' | 'bn';
+  setLanguage: (lang: 'en' | 'bn') => void;
+  showToast: (text: string, tone?: 'success' | 'error' | 'info') => void;
+  registerUser: (params: {
+    phone: string;
+    password: string;
+    confirmPassword: string;
+    inviteCode?: string;
+  }) => { ok: boolean; error?: string };
+  loginUser: (params: { phone: string; password: string }) => { ok: boolean; error?: string };
+  enterAsDemo: () => void;
+  logoutUser: () => void;
+  simulateDeposit: (amount: number, method: string, channel: string) => void;
+  simulateWithdraw: (amount: number, method: string, account: string) => { ok: boolean; error?: string };
+  placeDemoBet: (bet: Omit<DemoBet, 'id' | 'status' | 'payout'>) => { ok: boolean; error?: string };
+  settleBetsForPeriod: (period: string, payoutCalculator: (bet: DemoBet) => number) => void;
+  transferAllToMain: () => void;
+  claimDemoBonus: (amount: number, label: string) => void;
+  refreshBalance: () => void;
+  setBoundBkash: (num: string) => void;
+}
+
+const PlatformContext = createContext<PlatformContextValue | null>(null);
+
+export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [user, setUser] = useState<DemoUser | null>(() => getInitialSessionUser());
+  const [balance, setBalance] = useState<number>(() => {
+    const saved = localStorage.getItem('a9pay_demo_balance');
+    return saved !== null ? Number(saved) : 0.58;
+  });
+  const [totalDepositAmount, setTotalDepositAmount] = useState<number>(72516);
+  const [totalWithdrawAmount, setTotalWithdrawAmount] = useState<number>(57894);
+  const [todayBonus, setTodayBonus] = useState<number>(0);
+  const [totalBonus, setTotalBonus] = useState<number>(14246.68);
+  const [transactions, setTransactions] = useState<TransactionRecord[]>(INITIAL_TRANSACTIONS);
+  const [gameWallets, setGameWallets] = useState<GameWalletItem[]>(INITIAL_GAME_WALLETS);
+  const [bets, setBets] = useState<DemoBet[]>([]);
+  const [boundBkash, setBoundBkash] = useState<string>('019****150');
+  const [language, setLanguage] = useState<'en' | 'bn'>('en');
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  useEffect(() => {
+    localStorage.setItem('a9pay_demo_balance', balance.toFixed(2));
+  }, [balance]);
+
+  const showToast = useCallback((text: string, tone: 'success' | 'error' | 'info' = 'info') => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev, { id, text, tone }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((item) => item.id !== id));
+    }, 2600);
+  }, []);
+
+  const registerUser = useCallback(
+    (params: { phone: string; password: string; confirmPassword: string; inviteCode?: string }) => {
+      const res = registerWithPhone(params);
+      if (res.ok && res.user) {
+        setUser(res.user);
+        setBalance(188.0);
+        setTodayBonus((prev) => prev + 188);
+        setTotalBonus((prev) => prev + 188);
+        setTransactions((prev) => [
+          {
+            id: `TXN-${Math.floor(100000 + Math.random() * 899999)}`,
+            type: TransactionType.BONUS,
+            method: 'Welcome Demo Bonus',
+            amount: 188,
+            status: TransactionStatus.COMPLETED,
+            timestamp: 'Just now',
+            note: 'Simulated registration welcome bonus',
+          },
+          ...prev,
+        ]);
+        showToast('Registration successful! ৳188.00 demo bonus credited.', 'success');
+      }
+      return { ok: res.ok, error: res.error };
+    },
+    [showToast]
+  );
+
+  const loginUser = useCallback(
+    (params: { phone: string; password: string }) => {
+      const res = loginWithPhone(params);
+      if (res.ok && res.user) {
+        setUser(res.user);
+        showToast('Signed in successfully.', 'success');
+      }
+      return { ok: res.ok, error: res.error };
+    },
+    [showToast]
+  );
+
+  const enterAsDemo = useCallback(() => {
+    const demo = continueAsDemoUser();
+    setUser(demo);
+    showToast('Entered A9Pay Demo Account.', 'info');
+  }, [showToast]);
+
+  const logoutUser = useCallback(() => {
+    logoutDemoSession();
+    setUser(null);
+    showToast('Logged out of demo session.', 'info');
+  }, [showToast]);
+
+  const simulateDeposit = useCallback(
+    (amount: number, method: string, channel: string) => {
+      setBalance((prev) => Number((prev + amount).toFixed(2)));
+      setTotalDepositAmount((prev) => prev + amount);
+      setTransactions((prev) => [
+        {
+          id: `DEP-${Math.floor(100000 + Math.random() * 899999)}`,
+          type: TransactionType.DEPOSIT,
+          method,
+          channel,
+          amount,
+          status: TransactionStatus.COMPLETED,
+          timestamp: 'Just now',
+          note: `Simulated ${method} (${channel}) demo deposit`,
+        },
+        ...prev,
+      ]);
+      showToast(`Demo deposit ৳${amount.toFixed(2)} added to wallet.`, 'success');
+    },
+    [showToast]
+  );
+
+  const simulateWithdraw = useCallback(
+    (amount: number, method: string, account: string) => {
+      if (amount <= 0 || Number.isNaN(amount)) {
+        return { ok: false, error: 'Enter a valid withdrawal amount.' };
+      }
+      if (amount > balance) {
+        return { ok: false, error: 'Insufficient withdrawable demo balance. Add funds via Deposit first.' };
+      }
+      setBalance((prev) => Number((prev - amount).toFixed(2)));
+      setTotalWithdrawAmount((prev) => prev + amount);
+      setTransactions((prev) => [
+        {
+          id: `WDR-${Math.floor(100000 + Math.random() * 899999)}`,
+          type: TransactionType.WITHDRAW,
+          method,
+          channel: account,
+          amount,
+          status: TransactionStatus.COMPLETED,
+          timestamp: 'Just now',
+          note: `Simulated ${method} withdrawal to ${account}`,
+        },
+        ...prev,
+      ]);
+      showToast(`Simulated withdrawal ৳${amount.toFixed(2)} submitted.`, 'success');
+      return { ok: true };
+    },
+    [balance, showToast]
+  );
+
+  const placeDemoBet = useCallback(
+    (bet: Omit<DemoBet, 'id' | 'status' | 'payout'>) => {
+      if (bet.amount > balance) {
+        return { ok: false, error: 'Insufficient demo wallet balance. Use Deposit to add demo funds.' };
+      }
+      setBalance((prev) => Number((prev - bet.amount).toFixed(2)));
+      if (user) {
+        const nextUser = { ...user, exp: user.exp + Math.round(bet.amount * 10) };
+        setUser(nextUser);
+        updateDemoUserProfile(nextUser);
+      }
+      const newBet: DemoBet = {
+        ...bet,
+        id: `BET-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+        status: 'Pending',
+        payout: 0,
+      };
+      setBets((prev) => [newBet, ...prev]);
+      setTransactions((prev) => [
+        {
+          id: `PLY-${Math.floor(100000 + Math.random() * 899999)}`,
+          type: TransactionType.BET,
+          method: `WinGo ${bet.mode}`,
+          amount: bet.amount,
+          status: TransactionStatus.COMPLETED,
+          timestamp: 'Just now',
+          note: `Demo entry on ${bet.selection} (x${bet.multiplier})`,
+        },
+        ...prev,
+      ]);
+      return { ok: true };
+    },
+    [balance, user]
+  );
+
+  const settleBetsForPeriod = useCallback(
+    (period: string, payoutCalculator: (bet: DemoBet) => number) => {
+      let totalWinPayout = 0;
+      setBets((prev) =>
+        prev.map((bet) => {
+          if (bet.period === period && bet.status === 'Pending') {
+            const winAmount = payoutCalculator(bet);
+            if (winAmount > 0) {
+              totalWinPayout += winAmount;
+              return { ...bet, status: 'Won', payout: winAmount };
+            }
+            return { ...bet, status: 'Lost', payout: 0 };
+          }
+          return bet;
+        })
+      );
+
+      if (totalWinPayout > 0) {
+        setBalance((prev) => Number((prev + totalWinPayout).toFixed(2)));
+        setTransactions((prev) => [
+          {
+            id: `WIN-${Math.floor(100000 + Math.random() * 899999)}`,
+            type: TransactionType.WIN,
+            method: 'WinGo Demo',
+            amount: totalWinPayout,
+            status: TransactionStatus.COMPLETED,
+            timestamp: 'Just now',
+            note: `Simulated WinGo payout for period ${period}`,
+          },
+          ...prev,
+        ]);
+        showToast(`Won ৳${totalWinPayout.toFixed(2)} in Demo Mode!`, 'success');
+      }
+    },
+    [showToast]
+  );
+
+  const transferAllToMain = useCallback(() => {
+    const sum = gameWallets.reduce((acc, g) => acc + g.balance, 0);
+    setGameWallets((prev) => prev.map((g) => ({ ...g, balance: 0 })));
+    if (sum > 0) {
+      setBalance((prev) => Number((prev + sum).toFixed(2)));
+    }
+    showToast('All game wallets synced to Main Wallet.', 'success');
+  }, [gameWallets, showToast]);
+
+  const claimDemoBonus = useCallback(
+    (amount: number, label: string) => {
+      setBalance((prev) => Number((prev + amount).toFixed(2)));
+      setTodayBonus((prev) => Number((prev + amount).toFixed(2)));
+      setTotalBonus((prev) => Number((prev + amount).toFixed(2)));
+      setTransactions((prev) => [
+        {
+          id: `BNS-${Math.floor(100000 + Math.random() * 899999)}`,
+          type: TransactionType.BONUS,
+          method: label,
+          amount,
+          status: TransactionStatus.COMPLETED,
+          timestamp: 'Just now',
+          note: `Simulated bonus claim: ${label}`,
+        },
+        ...prev,
+      ]);
+      showToast(`Claimed ৳${amount.toFixed(2)} ${label}!`, 'success');
+    },
+    [showToast]
+  );
+
+  const refreshBalance = useCallback(() => {
+    showToast('Wallet balance refreshed (Demo).', 'info');
+  }, [showToast]);
+
+  const thirdPartyBalance = gameWallets.reduce((acc, item) => acc + item.balance, 0);
+
+  return (
+    <PlatformContext.Provider
+      value={{
+        user,
+        balance,
+        thirdPartyBalance,
+        totalDepositAmount,
+        totalWithdrawAmount,
+        todayBonus,
+        totalBonus,
+        transactions,
+        gameWallets,
+        bets,
+        boundBkash,
+        language,
+        setLanguage,
+        showToast,
+        registerUser,
+        loginUser,
+        enterAsDemo,
+        logoutUser,
+        simulateDeposit,
+        simulateWithdraw,
+        placeDemoBet,
+        settleBetsForPeriod,
+        transferAllToMain,
+        claimDemoBonus,
+        refreshBalance,
+        setBoundBkash,
+      }}
+    >
+      {children}
+
+      {/* Non-blocking Toast Banner */}
+      <div className="pointer-events-none fixed top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2 px-4 w-full max-w-sm">
+        {toasts.map((t) => (
+          <div
+            key={t.id}
+            className={`pointer-events-auto rounded-full px-4 py-2 text-xs font-semibold text-white shadow-lg transition-all ${
+              t.tone === 'error'
+                ? 'bg-red-600'
+                : t.tone === 'success'
+                ? 'bg-emerald-600'
+                : 'bg-slate-900/90'
+            }`}
+          >
+            {t.text}
+          </div>
+        ))}
+      </div>
+    </PlatformContext.Provider>
+  );
+};
+
+export function usePlatform(): PlatformContextValue {
+  const ctx = useContext(PlatformContext);
+  if (!ctx) throw new Error('usePlatform must be used within PlatformProvider');
+  return ctx;
+}
