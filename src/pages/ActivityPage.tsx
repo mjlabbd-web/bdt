@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Award, CalendarCheck, Gift, Sparkles, Trophy, Zap } from 'lucide-react';
+import { Award, BarChart3, Gift, Trophy, Wallet } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
-import { K3BannerArt, WinGoBannerArt } from '../components/BrandIllustrations';
+import {
+  AttendanceCalendarIllustration,
+  GiftsEnvelopeIllustration,
+} from '../components/BrandIllustrations';
 import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
-import { WinGoMode } from '../types/platform';
 
 export const ActivityPage: React.FC = () => {
-  const navigate = useNavigate();
   const { todayBonus, totalBonus, claimDemoBonus, showToast } = usePlatform();
 
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -21,25 +21,25 @@ export const ActivityPage: React.FC = () => {
     {
       label: 'Activity Award',
       icon: Award,
-      bg: 'bg-gradient-to-br from-[#FF8B47] to-[#FA4E49]',
+      bg: 'bg-gradient-to-br from-[#FF8B73] to-[#FF6557]',
       amount: 25,
     },
     {
       label: 'Betting rebate',
-      icon: Zap,
-      bg: 'bg-gradient-to-br from-[#38BDF8] to-[#2563EB]',
+      icon: Wallet,
+      bg: 'bg-gradient-to-br from-[#FFBA35] to-[#FF9408]',
       amount: 15,
     },
     {
       label: 'Super Jackpot',
       icon: Trophy,
-      bg: 'bg-gradient-to-br from-[#2DD4BF] to-[#0D9488]',
+      bg: 'bg-gradient-to-br from-[#64E8B6] to-[#1EC786]',
       amount: 50,
     },
     {
       label: 'First gift',
       icon: Gift,
-      bg: 'bg-gradient-to-br from-[#A78BFA] to-[#7C3AED]',
+      bg: 'bg-gradient-to-br from-[#8B7BFF] to-[#634EEB]',
       amount: 30,
     },
   ];
@@ -56,19 +56,19 @@ export const ActivityPage: React.FC = () => {
 
   return (
     <AppShell showBack>
-      <div className="pb-6">
-        {/* Top Coral-Red Bonus Header */}
-        <div className="coral-gradient px-4 pt-3 pb-6 text-white text-center space-y-3 rounded-b-3xl">
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <div className="text-xs text-white/90 font-medium">Today&apos;s bonus</div>
-              <div className="text-xl font-extrabold font-mono-num mt-0.5">
+      <div className="pb-6 bg-[#F5F6FA]">
+        {/* Top Coral-Pink Gradient Bonus Header matching screenshot */}
+        <div className="bg-gradient-to-b from-[#FF6154] to-[#FF8A7A] px-4 pt-5 pb-6 text-white text-center space-y-4">
+          <div className="grid grid-cols-2">
+            <div className="border-r border-white/35 pr-2">
+              <div className="text-xs text-white/95 font-medium">Today&apos;s bonus</div>
+              <div className="text-[22px] font-extrabold font-mono-num mt-1">
                 ৳{todayBonus.toFixed(2)}
               </div>
             </div>
-            <div>
-              <div className="text-xs text-white/90 font-medium">Total bonus</div>
-              <div className="text-xl font-extrabold font-mono-num mt-0.5">
+            <div className="pl-2">
+              <div className="text-xs text-white/95 font-medium">Total bonus</div>
+              <div className="text-[22px] font-extrabold font-mono-num mt-1">
                 ৳{totalBonus.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
@@ -77,15 +77,15 @@ export const ActivityPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setDetailsOpen(true)}
-            className="mx-auto inline-flex items-center justify-center rounded-full bg-white text-[#FA4E49] px-7 py-1.5 text-xs font-extrabold shadow-sm active:scale-95 transition-transform cursor-pointer"
+            className="mx-auto inline-flex items-center justify-center rounded-full bg-white text-[#F6574C] px-8 py-2 text-sm font-bold shadow-sm active:scale-95 transition-transform cursor-pointer"
           >
             Bonus details
           </button>
         </div>
 
-        <div className="px-3 -mt-3 space-y-3">
-          {/* 4 Activity Action Icons */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 grid grid-cols-4 gap-2 text-center">
+        <div className="px-3 pt-4 space-y-4">
+          {/* 4 Activity Icons Row directly on light lavender canvas */}
+          <div className="grid grid-cols-4 gap-2 text-center">
             {quickActions.map((item) => {
               const Icon = item.icon;
               return (
@@ -93,14 +93,14 @@ export const ActivityPage: React.FC = () => {
                   key={item.label}
                   type="button"
                   onClick={() => claimDemoBonus(item.amount, item.label)}
-                  className="flex flex-col items-center gap-1.5 group cursor-pointer"
+                  className="flex flex-col items-center gap-2 group cursor-pointer"
                 >
                   <span
-                    className={`w-11 h-11 rounded-2xl ${item.bg} flex items-center justify-center text-white shadow-sm group-active:scale-95 transition-transform`}
+                    className={`w-12 h-12 rounded-xl ${item.bg} flex items-center justify-center text-white shadow-sm group-active:scale-95 transition-transform`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-6 h-6" />
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-700 leading-tight">
+                  <span className="text-xs font-medium text-slate-600 leading-tight px-1">
                     {item.label}
                   </span>
                 </button>
@@ -108,87 +108,82 @@ export const ActivityPage: React.FC = () => {
             })}
           </div>
 
-          {/* 2 Illustrated Promo Cards: Gifts & Attendance bonus */}
-          <div className="grid grid-cols-2 gap-2.5">
+          {/* 2 Illustrated Cards: Gifts & Attendance bonus matching screenshot */}
+          <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setGiftModalOpen(true)}
-              className="rounded-2xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left active:scale-[0.99] transition-transform cursor-pointer"
+              className="rounded-xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
             >
-              <div className="h-24 bg-gradient-to-br from-[#FF7B6B] to-[#F43F5E] p-3 flex items-center justify-center relative">
-                <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-amber-200 shadow-inner">
-                  <Gift className="w-9 h-9" />
+              <GiftsEnvelopeIllustration />
+              <div className="p-3 flex-1">
+                <div className="text-[15px] font-extrabold text-slate-900">Gifts</div>
+                <div className="text-xs text-slate-500 mt-1 leading-snug">
+                  Enter the redemption code to receive gift rewards
                 </div>
-                <Sparkles className="w-4 h-4 text-yellow-200 absolute top-3 right-3" />
-              </div>
-              <div className="p-2.5">
-                <div className="text-sm font-extrabold text-slate-900">Gifts</div>
-                <div className="text-[11px] text-slate-500">Redeem demo gift code</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setAttendanceOpen(true)}
-              className="rounded-2xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left active:scale-[0.99] transition-transform cursor-pointer"
+              className="rounded-xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
             >
-              <div className="h-24 bg-gradient-to-br from-[#FBBF24] via-[#F97316] to-[#FB7185] p-3 flex items-center justify-center relative">
-                <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white shadow-inner">
-                  <CalendarCheck className="w-9 h-9" />
+              <AttendanceCalendarIllustration />
+              <div className="p-3 flex-1">
+                <div className="text-[15px] font-extrabold text-slate-900">Attendance bonus</div>
+                <div className="text-xs text-slate-500 mt-1 leading-snug">
+                  The more consecutive days you sign in, the higher the reward will be.
                 </div>
-                <span className="absolute top-2.5 right-2.5 text-[10px] font-extrabold bg-white/25 text-white px-2 py-0.5 rounded-full">
-                  7 Days
-                </span>
-              </div>
-              <div className="p-2.5">
-                <div className="text-sm font-extrabold text-slate-900">Attendance bonus</div>
-                <div className="text-[11px] text-slate-500">Daily check-in rewards</div>
               </div>
             </button>
           </div>
 
-          {/* Promotional Member Banner */}
-          <button
-            type="button"
-            onClick={() => navigate('/vip')}
-            className="w-full rounded-xl coral-gradient px-4 py-2.5 flex items-center justify-between text-white shadow-sm cursor-pointer"
-          >
-            <div className="text-left">
-              <div className="text-sm font-extrabold tracking-wide">A9PAY MEMBERS</div>
-              <div className="text-[11px] text-white/90">Unlock VIP level up & monthly rewards</div>
+          {/* Bonus Chart Section */}
+          <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-lg bg-rose-50 text-[#FA4E49] flex items-center justify-center">
+                  <BarChart3 className="w-4 h-4" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-extrabold text-slate-900">Bonus Chart</h3>
+                  <p className="text-[11px] text-slate-500">Weekly Activity &amp; Rebate Breakdown</p>
+                </div>
+              </div>
+              <span className="text-xs font-extrabold text-[#FA4E49] font-mono-num">
+                ৳{totalBonus.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </span>
             </div>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">View VIP →</span>
-          </button>
 
-          {/* Featured WinGo & K3 Cards */}
-          <div className="space-y-2.5">
-            <button
-              type="button"
-              onClick={() => navigate('/wingo')}
-              className="w-full rounded-2xl coral-banner-gradient px-4 py-3.5 flex items-center justify-between text-left shadow-sm cursor-pointer"
-            >
-              <div className="space-y-1">
-                <h3 className="text-lg font-extrabold text-white leading-tight">Win Go</h3>
-                <p className="text-[11px] font-medium text-white/90">
-                  Guess Number · Green/Red/Violet to win
-                </p>
-              </div>
-              <WinGoBannerArt />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate(`/wingo?mode=${WinGoMode.MIN_1}&game=K3`)}
-              className="w-full rounded-2xl coral-banner-gradient px-4 py-3.5 flex items-center justify-between text-left shadow-sm cursor-pointer"
-            >
-              <div className="space-y-1">
-                <h3 className="text-lg font-extrabold text-white leading-tight">K3</h3>
-                <p className="text-[11px] font-medium text-white/90">
-                  Guess Number · Big/Small/Odd/Even
-                </p>
-              </div>
-              <K3BannerArt />
-            </button>
+            <div className="grid grid-cols-7 gap-2 items-end h-28 pt-3 px-1 bg-[#F6F7FC] rounded-xl pb-2">
+              {[
+                { day: 'Mon', val: 140, pct: 38 },
+                { day: 'Tue', val: 210, pct: 55 },
+                { day: 'Wed', val: 185, pct: 48 },
+                { day: 'Thu', val: 320, pct: 82 },
+                { day: 'Fri', val: 260, pct: 68 },
+                { day: 'Sat', val: 390, pct: 95 },
+                {
+                  day: 'Sun',
+                  val: Math.max(80, Math.round(todayBonus)),
+                  pct: Math.min(100, Math.max(28, Math.round((todayBonus / 400) * 100) + 28)),
+                },
+              ].map((bar) => (
+                <div key={bar.day} className="flex flex-col items-center justify-end h-full gap-1">
+                  <span className="text-[9px] font-bold text-slate-500 font-mono-num">
+                    ৳{bar.val}
+                  </span>
+                  <div className="w-full max-w-[22px] bg-rose-100 rounded-t-md h-16 flex items-end overflow-hidden">
+                    <div
+                      className="w-full coral-gradient rounded-t-md transition-all"
+                      style={{ height: `${bar.pct}%` }}
+                    />
+                  </div>
+                  <span className="text-[10px] font-semibold text-slate-600">{bar.day}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

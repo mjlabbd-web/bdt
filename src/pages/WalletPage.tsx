@@ -187,10 +187,10 @@ export const WalletPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Separate Game Wallet Cards */}
+          {/* Separate Lottery Game Wallet Cards */}
           <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-2.5">
-            <div className="text-xs font-extrabold text-slate-800">Game Wallets</div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="text-xs font-extrabold text-slate-800">Lottery Wallets</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {gameWallets.map((gw) => (
                 <div
                   key={gw.id}

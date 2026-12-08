@@ -50,7 +50,10 @@ interface PlatformContextValue {
   simulateDeposit: (amount: number, method: string, channel: string) => void;
   simulateWithdraw: (amount: number, method: string, account: string) => { ok: boolean; error?: string };
   placeDemoBet: (bet: Omit<DemoBet, 'id' | 'status' | 'payout'>) => { ok: boolean; error?: string };
-  settleBetsForPeriod: (period: string, payoutCalculator: (bet: DemoBet) => number) => void;
+  settleBetsForPeriod: (
+    period: string,
+    payoutCalculator: (bet: DemoBet) => number
+  ) => { hadBets: boolean; won: boolean; totalPayout: number; totalStaked: number };
   transferAllToMain: () => void;
   claimDemoBonus: (amount: number, label: string) => void;
   refreshBalance: () => void;
@@ -72,6 +75,10 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [transactions, setTransactions] = useState<TransactionRecord[]>(INITIAL_TRANSACTIONS);
   const [gameWallets, setGameWallets] = useState<GameWalletItem[]>(INITIAL_GAME_WALLETS);
   const [bets, setBets] = useState<DemoBet[]>([]);
+  const betsRef = React.useRef<DemoBet[]>([]);
+  useEffect(() => {
+    betsRef.current = bets;
+  }, [bets]);
   const [boundBkash, setBoundBkash] = useState<string>('019****150');
   const [language, setLanguage] = useState<'en' | 'bn'>('en');
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -227,18 +234,33 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const settleBetsForPeriod = useCallback(
     (period: string, payoutCalculator: (bet: DemoBet) => number) => {
+      const pendingForPeriod = betsRef.current.filter(
+        (b) => b.period === period && b.status === 'Pending'
+      );
+
+      if (pendingForPeriod.length === 0) {
+        return { hadBets: false, won: false, totalPayout: 0, totalStaked: 0 };
+      }
+
       let totalWinPayout = 0;
+      let totalStaked = 0;
+
+      const updatedMap = new Map<string, { status: 'Won' | 'Lost'; payout: number }>();
+      for (const bet of pendingForPeriod) {
+        totalStaked += bet.amount;
+        const winAmount = payoutCalculator(bet);
+        if (winAmount > 0) {
+          totalWinPayout += winAmount;
+          updatedMap.set(bet.id, { status: 'Won', payout: winAmount });
+        } else {
+          updatedMap.set(bet.id, { status: 'Lost', payout: 0 });
+        }
+      }
+
       setBets((prev) =>
         prev.map((bet) => {
-          if (bet.period === period && bet.status === 'Pending') {
-            const winAmount = payoutCalculator(bet);
-            if (winAmount > 0) {
-              totalWinPayout += winAmount;
-              return { ...bet, status: 'Won', payout: winAmount };
-            }
-            return { ...bet, status: 'Lost', payout: 0 };
-          }
-          return bet;
+          const settled = updatedMap.get(bet.id);
+          return settled ? { ...bet, ...settled } : bet;
         })
       );
 
@@ -256,10 +278,16 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           },
           ...prev,
         ]);
-        showToast(`Won ৳${totalWinPayout.toFixed(2)} in Demo Mode!`, 'success');
       }
+
+      return {
+        hadBets: true,
+        won: totalWinPayout > 0,
+        totalPayout: Number(totalWinPayout.toFixed(2)),
+        totalStaked: Number(totalStaked.toFixed(2)),
+      };
     },
-    [showToast]
+    []
   );
 
   const transferAllToMain = useCallback(() => {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flame, Volume2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { ModalSheet } from './ModalSheet';
 
 export const AnnouncementTicker: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
@@ -17,10 +17,10 @@ export const AnnouncementTicker: React.FC<{ compact?: boolean }> = ({ compact = 
           <div className="overflow-hidden flex-1">
             <div className="animate-ticker text-[12px] font-medium text-slate-700">
               <span className="pr-10">
-                Attention!! To all a9pay.com members, Currently our customer service only uses LIVE CHAT &amp; demo Slots, Live Games, WinGo 30s/1m/3m/5m are live.
+                Dear Valued Member, To make depositing easier and faster, we&apos;ve upgraded our deposit channels · WinGo, K3, 5D Win &amp; TRX Win are live.
               </span>
               <span className="pr-10">
-                Attention!! To all a9pay.com members, Currently our customer service only uses LIVE CHAT &amp; demo Slots, Live Games, WinGo 30s/1m/3m/5m are live.
+                Dear Valued Member, To make depositing easier and faster, we&apos;ve upgraded our deposit channels · WinGo, K3, 5D Win &amp; TRX Win are live.
               </span>
             </div>
           </div>
@@ -28,9 +28,8 @@ export const AnnouncementTicker: React.FC<{ compact?: boolean }> = ({ compact = 
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1 rounded-full border border-[#F4363A]/40 bg-white text-[#F4363A] text-[11px] font-bold px-3 py-1 shrink-0 active:scale-95 transition-transform cursor-pointer shadow-[0_1px_2px_rgba(244,54,58,0.12)]"
+          className="inline-flex items-center justify-center rounded-full coral-gradient text-white text-[11px] font-bold px-4 py-1.5 shrink-0 active:scale-95 transition-transform cursor-pointer shadow-xs"
         >
-          <Flame className="w-3 h-3 fill-[#F4363A] text-[#F4363A]" />
           <span>Detail</span>
         </button>
       </div>
@@ -39,8 +38,8 @@ export const AnnouncementTicker: React.FC<{ compact?: boolean }> = ({ compact = 
         <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-900">Welcome to a9pay.com Demo Platform</p>
           <p>
-            Explore WinGo 30Sec/1Min/3Min/5Min, JILI / JDB / CQ9 / PG / BGAMING Slot Games,
-            Evolution Live Casino tables, and simulated Nagad, bKash &amp; USDT wallet flows.
+            Explore WinGo 30Sec/1Min/3Min/5Min, K3, 5D Win, TRX Win lottery draws, and simulated
+            Nagad, bKash &amp; USDT wallet flows.
           </p>
           <button
             type="button"

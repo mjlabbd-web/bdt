@@ -26,12 +26,10 @@ export const DEPOSIT_CHANNELS: DepositChannel[] = [
 ];
 
 export const INITIAL_GAME_WALLETS: GameWalletItem[] = [
-  { id: 'lottery', name: 'Lottery', balance: 0.0, accent: '#FA4E49' },
-  { id: 'slots', name: 'JILI Slots', balance: 0.0, accent: '#3B82F6' },
-  { id: 'casino', name: 'EVO Live', balance: 0.0, accent: '#8B5CF6' },
-  { id: 'sports', name: 'Wingo Sports', balance: 0.0, accent: '#10B981' },
-  { id: 'fishing', name: 'Ocean Fishing', balance: 0.0, accent: '#06B6D4' },
-  { id: 'rummy', name: 'Card Rummy', balance: 0.0, accent: '#F59E0B' },
+  { id: 'wingo', name: 'Win Go', balance: 0.0, accent: '#FA4E49' },
+  { id: 'k3', name: 'K3 Lottery', balance: 0.0, accent: '#F97316' },
+  { id: '5d', name: '5D Win', balance: 0.0, accent: '#8B5CF6' },
+  { id: 'trx', name: 'TRX Win', balance: 0.0, accent: '#10B981' },
 ];
 
 export const INITIAL_TRANSACTIONS: TransactionRecord[] = [

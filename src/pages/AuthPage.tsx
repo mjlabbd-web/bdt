@@ -42,10 +42,10 @@ export const AuthPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F5F6FA] flex flex-col">
       {/* Top Coral Brand Header */}
-      <div className="coral-gradient pt-8 pb-12 px-4 text-center text-white rounded-b-[32px] shadow-sm">
-        <BrandLogo size="lg" />
+      <div className="coral-gradient pt-8 pb-12 px-4 flex flex-col items-center text-center text-white rounded-b-[32px] shadow-sm">
+        <BrandLogo variant="white" size="lg" />
         <p className="text-xs font-medium text-white/90 mt-2">
-          Play · Win · Earn — Demo Account Access
+          Colour Prediction · Demo Account Access
         </p>
       </div>
 

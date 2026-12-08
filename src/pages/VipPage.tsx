@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ChevronRight, Crown, Gift, Percent, Shield, User } from 'lucide-react';
+import { ChevronRight, Crown, Gift, Percent, Shield } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
+import { AnimeAvatar } from '../components/BrandIllustrations';
 import { usePlatform } from '../context/PlatformContext';
 import { VIP_TIERS } from '../services/paymentService';
 
@@ -16,9 +17,7 @@ export const VipPage: React.FC = () => {
         {/* Coral VIP Hero Banner */}
         <div className="coral-gradient px-4 pt-3 pb-10 text-white">
           <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-full bg-white/20 border-2 border-amber-300 flex items-center justify-center shadow-md shrink-0">
-              <User className="w-7 h-7 text-white" />
-            </div>
+            <AnimeAvatar size="md" />
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FFD13B] to-[#F59E0B] px-2.5 py-0.5 text-[11px] font-extrabold text-slate-900 shadow-sm">
                 <Crown className="w-3 h-3" />

@@ -4,6 +4,8 @@ import { Clock, HelpCircle, RefreshCw, Shuffle, Wallet } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { AnnouncementTicker } from '../components/AnnouncementTicker';
 import { ModalSheet } from '../components/ModalSheet';
+import { WinGoBottomTabs } from '../components/WinGoBottomTabs';
+import { WinGoResultPopup } from '../components/WinGoResultPopup';
 import { usePlatform } from '../context/PlatformContext';
 import {
   createInitialHistory,
@@ -62,6 +64,19 @@ export const WinGoPage: React.FC = () => {
   const [slipSelection, setSlipSelection] = useState<string | null>(null);
   const [baseAmount, setBaseAmount] = useState<number>(10);
   const [slipMultiplier, setSlipMultiplier] = useState<number>(1);
+  const [resultPopup, setResultPopup] = useState<{
+    open: boolean;
+    won: boolean;
+    payout: number;
+    staked: number;
+    result: WinGoResult | null;
+  }>({
+    open: false,
+    won: false,
+    payout: 0,
+    staked: 0,
+    result: null,
+  });
 
   const currentHistory = historyByMode[mode];
   const lastFive = useMemo(() => currentHistory.slice(0, 5), [currentHistory]);
@@ -82,12 +97,21 @@ export const WinGoPage: React.FC = () => {
           const result = simulateDrawResult(prevPeriod);
           setHistoryByMode((prev) => ({
             ...prev,
-            [mode]: [result, ...prev[mode]].slice(0, 20),
+            [mode]: [result, ...prev[mode]].slice(0, 50),
           }));
-          settleBetsForPeriod(prevPeriod, (bet) => {
+          const settlement = settleBetsForPeriod(prevPeriod, (bet) => {
             const mult = evaluateSelectionWin(bet.selection, result);
             return mult > 0 ? Number((bet.amount * mult).toFixed(2)) : 0;
           });
+          if (settlement.hadBets) {
+            setResultPopup({
+              open: true,
+              won: settlement.won,
+              payout: settlement.totalPayout,
+              staked: settlement.totalStaked,
+              result,
+            });
+          }
         }
         return nextPeriod;
       });
@@ -98,8 +122,13 @@ export const WinGoPage: React.FC = () => {
 
   const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
   const secs = String(remaining % 60).padStart(2, '0');
+  const isLocked = remaining <= 5;
 
   const openSlip = (selection: string) => {
+    if (isLocked) {
+      showToast('Period closing in 5 seconds. Wait for next draw.', 'info');
+      return;
+    }
     setSlipSelection(selection);
     setSlipMultiplier(multiplier);
   };
@@ -267,8 +296,18 @@ export const WinGoPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Betting Controls Card */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3">
+          {/* Betting Controls Card with 5-second big countdown overlay */}
+          <div className="relative rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3 overflow-hidden">
+            {isLocked && (
+              <div className="absolute inset-0 z-30 bg-black/55 backdrop-blur-[1.5px] flex items-center justify-center gap-4">
+                <div className="w-28 h-36 rounded-2xl bg-white shadow-xl flex items-center justify-center text-[84px] font-black text-[#F65347] font-mono-num leading-none">
+                  0
+                </div>
+                <div className="w-28 h-36 rounded-2xl bg-white shadow-xl flex items-center justify-center text-[84px] font-black text-[#F65347] font-mono-num leading-none">
+                  {remaining}
+                </div>
+              </div>
+            )}
             {/* Green / Violet / Red */}
             <div className="grid grid-cols-3 gap-2.5">
               <button
@@ -381,148 +420,13 @@ export const WinGoPage: React.FC = () => {
           </div>
 
           {/* Tab Panel Content */}
-          {activeTab === 'history' && (
-            <div className="rounded-2xl bg-white overflow-hidden shadow-sm border border-slate-100">
-              <div className="coral-gradient grid grid-cols-12 px-3 py-2.5 text-white text-xs font-bold">
-                <div className="col-span-5">Period</div>
-                <div className="col-span-2 text-center">Number</div>
-                <div className="col-span-3 text-center">Big/Small</div>
-                <div className="col-span-2 text-center">Color</div>
-              </div>
-              <div className="divide-y divide-slate-100">
-                {currentHistory.slice(0, 10).map((row) => (
-                  <div
-                    key={row.period}
-                    className="grid grid-cols-12 items-center px-3 py-2.5 text-xs hover:bg-slate-50/70"
-                  >
-                    <div className="col-span-5 font-mono-num text-slate-700 font-medium truncate pr-1">
-                      {row.period}
-                    </div>
-                    <div className="col-span-2 flex justify-center">
-                      <span
-                        className={`font-extrabold text-base font-mono-num ${
-                          row.colors.includes('green')
-                            ? 'text-[#16B964]'
-                            : 'text-[#F64444]'
-                        }`}
-                      >
-                        {row.number}
-                      </span>
-                    </div>
-                    <div className="col-span-3 text-center font-semibold text-slate-700">
-                      {row.size}
-                    </div>
-                    <div className="col-span-2 flex items-center justify-center gap-1">
-                      {row.colors.map((c) => (
-                        <span
-                          key={c}
-                          className={`w-2.5 h-2.5 rounded-full ${
-                            c === 'green'
-                              ? 'bg-[#16B964]'
-                              : c === 'violet'
-                              ? 'bg-[#9B51E0]'
-                              : 'bg-[#F64444]'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'chart' && (
-            <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-                <span>Number Trend Chart (Last 10 Draws)</span>
-                <span className="text-[#FA4E49]">{MODE_LABELS[mode]}</span>
-              </div>
-              <div className="space-y-2">
-                {currentHistory.slice(0, 10).map((row) => (
-                  <div key={row.period} className="flex items-center gap-2 text-[11px]">
-                    <span className="w-24 font-mono-num text-slate-500 truncate">
-                      ...{row.period.slice(-6)}
-                    </span>
-                    <div className="flex-1 grid grid-cols-10 gap-1">
-                      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => {
-                        const hit = row.number === digit;
-                        return (
-                          <span
-                            key={digit}
-                            className={`h-5 rounded-full flex items-center justify-center font-bold font-mono-num ${
-                              hit
-                                ? `wingo-ball ${getBallClass(digit)} text-[10px] text-white`
-                                : 'bg-slate-100 text-slate-400'
-                            }`}
-                          >
-                            {digit}
-                          </span>
-                        );
-                      })}
-                    </div>
-                    <span
-                      className={`w-4 text-center font-bold ${
-                        row.size === 'Big' ? 'text-[#FFA11B]' : 'text-[#47A2FF]'
-                      }`}
-                    >
-                      {row.size[0]}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'strategy' && (
-            <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
-              <h3 className="text-sm font-extrabold text-slate-900">WinGo Strategy & Payout Guide (Demo)</h3>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-xl bg-[#F6F7FC] p-3">
-                  <div className="font-bold text-[#16B964]">Green / Red</div>
-                  <div className="text-slate-600 mt-0.5">2x Payout (1.5x on 0 or 5)</div>
-                </div>
-                <div className="rounded-xl bg-[#F6F7FC] p-3">
-                  <div className="font-bold text-[#9B51E0]">Violet</div>
-                  <div className="text-slate-600 mt-0.5">4.5x Payout on 0 or 5</div>
-                </div>
-                <div className="rounded-xl bg-[#F6F7FC] p-3">
-                  <div className="font-bold text-[#FA4E49]">Exact Number (0–9)</div>
-                  <div className="text-slate-600 mt-0.5">9x Demo Payout</div>
-                </div>
-                <div className="rounded-xl bg-[#F6F7FC] p-3">
-                  <div className="font-bold text-[#FFA11B]">Big (5–9) / Small (0–4)</div>
-                  <div className="text-slate-600 mt-0.5">2x Demo Payout</div>
-                </div>
-              </div>
-
-              {bets.length > 0 && (
-                <div className="pt-2 space-y-2">
-                  <div className="text-xs font-bold text-slate-700">Your Recent Demo Entries</div>
-                  {bets.slice(0, 5).map((b) => (
-                    <div
-                      key={b.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2 text-xs"
-                    >
-                      <div>
-                        <span className="font-bold text-slate-900">{b.selection}</span>
-                        <span className="text-slate-400 ml-2 font-mono-num">...{b.period.slice(-6)}</span>
-                      </div>
-                      <div className="font-mono-num font-bold">
-                        {b.status === 'Won' ? (
-                          <span className="text-[#16B964]">+৳{b.payout.toFixed(2)}</span>
-                        ) : b.status === 'Lost' ? (
-                          <span className="text-slate-400">-৳{b.amount.toFixed(2)}</span>
-                        ) : (
-                          <span className="text-amber-500">Pending (৳{b.amount})</span>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+          <WinGoBottomTabs
+            activeTab={activeTab}
+            history={currentHistory}
+            bets={bets}
+            onFollowStrategy={(pick) => openSlip(pick)}
+            onShowInfo={(msg) => showToast(msg, 'info')}
+          />
         </div>
       </div>
 
@@ -614,6 +518,17 @@ export const WinGoPage: React.FC = () => {
           </p>
         </div>
       </ModalSheet>
+
+      {/* Win / Losser Result Notification Popup */}
+      <WinGoResultPopup
+        open={resultPopup.open}
+        won={resultPopup.won}
+        payout={resultPopup.payout}
+        staked={resultPopup.staked}
+        modeLabel={MODE_LABELS[mode]}
+        result={resultPopup.result}
+        onClose={() => setResultPopup((prev) => ({ ...prev, open: false }))}
+      />
     </AppShell>
   );
 };

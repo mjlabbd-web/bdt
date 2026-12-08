@@ -14,6 +14,7 @@ import {
   User,
 } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
+import { AnimeAvatar } from '../components/BrandIllustrations';
 import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
 
@@ -44,17 +45,17 @@ export const AccountPage: React.FC = () => {
   const copyId = () => {
     const idText = user?.id || '123456';
     navigator.clipboard?.writeText(idText).catch(() => {});
-    showToast(`Copied ID: ${idText}`, 'success');
+    showToast(`Copied User ID: ${idText}`, 'success');
   };
 
   if (!user) {
     return (
       <AppShell>
         <div className="px-4 py-12 text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-rose-50 text-[#FA4E49] mx-auto flex items-center justify-center">
-            <User className="w-8 h-8" />
+          <div className="mx-auto flex justify-center">
+            <AnimeAvatar size="lg" />
           </div>
-          <h2 className="text-lg font-extrabold text-slate-900">Sign in to your a9pay.com Account</h2>
+          <h2 className="text-lg font-extrabold text-slate-900">Sign in to your account</h2>
           <p className="text-xs text-slate-500 max-w-xs mx-auto">
             Register with your phone number and password or enter the demo account.
           </p>
@@ -113,45 +114,42 @@ export const AccountPage: React.FC = () => {
   return (
     <AppShell>
       <div className="pb-6">
-        {/* Coral Header Banner */}
-        <div className="coral-gradient h-20 rounded-b-3xl" />
-
-        <div className="px-3 -mt-14 space-y-3">
-          {/* Profile Card */}
-          <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
-            <div className="flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-full bg-slate-100 border-2 border-rose-100 flex items-center justify-center text-slate-400 shrink-0">
-                <User className="w-8 h-8" />
+        {/* Coral Banner Profile with Anime Avatar & User ID + Copy Icon */}
+        <div className="coral-gradient px-4 pt-4 pb-12 rounded-b-[28px] text-white">
+          <div className="flex items-center gap-3.5">
+            <AnimeAvatar size="lg" />
+            <div className="flex-1 min-w-0 space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-lg font-extrabold tracking-tight truncate">
+                  {user.username}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => navigate('/vip')}
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FFD13B] to-[#F59E0B] px-2.5 py-0.5 text-[10px] font-extrabold text-slate-900 shadow-sm cursor-pointer"
+                >
+                  <Crown className="w-3 h-3" />
+                  VIP{user.vipLevel}
+                </button>
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-base font-extrabold text-slate-900 truncate">
-                    {user.username}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/vip')}
-                    className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 cursor-pointer"
-                  >
-                    <Crown className="w-3 h-3" />
-                    VIP{user.vipLevel}
-                  </button>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs text-slate-500 font-mono-num mt-0.5">
-                  <span>ID: {user.id}</span>
-                  <button
-                    type="button"
-                    onClick={copyId}
-                    aria-label="Copy ID"
-                    className="text-[#FA4E49] hover:opacity-80 cursor-pointer"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-bold font-mono-num">
+                <span>UID | {user.id}</span>
+                <button
+                  type="button"
+                  onClick={copyId}
+                  aria-label="Copy User ID"
+                  className="p-0.5 rounded hover:bg-white/20 active:scale-90 transition-transform cursor-pointer"
+                >
+                  <Copy className="w-3.5 h-3.5 text-white" />
+                </button>
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Balance & Quick Links */}
+        <div className="px-3 -mt-7 space-y-3">
+          {/* Wallet Quick Card */}
+          <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100">
             <div className="rounded-xl bg-[#F6F7FC] px-3.5 py-2.5 flex items-center justify-between">
               <div>
                 <div className="text-[11px] text-slate-500">Demo Balance</div>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ChevronDown,
   ChevronLeft,
   Crown,
   Download,
@@ -15,8 +14,6 @@ import {
   ArrowDownCircle,
   ArrowUpCircle,
   LogIn,
-  Tv,
-  Sparkles,
 } from 'lucide-react';
 import { BrandLogo } from './BrandIllustrations';
 import { usePlatform } from '../context/PlatformContext';
@@ -30,7 +27,7 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, balance, language, setLanguage, showToast } = usePlatform();
+  const { user, balance, showToast } = usePlatform();
   const [notifOpen, setNotifOpen] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
 
@@ -45,9 +42,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
   ];
 
   const desktopExtraLinks = [
-    { to: '/wingo', label: 'WinGo Arena', icon: Gamepad2 },
-    { to: '/slots', label: 'Slot Games', icon: Sparkles },
-    { to: '/live', label: 'Live Casino', icon: Tv },
+    { to: '/wingo', label: 'WinGo Lottery', icon: Gamepad2 },
     { to: '/deposit', label: 'Deposit Funds', icon: ArrowDownCircle },
     { to: '/withdraw', label: 'Withdraw', icon: ArrowUpCircle },
     { to: '/vip', label: 'VIP Club', icon: Crown },
@@ -157,10 +152,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
 
       {/* Main Content Shell */}
       <div className="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-8">
-        {/* Top Header: Crisp white on Home (matching screenshot), coral-red on inner pages */}
+        {/* Top Header: Crisp white on Home with L7 Logo in top-left corner, coral-red on inner pages */}
         {isHome ? (
           <header className="sticky top-0 z-30 bg-white border-b border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.03)]">
-            <div className="max-w-4xl mx-auto h-[50px] px-3.5 flex items-center justify-between">
+            <div className="max-w-4xl mx-auto h-[54px] px-3.5 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => navigate('/')}
@@ -169,64 +164,60 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 <BrandLogo variant="red" size="md" />
               </button>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = language === 'en' ? 'bn' : 'en';
-                    setLanguage(next);
-                    showToast(`Language: ${next === 'bn' ? 'বাংলা' : 'English'}`, 'info');
-                  }}
-                  aria-label="Toggle language or notifications"
-                  className="w-8 h-7 rounded-lg bg-[#FFE4E6] text-[#F4363A] flex items-center justify-center hover:bg-rose-200/70 transition-colors cursor-pointer"
-                >
-                  <ChevronDown className="w-4 h-4 stroke-[2.5]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDownloadOpen(true)}
-                  aria-label="Download App"
-                  className="w-8 h-8 rounded-lg text-[#F4363A] flex items-center justify-center hover:bg-rose-50 transition-colors cursor-pointer"
-                >
-                  <Download className="w-5 h-5 stroke-[2.2]" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setDownloadOpen(true)}
+                aria-label="Download App"
+                className="w-9 h-9 rounded-lg text-[#FA554C] flex items-center justify-center hover:bg-rose-50 transition-colors cursor-pointer"
+              >
+                <svg viewBox="0 0 28 22" className="w-7 h-5" aria-hidden="true">
+                  <path
+                    d="M21.5 19H7.2C4.3 19 2 16.7 2 13.8C2 11.2 3.9 9 6.5 8.6C7.5 5.3 10.6 3 14.2 3C18.5 3 22 6.3 22.3 10.5C24.4 11 26 12.9 26 15.1C26 17.3 24 19 21.5 19Z"
+                    fill="#FF6259"
+                  />
+                  <path
+                    d="M14 8V14.5M14 14.5L11.2 11.8M14 14.5L16.8 11.8"
+                    stroke="#FFFFFF"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
             </div>
           </header>
         ) : (
           <header className="sticky top-0 z-30 coral-gradient text-white shadow-sm">
-            <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
-              <div className="w-20 flex items-center justify-start">
+            <div className="max-w-4xl mx-auto h-[54px] px-3 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
                 {showBack ? (
                   <button
                     type="button"
                     onClick={() => navigate(-1)}
                     aria-label="Go back"
-                    className="min-h-[40px] min-w-[40px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
+                    className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => navigate(user ? '/vip' : '/auth')}
-                    className="min-h-[34px] px-2.5 flex items-center gap-1 rounded-full bg-white/15 text-[11px] font-bold hover:bg-white/25 transition-colors cursor-pointer"
-                  >
-                    <Crown className="w-3.5 h-3.5 text-[#FFD13B]" />
-                    <span>{user ? `VIP${user.vipLevel}` : 'Join'}</span>
-                  </button>
-                )}
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="flex items-center cursor-pointer"
+                >
+                  <BrandLogo variant="white" size="sm" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="flex items-center justify-center cursor-pointer"
-              >
-                <BrandLogo variant="white" size="md" />
-              </button>
-
-              <div className="w-20 flex items-center justify-end gap-0.5">
+              <div className="flex items-center justify-end gap-0.5">
+                <button
+                  type="button"
+                  onClick={() => navigate(user ? '/vip' : '/auth')}
+                  className="mr-1 px-2.5 py-1 flex items-center gap-1 rounded-full bg-white/15 text-[11px] font-bold hover:bg-white/25 transition-colors cursor-pointer"
+                >
+                  <Crown className="w-3.5 h-3.5 text-[#FFD13B]" />
+                  <span>{user ? `VIP${user.vipLevel}` : 'Join'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setNotifOpen(true)}

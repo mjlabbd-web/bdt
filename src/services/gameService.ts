@@ -52,19 +52,41 @@ export function getRemainingSeconds(mode: WinGoMode): number {
   return rem === 0 ? duration : rem;
 }
 
+/**
+ * Cryptographically strong unbiased random integer in [0, maxExclusive)
+ * using Web Crypto API (equivalent to international CSPRNG draws).
+ */
+function cryptoRandomInt(maxExclusive: number): number {
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+    const buf = new Uint32Array(1);
+    let rand = 0;
+    do {
+      window.crypto.getRandomValues(buf);
+      rand = buf[0];
+    } while (rand >= limit);
+    return rand % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
 export function createInitialHistory(mode: WinGoMode): WinGoResult[] {
-  const seedNumbers = [2, 1, 6, 9, 2, 0, 7, 4, 5, 8, 3, 1, 9, 0, 6];
-  return seedNumbers.map((num, idx) => ({
-    period: getPeriodId(mode, -(idx + 1)),
-    number: num,
-    size: getSizeForNumber(num),
-    colors: getColorsForNumber(num),
-    timestamp: new Date(Date.now() - (idx + 1) * MODE_DURATION_SECONDS[mode] * 1000).toLocaleTimeString(),
-  }));
+  return Array.from({ length: 50 }, (_, idx) => {
+    const num = cryptoRandomInt(10);
+    return {
+      period: getPeriodId(mode, -(idx + 1)),
+      number: num,
+      size: getSizeForNumber(num),
+      colors: getColorsForNumber(num),
+      timestamp: new Date(
+        Date.now() - (idx + 1) * MODE_DURATION_SECONDS[mode] * 1000
+      ).toLocaleTimeString(),
+    };
+  });
 }
 
 export function simulateDrawResult(period: string): WinGoResult {
-  const num = Math.floor(Math.random() * 10);
+  const num = cryptoRandomInt(10);
   return {
     period,
     number: num,
