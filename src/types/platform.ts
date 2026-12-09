@@ -58,6 +58,7 @@ export interface DemoBet {
   amount: number;
   status: 'Pending' | 'Won' | 'Lost';
   payout: number;
+  timestamp?: string;
 }
 
 export interface TransactionRecord {

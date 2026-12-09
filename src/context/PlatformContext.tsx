@@ -208,11 +208,17 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setUser(nextUser);
         updateDemoUserProfile(nextUser);
       }
+      const now = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const formattedTs = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(
+        now.getHours()
+      )}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       const newBet: DemoBet = {
         ...bet,
         id: `BET-${Date.now()}-${Math.floor(Math.random() * 999)}`,
         status: 'Pending',
         payout: 0,
+        timestamp: formattedTs,
       };
       setBets((prev) => [newBet, ...prev]);
       setTransactions((prev) => [

@@ -1,107 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, HelpCircle, Users } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DemoBet, WinGoResult } from '../types/platform';
+import { ModalSheet } from './ModalSheet';
 
 interface WinGoBottomTabsProps {
-  activeTab: 'history' | 'chart' | 'strategy';
+  activeTab: 'history' | 'chart' | 'myhistory';
   history: WinGoResult[];
   bets: DemoBet[];
-  onFollowStrategy: (selection: string) => void;
-  onShowInfo: (msg: string) => void;
 }
-
-const LionAvatar: React.FC = () => (
-  <div className="w-11 h-11 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
-    <svg viewBox="0 0 64 64" className="w-10 h-10" aria-hidden="true">
-      {/* Mane */}
-      <circle cx="32" cy="32" r="26" fill="#C2591B" />
-      <circle cx="32" cy="32" r="22" fill="#E07A22" />
-      {/* Ears */}
-      <circle cx="17" cy="18" r="5" fill="#FBBF24" />
-      <circle cx="47" cy="18" r="5" fill="#FBBF24" />
-      {/* Face */}
-      <circle cx="32" cy="34" r="16" fill="#FCD34D" />
-      {/* Eyes */}
-      <circle cx="26" cy="31" r="2.6" fill="#1E293B" />
-      <circle cx="38" cy="31" r="2.6" fill="#1E293B" />
-      <circle cx="25.3" cy="30" r="0.9" fill="#FFFFFF" />
-      <circle cx="37.3" cy="30" r="0.9" fill="#FFFFFF" />
-      {/* Snout & Nose */}
-      <ellipse cx="32" cy="38" rx="6.5" ry="4.5" fill="#FEF3C7" />
-      <polygon points="29,35 35,35 32,38.5" fill="#9A3412" />
-      <path d="M29 40Q32 43 35 40" stroke="#9A3412" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-    </svg>
-  </div>
-);
-
-interface StrategyItem {
-  id: string;
-  title: string;
-  followed: number;
-  author: string;
-  tag1: string;
-  tag1Style: string;
-  tag2: string;
-  roi: string;
-  totalProfit: string;
-  totalBet: string;
-  pick: string;
-}
-
-const STRATEGIES: StrategyItem[] = [
-  {
-    id: 's1',
-    title: 'BigSmall',
-    followed: 2389,
-    author: 'Micheal',
-    tag1: 'follow',
-    tag1Style: 'bg-cyan-50 text-cyan-600 border-cyan-200',
-    tag2: 'martingale',
-    roi: '+97.55%',
-    totalProfit: '৳157,991,691.08',
-    totalBet: '৳2,784,860,575.37',
-    pick: 'Big',
-  },
-  {
-    id: 's2',
-    title: 'BigSmall',
-    followed: 288,
-    author: 'Micheal',
-    tag1: 'Big',
-    tag1Style: 'bg-amber-50 text-amber-600 border-amber-200',
-    tag2: 'martingale',
-    roi: '+96%',
-    totalProfit: '৳14,155,866.80',
-    totalBet: '৳369,203,470.69',
-    pick: 'Big',
-  },
-  {
-    id: 's3',
-    title: 'Color',
-    followed: 116,
-    author: 'Micheal',
-    tag1: 'red',
-    tag1Style: 'bg-rose-50 text-rose-500 border-rose-200',
-    tag2: 'martingale',
-    roi: '+120.5%',
-    totalProfit: '৳1,873,751.56',
-    totalBet: '৳19,725,182.77',
-    pick: 'Red',
-  },
-  {
-    id: 's4',
-    title: 'Color',
-    followed: 263,
-    author: 'Micheal',
-    tag1: 'Green',
-    tag1Style: 'bg-emerald-50 text-emerald-600 border-emerald-200',
-    tag2: 'martingale',
-    roi: '+341%',
-    totalProfit: '৳28,412,900.40',
-    totalBet: '৳94,110,320.15',
-    pick: 'Green',
-  },
-];
 
 function getHistoryNumberStyle(num: number): string {
   if (num === 0) {
@@ -121,14 +27,32 @@ function getChartDotBg(num: number): string {
   return 'bg-[#F64444] text-white';
 }
 
+function getSelectionBadgeClass(selection: string): string {
+  if (selection === 'Small') return 'bg-[#5CA0F2] text-[12px]';
+  if (selection === 'Big') return 'bg-[#F59E2D] text-[12px]';
+  if (selection === 'Green') return 'bg-[#16B964] text-[11px]';
+  if (selection === 'Red') return 'bg-[#F64444] text-[12px]';
+  if (selection === 'Violet') return 'bg-[#9B51E0] text-[11px]';
+  const n = Number(selection);
+  if (!Number.isNaN(n)) {
+    if (n === 0) return 'bg-gradient-to-br from-[#F64444] to-[#9B51E0] text-lg font-black';
+    if (n === 5) return 'bg-gradient-to-br from-[#16B964] to-[#9B51E0] text-lg font-black';
+    if ([1, 3, 7, 9].includes(n)) return 'bg-[#16B964] text-lg font-black';
+    return 'bg-[#F64444] text-lg font-black';
+  }
+  return 'bg-[#0284C7] text-[11px]';
+}
+
 export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
   activeTab,
   history,
   bets,
-  onFollowStrategy,
-  onShowInfo,
 }) => {
   const [page, setPage] = useState(1);
+  const [myPage, setMyPage] = useState(1);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
+
   const pageSize = 10;
   const totalPages = Math.max(1, Math.ceil(history.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -139,6 +63,17 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
   );
 
   const chartRows = useMemo(() => history.slice(0, 10), [history]);
+
+  const settledHistory = useMemo(
+    () => bets.filter((b) => b.status === 'Won' || b.status === 'Lost'),
+    [bets]
+  );
+  const myTotalPages = Math.max(1, Math.ceil(settledHistory.length / pageSize));
+  const safeMyPage = Math.min(myPage, myTotalPages);
+  const pagedMyHistory = useMemo(
+    () => settledHistory.slice((safeMyPage - 1) * pageSize, safeMyPage * pageSize),
+    [settledHistory, safeMyPage]
+  );
 
   const digitStats = useMemo(() => {
     const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -214,7 +149,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
           </div>
         </div>
 
-        {/* Pagination Card matching screenshot */}
+        {/* Pagination Card */}
         <div className="rounded-2xl bg-white py-3 px-4 shadow-sm border border-slate-100 flex items-center justify-center gap-6">
           <button
             type="button"
@@ -265,7 +200,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
 
     return (
       <div className="rounded-2xl bg-white overflow-hidden shadow-sm border border-slate-100">
-        {/* Coral Header */}
+        {/* Header */}
         <div className="coral-gradient grid grid-cols-12 px-3 py-3 text-white text-xs font-bold">
           <div className="col-span-5">Period</div>
           <div className="col-span-7 text-center">Number</div>
@@ -342,7 +277,6 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
               </div>
 
               <div className="col-span-7 relative h-full flex items-center">
-                {/* Draw SVG polyline once inside first row span across full height */}
                 {idx === 0 && (
                   <svg
                     viewBox={`0 0 1000 ${svgHeight}`}
@@ -394,111 +328,209 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
     );
   }
 
-  // Follow Strategy Tab matching Screenshot 1
+  // My History Tab (Only settled Win / Lose trades)
+  const totalWins = settledHistory.filter((b) => b.status === 'Won').length;
+  const totalLosses = settledHistory.filter((b) => b.status === 'Lost').length;
+  const totalWonSum = settledHistory
+    .filter((b) => b.status === 'Won')
+    .reduce((acc, b) => acc + b.payout, 0);
+  const totalLossSum = settledHistory
+    .filter((b) => b.status === 'Lost')
+    .reduce((acc, b) => acc + b.amount, 0);
+
   return (
     <div className="space-y-3">
-      {STRATEGIES.map((st) => (
-        <div
-          key={st.id}
-          className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3"
-        >
-          {/* Header: Lion Avatar + Title + Followed Count + Tags */}
-          <div className="flex items-start gap-3">
-            <div className="flex flex-col items-center gap-1">
-              <LionAvatar />
-              <span className="text-[11px] font-medium text-slate-500">{st.author}</span>
-            </div>
-
-            <div className="flex-1 min-w-0 space-y-1.5">
-              <div className="text-sm font-extrabold text-slate-900">{st.title}</div>
-              <div className="flex items-center gap-1 text-xs font-bold text-[#0284C7]">
-                <Users className="w-3.5 h-3.5" />
-                <span className="font-mono-num">{st.followed}</span>
-                <span className="text-slate-500 font-medium">followed</span>
-              </div>
-              <div className="flex items-center gap-2 pt-0.5">
-                <span
-                  className={`px-3 py-0.5 rounded-full text-[11px] font-semibold border ${st.tag1Style}`}
-                >
-                  {st.tag1}
-                </span>
-                <span className="px-3 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 border border-slate-200">
-                  {st.tag2}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Metrics */}
-          <div className="space-y-1.5 text-xs pt-1">
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500">Return on Investment</span>
-              <span className="text-lg font-extrabold text-[#0284C7] font-mono-num">
-                {st.roi}
-              </span>
-              <button
-                type="button"
-                onClick={() => onShowInfo(`${st.title} (${st.tag1}) simulated demo ROI metric.`)}
-                aria-label="ROI info"
-                className="text-slate-400 hover:text-slate-600 cursor-pointer"
-              >
-                <HelpCircle className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 text-slate-500">
-                <span>Total Profit</span>
-                <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-              </span>
-              <span className="font-bold text-slate-900 font-mono-num">{st.totalProfit}</span>
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 text-slate-500">
-                <span>Total bet amount</span>
-                <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-              </span>
-              <span className="font-bold text-slate-900 font-mono-num">{st.totalBet}</span>
-            </div>
-          </div>
-
-          {/* Full-width Sky-Navy CTA */}
+      <div className="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
+        {/* Top-right Detail > pill button matching screenshot */}
+        <div className="px-3.5 pt-3 pb-1 flex justify-end">
           <button
             type="button"
-            onClick={() => onFollowStrategy(st.pick)}
-            className="w-full py-2.5 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#1E3A8A] text-white text-sm font-bold shadow-sm active:scale-[0.99] transition-transform cursor-pointer"
+            onClick={() => setDetailOpen(true)}
+            className="inline-flex items-center gap-1 rounded-full border border-[#F5A623] px-3 py-1 text-[11px] font-semibold text-[#F5A623] hover:bg-amber-50 active:scale-95 transition-all cursor-pointer"
           >
-            Follow Strategy
+            <span>Detail</span>
+            <span className="w-3.5 h-3.5 rounded-full border border-[#F5A623] flex items-center justify-center">
+              <ChevronRight className="w-2.5 h-2.5" />
+            </span>
           </button>
         </div>
-      ))}
 
-      {bets.length > 0 && (
-        <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-2">
-          <div className="text-xs font-bold text-slate-700">Your Recent Demo Entries</div>
-          {bets.slice(0, 5).map((b) => (
-            <div
-              key={b.id}
-              className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2 text-xs"
-            >
-              <div>
-                <span className="font-bold text-slate-900">{b.selection}</span>
-                <span className="text-slate-400 ml-2 font-mono-num">...{b.period.slice(-6)}</span>
-              </div>
-              <div className="font-mono-num font-bold">
-                {b.status === 'Won' ? (
-                  <span className="text-[#16B964]">+৳{b.payout.toFixed(2)}</span>
-                ) : b.status === 'Lost' ? (
-                  <span className="text-slate-400">-৳{b.amount.toFixed(2)}</span>
-                ) : (
-                  <span className="text-amber-500">Pending (৳{b.amount})</span>
+        {/* Win / Lose History Rows or Clean Empty State */}
+        {pagedMyHistory.length === 0 ? (
+          <div className="px-4 py-10 text-center space-y-1.5">
+            <div className="text-sm font-bold text-slate-700">No Win / Lose History Yet</div>
+            <p className="text-xs text-slate-400">
+              Your settled Win and Lose results will appear here after your round completes.
+            </p>
+          </div>
+        ) : (
+        <div className="divide-y divide-slate-100">
+          {pagedMyHistory.map((item) => {
+            const isWin = item.status === 'Won';
+            const isLost = item.status === 'Lost';
+            const isExpanded = expandedId === item.id;
+
+            const amountFormatted = (isWin ? item.payout : item.amount).toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            });
+
+            return (
+              <div key={item.id} className="px-3.5 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => setExpandedId(isExpanded ? null : item.id)}
+                  className="w-full flex items-center justify-between gap-2.5 text-left cursor-pointer"
+                >
+                  {/* Left: Selection Rounded Square Badge */}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0 shadow-2xs ${getSelectionBadgeClass(
+                        item.selection
+                      )}`}
+                    >
+                      {item.selection}
+                    </span>
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 text-[13px] font-semibold text-slate-800 font-mono-num">
+                        <span className="truncate">{item.period}</span>
+                        <span className="text-[9px] text-slate-500">▾</span>
+                      </div>
+                      <div className="text-[11px] text-slate-400 font-mono-num mt-0.5">
+                        {item.timestamp || 'Just now'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right: Win / Lose Outlined Pill + Amount */}
+                  <div className="flex flex-col items-end shrink-0">
+                    <span
+                      className={`min-w-[74px] text-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold leading-tight ${
+                        isWin
+                          ? 'border-[#25C16F] text-[#25C16F]'
+                          : isLost
+                          ? 'border-[#F65347] text-[#F65347]'
+                          : 'border-amber-400 text-amber-600'
+                      }`}
+                    >
+                      {isWin ? 'Win' : isLost ? 'Lose' : 'Pending'}
+                    </span>
+                    <span
+                      className={`text-[12.5px] font-semibold font-mono-num mt-1 ${
+                        isWin
+                          ? 'text-[#25C16F]'
+                          : isLost
+                          ? 'text-[#F65347]'
+                          : 'text-amber-600'
+                      }`}
+                    >
+                      {isWin ? `+৳${amountFormatted}` : `-৳${amountFormatted}`}
+                    </span>
+                  </div>
+                </button>
+
+                {isExpanded && (
+                  <div className="mt-2.5 rounded-xl bg-[#EEF4FB] px-3 py-2 text-[11px] text-slate-600 space-y-1">
+                    <div className="flex justify-between">
+                      <span>Order Number</span>
+                      <span className="font-mono-num font-bold text-slate-800">{item.id}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Select</span>
+                      <span className="font-bold text-slate-800">
+                        {item.selection} (X{item.multiplier})
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Purchase Amount</span>
+                      <span className="font-mono-num font-bold text-slate-800">
+                        ৳{item.amount.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Status</span>
+                      <span
+                        className={`font-bold ${
+                          isWin ? 'text-[#25C16F]' : isLost ? 'text-[#F65347]' : 'text-amber-600'
+                        }`}
+                      >
+                        {isWin ? 'Win' : isLost ? 'Lose' : 'Pending'}
+                      </span>
+                    </div>
+                  </div>
                 )}
               </div>
-            </div>
-          ))}
+            );
+          })}
+        </div>
+        )}
+      </div>
+
+      {/* Pagination Card */}
+      {settledHistory.length > 0 && (
+        <div className="rounded-2xl bg-white py-3 px-4 shadow-sm border border-slate-100 flex items-center justify-center gap-6">
+          <button
+            type="button"
+            disabled={safeMyPage <= 1}
+            onClick={() => setMyPage((p) => Math.max(1, p - 1))}
+            aria-label="Previous history page"
+            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+              safeMyPage <= 1
+                ? 'bg-[#F3F4F8] text-slate-400 cursor-not-allowed'
+                : 'coral-gradient text-white shadow-xs'
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <span className="text-xs font-semibold text-slate-700 font-mono-num">
+            {safeMyPage}/{myTotalPages}
+          </span>
+
+          <button
+            type="button"
+            disabled={safeMyPage >= myTotalPages}
+            onClick={() => setMyPage((p) => Math.min(myTotalPages, p + 1))}
+            aria-label="Next history page"
+            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+              safeMyPage >= myTotalPages
+                ? 'bg-[#F3F4F8] text-slate-400 cursor-not-allowed'
+                : 'coral-gradient text-white shadow-xs'
+            }`}
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       )}
+
+      {/* Detail Summary Modal */}
+      <ModalSheet
+        open={detailOpen}
+        onClose={() => setDetailOpen(false)}
+        title="My Win & Lose History Detail"
+      >
+        <div className="space-y-3 text-xs">
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center">
+              <div className="text-emerald-700 font-semibold">Total Wins ({totalWins})</div>
+              <div className="text-base font-extrabold text-[#25C16F] font-mono-num mt-0.5">
+                +৳{totalWonSum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+            </div>
+            <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-center">
+              <div className="text-rose-700 font-semibold">Total Losses ({totalLosses})</div>
+              <div className="text-base font-extrabold text-[#F65347] font-mono-num mt-0.5">
+                -৳{totalLossSum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+            </div>
+          </div>
+          <p className="text-[11px] text-slate-500">
+            Tap any entry in My History to view the period ID, selected side, multiplier, and order
+            details.
+          </p>
+        </div>
+      </ModalSheet>
     </div>
   );
 };

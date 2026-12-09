@@ -56,7 +56,7 @@ export const WinGoPage: React.FC = () => {
     [WinGoMode.MIN_5]: createInitialHistory(WinGoMode.MIN_5),
   }));
   const [multiplier, setMultiplier] = useState<number>(1);
-  const [activeTab, setActiveTab] = useState<'history' | 'chart' | 'strategy'>('history');
+  const [activeTab, setActiveTab] = useState<'history' | 'chart' | 'myhistory'>('history');
   const [highlightedNum, setHighlightedNum] = useState<number | null>(null);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
 
@@ -394,12 +394,12 @@ export const WinGoPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Tabs: Game history / Chart / Follow Strategy */}
+          {/* Tabs: Game history / Chart / My History */}
           <div className="grid grid-cols-3 gap-2">
             {[
               { id: 'history', label: 'Game history' },
               { id: 'chart', label: 'Chart' },
-              { id: 'strategy', label: 'Follow Strategy' },
+              { id: 'myhistory', label: 'My History' },
             ].map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -424,8 +424,6 @@ export const WinGoPage: React.FC = () => {
             activeTab={activeTab}
             history={currentHistory}
             bets={bets}
-            onFollowStrategy={(pick) => openSlip(pick)}
-            onShowInfo={(msg) => showToast(msg, 'info')}
           />
         </div>
       </div>
