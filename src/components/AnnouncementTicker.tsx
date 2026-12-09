@@ -13,7 +13,7 @@ export const AnnouncementTicker: React.FC<{ compact?: boolean }> = ({ compact = 
         }`}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <Volume2 className="w-4 h-4 text-[#F4363A] shrink-0" />
+          <Volume2 className="w-4 h-4 text-[#0284C7] shrink-0" />
           <div className="overflow-hidden flex-1">
             <div className="animate-ticker text-[12px] font-medium text-slate-700">
               <span className="pr-10">

@@ -119,7 +119,7 @@ export const DepositPage: React.FC = () => {
                     <div className={`text-[11px] ${active ? 'text-white/90' : 'text-slate-500'}`}>
                       {ch.range}
                     </div>
-                    <div className={`text-[11px] font-semibold ${active ? 'text-amber-200' : 'text-[#FA4E49]'}`}>
+                    <div className={`text-[11px] font-semibold ${active ? 'text-amber-200' : 'text-[#0284C7]'}`}>
                       {ch.bonus}
                     </div>
                   </div>
@@ -146,7 +146,7 @@ export const DepositPage: React.FC = () => {
                   onClick={() => setAmount(val)}
                   className={`py-2 rounded-lg text-xs font-extrabold font-mono-num border transition-colors cursor-pointer ${
                     active
-                      ? 'border-[#FA4E49] bg-rose-50 text-[#FA4E49]'
+                      ? 'border-[#0284C7] bg-sky-50 text-[#0284C7]'
                       : 'border-slate-200 bg-white text-slate-700'
                   }`}
                 >
@@ -156,8 +156,8 @@ export const DepositPage: React.FC = () => {
             })}
           </div>
 
-          <div className="rounded-xl bg-[#F6F7FC] px-3 py-2.5 flex items-center gap-2">
-            <span className="text-base font-extrabold text-[#FA4E49]">৳</span>
+          <div className="rounded-xl bg-[#EEF4FB] px-3 py-2.5 flex items-center gap-2">
+            <span className="text-base font-extrabold text-[#0284C7]">৳</span>
             <input
               type="number"
               min="1"
@@ -170,7 +170,7 @@ export const DepositPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setConfirmOpen(true)}
-            className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold shadow-md shadow-[#FA4E49]/25 active:scale-[0.99] transition-transform cursor-pointer"
+            className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold shadow-md shadow-[#0284C7]/25 active:scale-[0.99] transition-transform cursor-pointer"
           >
             Deposit (Simulated Demo)
           </button>
@@ -179,7 +179,7 @@ export const DepositPage: React.FC = () => {
         {/* Deposit History */}
         <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-2.5">
           <div className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
-            <History className="w-4 h-4 text-[#FA4E49]" />
+            <History className="w-4 h-4 text-[#0284C7]" />
             <span>Deposit history</span>
           </div>
           <div className="divide-y divide-slate-100">

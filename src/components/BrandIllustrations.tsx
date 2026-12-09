@@ -14,7 +14,7 @@ export const BrandLogo: React.FC<{
 
   const textColor =
     variant === 'red'
-      ? 'text-[#F4363A]'
+      ? 'text-[#0F296B]'
       : variant === 'gold'
       ? 'bg-gradient-to-b from-[#FFF3A1] via-[#FFD13B] to-[#F59E0B] bg-clip-text text-transparent drop-shadow-sm'
       : 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]';
@@ -196,8 +196,8 @@ export const FiveDBannerArt: React.FC = () => (
 
 export const TrxBannerArt: React.FC = () => (
   <div className="relative flex items-center justify-end w-24 h-16 shrink-0" aria-hidden="true">
-    <div className="w-11 h-11 rounded-full bg-white/95 shadow-md flex items-center justify-center border-2 border-amber-300 z-20">
-      <span className="text-xs font-black text-[#FA4E49]">TRX</span>
+    <div className="w-11 h-11 rounded-full bg-white/95 shadow-md flex items-center justify-center border-2 border-sky-300 z-20">
+      <span className="text-xs font-black text-[#0284C7]">TRX</span>
     </div>
     <span className="wingo-ball wingo-ball-green w-7 h-7 text-[11px] -ml-2 -mt-6 z-10">7</span>
   </div>
@@ -238,21 +238,21 @@ export const AnimeAvatar: React.FC<{ size?: 'md' | 'lg' }> = ({ size = 'md' }) =
   const dim = size === 'lg' ? 'w-16 h-16' : 'w-14 h-14';
   return (
     <div
-      className={`${dim} rounded-full overflow-hidden border-2 border-white shadow-md bg-gradient-to-b from-[#FFD4D8] to-[#FF9AA6] shrink-0 flex items-center justify-center`}
+      className={`${dim} rounded-full overflow-hidden border-2 border-white shadow-md bg-gradient-to-b from-[#BAE6FD] to-[#38BDF8] shrink-0 flex items-center justify-center`}
     >
       <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
         <defs>
           <linearGradient id="animeHair" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2E294E" />
-            <stop offset="100%" stopColor="#5C3D7A" />
+            <stop offset="0%" stopColor="#0F172A" />
+            <stop offset="100%" stopColor="#1E3A8A" />
           </linearGradient>
           <linearGradient id="animeJacket" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#FF5248" />
-            <stop offset="100%" stopColor="#D9264B" />
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#1E3A8A" />
           </linearGradient>
         </defs>
         {/* Background glow */}
-        <circle cx="40" cy="40" r="40" fill="#FFE6EA" />
+        <circle cx="40" cy="40" r="40" fill="#E0F2FE" />
         {/* Back hair */}
         <path d="M16 42C16 20 26 12 40 12C54 12 64 20 64 42L62 64H18Z" fill="url(#animeHair)" />
         {/* Shoulders / Jacket */}
@@ -284,26 +284,26 @@ export const GiftsEnvelopeIllustration: React.FC = () => (
   <svg viewBox="0 0 160 100" className="w-full h-28" aria-hidden="true">
     <defs>
       <linearGradient id="giftBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#FF7A6E" />
-        <stop offset="100%" stopColor="#FFB09C" />
+        <stop offset="0%" stopColor="#38BDF8" />
+        <stop offset="100%" stopColor="#1E3A8A" />
       </linearGradient>
       <linearGradient id="envRed" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#FF4B5C" />
-        <stop offset="100%" stopColor="#D61F3C" />
+        <stop offset="0%" stopColor="#0EA5E9" />
+        <stop offset="100%" stopColor="#1E40AF" />
       </linearGradient>
     </defs>
     <rect width="160" height="100" fill="url(#giftBg)" />
     {/* Soft podium */}
-    <ellipse cx="82" cy="96" rx="54" ry="14" fill="#FFDCD4" opacity="0.8" />
-    {/* Back smaller red envelope */}
+    <ellipse cx="82" cy="96" rx="54" ry="14" fill="#BAE6FD" opacity="0.5" />
+    {/* Back smaller envelope */}
     <g transform="translate(26 22) rotate(-14)">
-      <rect width="42" height="58" rx="7" fill="url(#envRed)" stroke="#FF9AA6" strokeWidth="1" />
+      <rect width="42" height="58" rx="7" fill="url(#envRed)" stroke="#7DD3FC" strokeWidth="1" />
       <path d="M0 14Q21 26 42 14" fill="none" stroke="#FFD166" strokeWidth="2" />
       <circle cx="21" cy="21" r="6" fill="#FBBF24" stroke="#FEF08A" strokeWidth="1" />
     </g>
-    {/* Front larger red envelope */}
+    {/* Front larger envelope */}
     <g transform="translate(66 8) rotate(12)">
-      <rect width="54" height="72" rx="9" fill="url(#envRed)" stroke="#FFB3BC" strokeWidth="1.2" />
+      <rect width="54" height="72" rx="9" fill="url(#envRed)" stroke="#BAE6FD" strokeWidth="1.2" />
       <path d="M0 18Q27 34 54 18" fill="none" stroke="#FFD166" strokeWidth="2.4" />
       <circle cx="27" cy="28" r="8.5" fill="#FBBF24" stroke="#FEF08A" strokeWidth="1.5" />
     </g>
@@ -318,8 +318,8 @@ export const AttendanceCalendarIllustration: React.FC = () => (
   <svg viewBox="0 0 160 100" className="w-full h-28" aria-hidden="true">
     <defs>
       <linearGradient id="attBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#FF7A6E" />
-        <stop offset="100%" stopColor="#FFB09C" />
+        <stop offset="0%" stopColor="#38BDF8" />
+        <stop offset="100%" stopColor="#1E3A8A" />
       </linearGradient>
     </defs>
     <rect width="160" height="100" fill="url(#attBg)" />
@@ -337,9 +337,9 @@ export const AttendanceCalendarIllustration: React.FC = () => (
       <text x="13" y="10" textAnchor="middle" fontSize="7" fontWeight="900" fill="#B45309">100</text>
     </g>
     {/* Green leaves */}
-    <ellipse cx="44" cy="48" rx="14" ry="8" transform="rotate(-35 44 48)" fill="#84CC16" />
-    {/* Coral box base */}
-    <rect x="34" y="66" width="92" height="34" rx="6" fill="#FF5D52" />
+    <ellipse cx="44" cy="48" rx="14" ry="8" transform="rotate(-35 44 48)" fill="#34D399" />
+    {/* Navy box base */}
+    <rect x="34" y="66" width="92" height="34" rx="6" fill="#0F296B" />
     {/* Spiral calendar pad */}
     <g transform="translate(46 16) rotate(-10)">
       <rect width="58" height="58" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />

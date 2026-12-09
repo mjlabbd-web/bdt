@@ -119,7 +119,7 @@ export const WalletPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/withdraw')}
-                className="py-2 rounded-xl bg-rose-50 text-[#FA4E49] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-rose-100/80 cursor-pointer"
+                className="py-2 rounded-xl bg-sky-50 text-[#1E3A8A] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-sky-100/80 cursor-pointer"
               >
                 <ArrowUpCircle className="w-4 h-4" />
                 <span>Withdraw</span>
@@ -153,7 +153,7 @@ export const WalletPage: React.FC = () => {
                   onClick={() => setQuickAmount(String(amt))}
                   className={`py-1.5 rounded-lg text-xs font-bold font-mono-num border transition-colors cursor-pointer ${
                     Number(quickAmount) === amt
-                      ? 'border-[#FA4E49] bg-rose-50 text-[#FA4E49]'
+                      ? 'border-[#0284C7] bg-sky-50 text-[#0284C7]'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -162,8 +162,8 @@ export const WalletPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="rounded-xl bg-[#F6F7FC] px-3 py-2 flex items-center gap-2">
-              <span className="text-base font-extrabold text-[#FA4E49]">৳</span>
+            <div className="rounded-xl bg-[#EEF4FB] px-3 py-2 flex items-center gap-2">
+              <span className="text-base font-extrabold text-[#0284C7]">৳</span>
               <input
                 type="number"
                 min="0"
@@ -175,13 +175,13 @@ export const WalletPage: React.FC = () => {
 
             <div className="text-[11px] text-slate-500 font-medium">
               Withdrawable balance{' '}
-              <span className="font-bold text-[#FA4E49] font-mono-num">৳{balance.toFixed(2)}</span>
+              <span className="font-bold text-[#0284C7] font-mono-num">৳{balance.toFixed(2)}</span>
             </div>
 
             <button
               type="button"
               onClick={handleQuickWithdraw}
-              className="w-full py-2.5 rounded-full bg-slate-300 hover:bg-[#FA4E49] text-white text-sm font-bold transition-colors cursor-pointer"
+              className="w-full py-2.5 rounded-full bg-[#1E3A8A] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors cursor-pointer"
             >
               Withdraw
             </button>
@@ -242,7 +242,7 @@ export const WalletPage: React.FC = () => {
                   <div className="text-right">
                     <div
                       className={`font-extrabold font-mono-num ${
-                        tx.type === TransactionType.DEPOSIT ? 'text-[#16B964]' : 'text-[#FA4E49]'
+                        tx.type === TransactionType.DEPOSIT ? 'text-[#16B964]' : 'text-[#1E3A8A]'
                       }`}
                     >
                       {tx.type === TransactionType.DEPOSIT ? '+' : '-'}৳{tx.amount.toFixed(2)}

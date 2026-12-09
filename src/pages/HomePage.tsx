@@ -25,7 +25,7 @@ export const HomePage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/promotion')}
-          className="w-full rounded-2xl overflow-hidden shadow-sm border border-rose-100 bg-[#5C0808] block cursor-pointer active:scale-[0.99] transition-transform"
+          className="w-full rounded-2xl overflow-hidden shadow-sm border border-sky-200/70 bg-[#0F172A] block cursor-pointer active:scale-[0.99] transition-transform"
         >
           <img
             src={PARTNER_BANNER_URL}
@@ -42,7 +42,7 @@ export const HomePage: React.FC = () => {
         {/* | Lottery Section (Win Go, K3, 5D Win, TRX Win) */}
         <section className="pt-1 space-y-2.5">
           <div className="flex items-center gap-2 px-0.5">
-            <span className="w-1 h-4 rounded-full bg-[#F4363A]" aria-hidden="true" />
+            <span className="w-1 h-4 rounded-full bg-[#0284C7]" aria-hidden="true" />
             <h2 className="text-base font-extrabold text-slate-900">Lottery</h2>
           </div>
 
@@ -120,7 +120,7 @@ export const HomePage: React.FC = () => {
             onClick={() =>
               showToast('Use browser menu → Add to Home Screen for quick mobile access.', 'info')
             }
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF7066] to-[#F4363A] px-4 py-2 text-white text-xs font-bold shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#1E3A8A] px-4 py-2 text-white text-xs font-bold shadow-sm cursor-pointer"
           >
             <img
               src={L7_LOGO_URL}

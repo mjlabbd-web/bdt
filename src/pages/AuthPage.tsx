@@ -40,8 +40,8 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F6FA] flex flex-col">
-      {/* Top Coral Brand Header */}
+    <div className="min-h-screen bg-[#F2F6FC] flex flex-col">
+      {/* Top Sky-Navy Brand Header */}
       <div className="coral-gradient pt-8 pb-12 px-4 flex flex-col items-center text-center text-white rounded-b-[32px] shadow-sm">
         <BrandLogo variant="white" size="lg" />
         <p className="text-xs font-medium text-white/90 mt-2">
@@ -53,7 +53,7 @@ export const AuthPage: React.FC = () => {
       <div className="w-full max-w-md mx-auto px-4 -mt-7 pb-10">
         <div className="rounded-3xl bg-white p-5 shadow-md border border-slate-100 space-y-5">
           {/* Register / Login Segmented Switch */}
-          <div className="grid grid-cols-2 p-1 rounded-full bg-[#F6F7FC]">
+          <div className="grid grid-cols-2 p-1 rounded-full bg-[#EEF4FB]">
             <button
               type="button"
               onClick={() => {
@@ -84,8 +84,8 @@ export const AuthPage: React.FC = () => {
             {/* Phone Number */}
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-700">Phone Number</label>
-              <div className="flex items-center gap-2 rounded-xl bg-[#F6F7FC] px-3 py-2.5 border border-slate-200 focus-within:border-[#FA4E49]">
-                <Phone className="w-4 h-4 text-[#FA4E49] shrink-0" />
+              <div className="flex items-center gap-2 rounded-xl bg-[#EEF4FB] px-3 py-2.5 border border-slate-200 focus-within:border-[#0284C7]">
+                <Phone className="w-4 h-4 text-[#0284C7] shrink-0" />
                 <span className="text-xs font-bold text-slate-600 border-r border-slate-300 pr-2">
                   +880
                 </span>
@@ -103,8 +103,8 @@ export const AuthPage: React.FC = () => {
             {/* Password */}
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-700">Password</label>
-              <div className="flex items-center gap-2 rounded-xl bg-[#F6F7FC] px-3 py-2.5 border border-slate-200 focus-within:border-[#FA4E49]">
-                <Lock className="w-4 h-4 text-[#FA4E49] shrink-0" />
+              <div className="flex items-center gap-2 rounded-xl bg-[#EEF4FB] px-3 py-2.5 border border-slate-200 focus-within:border-[#0284C7]">
+                <Lock className="w-4 h-4 text-[#0284C7] shrink-0" />
                 <input
                   type={showPass ? 'text' : 'password'}
                   required
@@ -129,8 +129,8 @@ export const AuthPage: React.FC = () => {
               <>
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700">Confirm Password</label>
-                  <div className="flex items-center gap-2 rounded-xl bg-[#F6F7FC] px-3 py-2.5 border border-slate-200 focus-within:border-[#FA4E49]">
-                    <Lock className="w-4 h-4 text-[#FA4E49] shrink-0" />
+                  <div className="flex items-center gap-2 rounded-xl bg-[#EEF4FB] px-3 py-2.5 border border-slate-200 focus-within:border-[#0284C7]">
+                    <Lock className="w-4 h-4 text-[#0284C7] shrink-0" />
                     <input
                       type={showPass ? 'text' : 'password'}
                       required
@@ -144,8 +144,8 @@ export const AuthPage: React.FC = () => {
 
                 <div className="space-y-1">
                   <label className="text-xs font-bold text-slate-700">Invitation Code</label>
-                  <div className="flex items-center gap-2 rounded-xl bg-[#F6F7FC] px-3 py-2.5 border border-slate-200">
-                    <Ticket className="w-4 h-4 text-[#FA4E49] shrink-0" />
+                  <div className="flex items-center gap-2 rounded-xl bg-[#EEF4FB] px-3 py-2.5 border border-slate-200">
+                    <Ticket className="w-4 h-4 text-[#0284C7] shrink-0" />
                     <input
                       type="text"
                       value={inviteCode}
@@ -165,7 +165,7 @@ export const AuthPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold shadow-md shadow-[#FA4E49]/25 active:scale-[0.99] transition-transform cursor-pointer"
+              className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold shadow-md shadow-[#0284C7]/25 active:scale-[0.99] transition-transform cursor-pointer"
             >
               {tab === 'register' ? 'Register Now' : 'Login'}
             </button>
@@ -177,7 +177,7 @@ export const AuthPage: React.FC = () => {
               enterAsDemo();
               navigate('/');
             }}
-            className="w-full py-2.5 rounded-full border border-rose-200 text-[#FA4E49] text-xs font-bold hover:bg-rose-50 transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-full border border-sky-200 text-[#0284C7] text-xs font-bold hover:bg-sky-50 transition-colors cursor-pointer"
           >
             Continue with Demo Account
           </button>

@@ -34,7 +34,7 @@ export const PromotionPage: React.FC = () => {
         <div className="bg-gradient-to-b from-white to-[#F7F8FC] px-4 pt-4 pb-5 text-center border-b border-slate-100">
           <div className="text-xs font-semibold text-slate-500">Yesterday&apos;s total commission</div>
           <div className="text-3xl font-extrabold text-slate-900 font-mono-num mt-1">৳0.00</div>
-          <div className="mt-1.5 inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-semibold text-[#FA4E49]">
+          <div className="mt-1.5 inline-block rounded-full bg-sky-50 px-3 py-0.5 text-[11px] font-semibold text-[#0284C7]">
             Upgrade the level to increase commission income
           </div>
         </div>
@@ -102,7 +102,7 @@ export const PromotionPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveSheet('invite')}
-            className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold tracking-wide shadow-md shadow-[#FA4E49]/25 active:scale-[0.99] transition-transform cursor-pointer"
+            className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold tracking-wide shadow-md shadow-[#0284C7]/25 active:scale-[0.99] transition-transform cursor-pointer"
           >
             INVITATION LINK
           </button>
@@ -115,7 +115,7 @@ export const PromotionPage: React.FC = () => {
               className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-rose-50 text-[#FA4E49] flex items-center justify-center">
+                <span className="w-8 h-8 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
                   <Award className="w-4 h-4" />
                 </span>
                 <span className="text-sm font-semibold text-slate-800">Partner rewards</span>
@@ -136,7 +136,7 @@ export const PromotionPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-1.5 text-xs font-mono-num text-slate-500">
                 <span>{inviteCode}</span>
-                <Copy className="w-3.5 h-3.5 text-[#FA4E49]" />
+                <Copy className="w-3.5 h-3.5 text-[#0284C7]" />
               </div>
             </button>
 
@@ -223,7 +223,7 @@ export const PromotionPage: React.FC = () => {
               className="flex items-center justify-between rounded-xl bg-[#F6F7FC] p-3"
             >
               <span className="font-semibold text-slate-700">{item.tier}</span>
-              <span className="font-extrabold text-[#FA4E49] font-mono-num">{item.reward}</span>
+              <span className="font-extrabold text-[#0284C7] font-mono-num">{item.reward}</span>
             </div>
           ))}
         </div>
@@ -261,7 +261,7 @@ export const PromotionPage: React.FC = () => {
           </div>
           <div className="flex justify-between py-2">
             <span>Settlement Schedule</span>
-            <span className="font-bold text-[#FA4E49]">Daily 01:00 AM</span>
+            <span className="font-bold text-[#0284C7]">Daily 01:00 AM</span>
           </div>
         </div>
       </ModalSheet>

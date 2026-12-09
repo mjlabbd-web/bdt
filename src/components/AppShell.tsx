@@ -49,7 +49,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F6FA] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F2F6FC] flex flex-col lg:flex-row">
       {/* Desktop Left Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 z-30">
         <div className="coral-gradient px-5 py-5 flex items-center justify-between">
@@ -64,10 +64,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
         {/* User Wallet Summary */}
         <div className="p-4 border-b border-slate-100">
           {user ? (
-            <div className="rounded-xl bg-[#F6F7FC] p-3.5 space-y-2">
+            <div className="rounded-xl bg-[#EEF4FB] p-3.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-700 truncate">{user.username}</span>
-                <span className="text-[11px] font-bold text-[#FA4E49]">VIP{user.vipLevel}</span>
+                <span className="text-[11px] font-bold text-[#0284C7]">VIP{user.vipLevel}</span>
               </div>
               <div className="text-xl font-extrabold text-slate-900 font-mono-num">
                 ৳{balance.toFixed(2)}
@@ -76,14 +76,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 <button
                   type="button"
                   onClick={() => navigate('/deposit')}
-                  className="py-1.5 rounded-lg bg-[#16B964] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
+                  className="py-1.5 rounded-lg bg-[#0EA5E9] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
                 >
                   Deposit
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/withdraw')}
-                  className="py-1.5 rounded-lg bg-[#FA4E49] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
+                  className="py-1.5 rounded-lg bg-[#1E3A8A] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
                 >
                   Withdraw
                 </button>
@@ -112,7 +112,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#FFF1F2] text-[#FA4E49]'
+                      ? 'bg-sky-50 text-[#0284C7]'
                       : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`
                 }
@@ -133,7 +133,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#FFF1F2] text-[#FA4E49]'
+                      ? 'bg-sky-50 text-[#0284C7]'
                       : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`
                 }
@@ -168,12 +168,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 type="button"
                 onClick={() => setDownloadOpen(true)}
                 aria-label="Download App"
-                className="w-9 h-9 rounded-lg text-[#FA554C] flex items-center justify-center hover:bg-rose-50 transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-lg text-[#0284C7] flex items-center justify-center hover:bg-sky-50 transition-colors cursor-pointer"
               >
                 <svg viewBox="0 0 28 22" className="w-7 h-5" aria-hidden="true">
                   <path
                     d="M21.5 19H7.2C4.3 19 2 16.7 2 13.8C2 11.2 3.9 9 6.5 8.6C7.5 5.3 10.6 3 14.2 3C18.5 3 22 6.3 22.3 10.5C24.4 11 26 12.9 26 15.1C26 17.3 24 19 21.5 19Z"
-                    fill="#FF6259"
+                    fill="#0EA5E9"
                   />
                   <path
                     d="M14 8V14.5M14 14.5L11.2 11.8M14 14.5L16.8 11.8"
@@ -260,11 +260,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                   {({ isActive }) => (
                     <>
                       <span
-                        className={`w-12 h-12 rounded-full coral-gradient flex items-center justify-center text-white border-[3px] border-white shadow-md shadow-[#FA4E49]/35 transition-transform ${
+                        className={`w-12 h-12 rounded-full coral-gradient flex items-center justify-center text-white border-[3px] border-white shadow-md shadow-[#0284C7]/35 transition-transform ${
                           isActive ? 'scale-105' : ''
                         }`}
                       >
-                        {/* Diamond Promotion Emblem matching screenshot */}
+                        {/* Diamond Promotion Emblem */}
                         <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" aria-hidden="true">
                           <path
                             d="M5 9L8.5 5H15.5L19 9L12 19L5 9Z"
@@ -273,12 +273,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                             strokeWidth="1.2"
                             strokeLinejoin="round"
                           />
-                          <path d="M8.5 9.5L12 14.5L15.5 9.5" stroke="#FA4E49" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M8.5 9.5L12 14.5L15.5 9.5" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </span>
                       <span
                         className={`text-[10px] font-semibold mt-0.5 leading-tight ${
-                          isActive ? 'text-[#FA4E49]' : 'text-slate-500'
+                          isActive ? 'text-[#0284C7]' : 'text-slate-500'
                         }`}
                       >
                         {item.label}
@@ -301,12 +301,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                   <>
                     <Icon
                       className={`w-5 h-5 transition-colors ${
-                        isActive ? 'text-[#FA4E49]' : 'text-slate-400'
+                        isActive ? 'text-[#0284C7]' : 'text-slate-400'
                       }`}
                     />
                     <span
                       className={`text-[10px] font-semibold mt-0.5 leading-tight ${
-                        isActive ? 'text-[#FA4E49]' : 'text-slate-500'
+                        isActive ? 'text-[#0284C7]' : 'text-slate-500'
                       }`}
                     >
                       {item.label}
@@ -322,8 +322,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
       {/* Notifications Sheet */}
       <ModalSheet open={notifOpen} onClose={() => setNotifOpen(false)} title="Notifications">
         <div className="space-y-3">
-          <div className="rounded-xl bg-[#FFF5F5] p-3.5 border border-rose-100">
-            <p className="text-xs font-bold text-[#FA4E49]">Welcome Bonus Active</p>
+          <div className="rounded-xl bg-sky-50 p-3.5 border border-sky-100">
+            <p className="text-xs font-bold text-[#0284C7]">Welcome Bonus Active</p>
             <p className="text-xs text-slate-600 mt-1">
               Register with your phone number &amp; password to unlock ৳188.00 simulated demo credits.
             </p>

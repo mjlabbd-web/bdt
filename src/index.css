@@ -2,18 +2,18 @@
 
 @layer base {
   :root {
-    --coral-start: #ff5248;
-    --coral-mid: #f93b57;
-    --coral-end: #f22c64;
-    --surface-bg: #f5f6fa;
+    --coral-start: #38bdf8;
+    --coral-mid: #0284c7;
+    --coral-end: #1e3a8a;
+    --surface-bg: #f2f6fc;
     --card-bg: #ffffff;
-    --lavender-soft: #f6f7fc;
+    --lavender-soft: #eef4fb;
   }
 
   html,
   body {
     font-family: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f5f6fa;
+    background-color: #f2f6fc;
     overflow-x: hidden;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -39,15 +39,15 @@
 }
 
 .coral-gradient {
-  background: linear-gradient(135deg, #ff5449 0%, #f93b57 52%, #f12d64 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 46%, #1e3a8a 100%);
 }
 
 .coral-gradient-soft {
-  background: linear-gradient(90deg, #ff7d6b 0%, #fa4b5a 55%, #f53463 100%);
+  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 52%, #1d4ed8 100%);
 }
 
 .coral-banner-gradient {
-  background: linear-gradient(100deg, #ff7a6e 0%, #fc5261 60%, #f73b5d 100%);
+  background: linear-gradient(110deg, #0ea5e9 0%, #1d4ed8 58%, #0f172a 100%);
 }
 
 /* Marquee animation for announcement ticker */

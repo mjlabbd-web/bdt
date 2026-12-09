@@ -35,7 +35,7 @@ export const VipPage: React.FC = () => {
           <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
             <div className="grid grid-cols-2 divide-x divide-slate-100 text-center">
               <div>
-                <div className="text-base font-extrabold text-[#FA4E49] font-mono-num">
+                <div className="text-base font-extrabold text-[#0284C7] font-mono-num">
                   {(user?.exp || 119387).toLocaleString()} EXP
                 </div>
                 <div className="text-[11px] font-medium text-slate-500 mt-0.5">My experience</div>
@@ -53,7 +53,7 @@ export const VipPage: React.FC = () => {
           {/* VIP Benefits Level Selector */}
           <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="w-1 h-4 rounded-full bg-[#FA4E49]" aria-hidden="true" />
+              <span className="w-1 h-4 rounded-full bg-[#0284C7]" aria-hidden="true" />
               <h2 className="text-sm font-extrabold text-slate-900">VIP Benefits level</h2>
             </div>
 
@@ -66,7 +66,7 @@ export const VipPage: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedLevel(tier.level)}
                     className={`rounded-xl py-2 px-1 flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                      active ? 'bg-rose-50 ring-2 ring-[#FA4E49]' : 'bg-[#F6F7FC] hover:bg-slate-100'
+                      active ? 'bg-sky-50 ring-2 ring-[#0284C7]' : 'bg-[#EEF4FB] hover:bg-slate-100'
                     }`}
                   >
                     <span
@@ -77,7 +77,7 @@ export const VipPage: React.FC = () => {
                     </span>
                     <span
                       className={`text-[11px] font-extrabold ${
-                        active ? 'text-[#FA4E49]' : 'text-slate-600'
+                        active ? 'text-[#0284C7]' : 'text-slate-600'
                       }`}
                     >
                       {tier.name}
@@ -88,12 +88,12 @@ export const VipPage: React.FC = () => {
             </div>
 
             {/* Progress bar for selected tier */}
-            <div className="rounded-xl bg-[#F6F7FC] p-3 space-y-1.5">
+            <div className="rounded-xl bg-[#EEF4FB] p-3 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-semibold text-slate-600">
                   {activeTier.name} Requirement
                 </span>
-                <span className="font-bold font-mono-num text-[#FA4E49]">
+                <span className="font-bold font-mono-num text-[#0284C7]">
                   {activeTier.requiredExp.toLocaleString()} EXP
                 </span>
               </div>
@@ -158,7 +158,7 @@ export const VipPage: React.FC = () => {
                 className="w-full py-3 flex items-center justify-between hover:bg-slate-50 rounded-lg px-1 cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-rose-50 text-[#FA4E49] flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
                     <Shield className="w-4 h-4" />
                   </span>
                   <span className="text-xs font-bold text-slate-800">Safe</span>
@@ -171,12 +171,12 @@ export const VipPage: React.FC = () => {
 
               <div className="w-full py-3 flex items-center justify-between px-1">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-pink-50 text-pink-500 flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-lg bg-indigo-50 text-[#1E3A8A] flex items-center justify-center">
                     <Percent className="w-4 h-4" />
                   </span>
                   <span className="text-xs font-bold text-slate-800">Rebate rate</span>
                 </div>
-                <div className="flex items-center gap-1 text-xs font-extrabold text-[#FA4E49] font-mono-num">
+                <div className="flex items-center gap-1 text-xs font-extrabold text-[#0284C7] font-mono-num">
                   <span>{activeTier.rebateRate}</span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </div>

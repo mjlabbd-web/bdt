@@ -98,7 +98,7 @@ export const WithdrawPage: React.FC = () => {
                 onClick={() => setAmountInput(String(amt))}
                 className={`py-1.5 rounded-lg text-xs font-bold font-mono-num border transition-colors cursor-pointer ${
                   parsedAmount === amt
-                    ? 'border-[#FA4E49] bg-rose-50 text-[#FA4E49]'
+                    ? 'border-[#0284C7] bg-sky-50 text-[#0284C7]'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -107,8 +107,8 @@ export const WithdrawPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="rounded-xl bg-[#F6F7FC] px-3 py-2.5 flex items-center gap-2">
-            <span className="text-base font-extrabold text-[#FA4E49]">৳</span>
+          <div className="rounded-xl bg-[#EEF4FB] px-3 py-2.5 flex items-center gap-2">
+            <span className="text-base font-extrabold text-[#0284C7]">৳</span>
             <input
               type="number"
               min="0"
@@ -122,7 +122,7 @@ export const WithdrawPage: React.FC = () => {
           <div className="space-y-1 text-xs">
             <div className="flex justify-between text-slate-500">
               <span>Withdrawable balance</span>
-              <span className="font-bold text-[#FA4E49] font-mono-num">৳{balance.toFixed(2)}</span>
+              <span className="font-bold text-[#0284C7] font-mono-num">৳{balance.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Withdrawal amount received</span>
@@ -135,7 +135,7 @@ export const WithdrawPage: React.FC = () => {
           <button
             type="button"
             onClick={handleWithdraw}
-            className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold shadow-md shadow-[#FA4E49]/25 active:scale-[0.99] transition-transform cursor-pointer"
+            className="w-full py-3 rounded-full coral-gradient text-white text-sm font-extrabold shadow-md shadow-[#0284C7]/25 active:scale-[0.99] transition-transform cursor-pointer"
           >
             Withdraw (Simulated Demo)
           </button>
@@ -144,7 +144,7 @@ export const WithdrawPage: React.FC = () => {
         {/* Withdrawal History */}
         <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-2.5">
           <div className="flex items-center gap-2 text-xs font-extrabold text-slate-800">
-            <History className="w-4 h-4 text-[#FA4E49]" />
+            <History className="w-4 h-4 text-[#0284C7]" />
             <span>Withdrawal history</span>
           </div>
           <div className="divide-y divide-slate-100">
@@ -157,7 +157,7 @@ export const WithdrawPage: React.FC = () => {
                   <div className="text-[11px] text-slate-400">{tx.timestamp}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-extrabold text-[#FA4E49] font-mono-num">
+                  <div className="font-extrabold text-[#1E3A8A] font-mono-num">
                     -৳{tx.amount.toFixed(2)}
                   </div>
                   <div className="text-[10px] text-slate-400">{tx.status}</div>

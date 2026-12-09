@@ -284,7 +284,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
               {digitStats.map((st) => (
                 <span
                   key={st.d}
-                  className="w-5 h-5 rounded-full border border-[#FA5E54] text-[#FA5E54] font-bold font-mono-num text-[10px] flex items-center justify-center"
+                  className="w-5 h-5 rounded-full border border-[#0284C7] text-[#0284C7] font-bold font-mono-num text-[10px] flex items-center justify-center"
                 >
                   {st.d}
                 </span>
@@ -353,7 +353,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
                   >
                     <polyline
                       fill="none"
-                      stroke="#FA554C"
+                      stroke="#0284C7"
                       strokeWidth="2.5"
                       points={polyPoints}
                     />
@@ -411,7 +411,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
 
             <div className="flex-1 min-w-0 space-y-1.5">
               <div className="text-sm font-extrabold text-slate-900">{st.title}</div>
-              <div className="flex items-center gap-1 text-xs font-bold text-[#F44E46]">
+              <div className="flex items-center gap-1 text-xs font-bold text-[#0284C7]">
                 <Users className="w-3.5 h-3.5" />
                 <span className="font-mono-num">{st.followed}</span>
                 <span className="text-slate-500 font-medium">followed</span>
@@ -433,7 +433,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
           <div className="space-y-1.5 text-xs pt-1">
             <div className="flex items-center gap-2">
               <span className="text-slate-500">Return on Investment</span>
-              <span className="text-lg font-extrabold text-[#F44E46] font-mono-num">
+              <span className="text-lg font-extrabold text-[#0284C7] font-mono-num">
                 {st.roi}
               </span>
               <button
@@ -463,11 +463,11 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
             </div>
           </div>
 
-          {/* Full-width Coral CTA */}
+          {/* Full-width Sky-Navy CTA */}
           <button
             type="button"
             onClick={() => onFollowStrategy(st.pick)}
-            className="w-full py-2.5 rounded-full bg-gradient-to-r from-[#FF6A61] to-[#F44E46] text-white text-sm font-bold shadow-sm active:scale-[0.99] transition-transform cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#1E3A8A] text-white text-sm font-bold shadow-sm active:scale-[0.99] transition-transform cursor-pointer"
           >
             Follow Strategy
           </button>
