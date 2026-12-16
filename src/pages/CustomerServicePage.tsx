@@ -6,7 +6,7 @@ export const CustomerServicePage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#060A1F] text-slate-100 flex flex-col">
       {/* Top Bar */}
       <header className="sticky top-0 z-30 coral-gradient text-white shadow-sm">
         <div className="max-w-4xl mx-auto h-[52px] px-3 flex items-center justify-between">
@@ -14,9 +14,9 @@ export const CustomerServicePage: React.FC = () => {
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
 
           <h1 className="text-[17px] font-semibold tracking-wide text-white">
@@ -36,7 +36,7 @@ export const CustomerServicePage: React.FC = () => {
 
       <main className="flex-1 w-full max-w-4xl mx-auto">
         {/* Top Customer Service 24H Illustration Banner */}
-        <div className="w-full overflow-hidden bg-[#141A42] border-b border-[#2B357A]/60">
+        <div className="w-full overflow-hidden bg-[#080D29] border-b border-[#1D2C73]">
           <img
             src="/assets/icons/cs_hero_banner.png"
             alt="24 Hours Customer Service"
@@ -50,7 +50,7 @@ export const CustomerServicePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/livechat')}
-            className="w-full rounded-xl bg-[#1A2154] px-4 py-3.5 shadow-md border border-[#2B357A]/70 flex items-center justify-between hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full rounded-xl bg-[#0C1338] px-4 py-3.5 shadow-md border border-[#1D2C73] flex items-center justify-between hover:bg-[#131E54] active:scale-[0.99] transition-all cursor-pointer"
           >
             <div className="flex items-center gap-3.5">
               <img

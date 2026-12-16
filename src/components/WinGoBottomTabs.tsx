@@ -64,15 +64,12 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
 
   const chartRows = useMemo(() => history.slice(0, 10), [history]);
 
-  const settledHistory = useMemo(
-    () => bets.filter((b) => b.status === 'Won' || b.status === 'Lost'),
-    [bets]
-  );
-  const myTotalPages = Math.max(1, Math.ceil(settledHistory.length / pageSize));
+  const allMyBets = bets;
+  const myTotalPages = Math.max(1, Math.ceil(allMyBets.length / pageSize));
   const safeMyPage = Math.min(myPage, myTotalPages);
   const pagedMyHistory = useMemo(
-    () => settledHistory.slice((safeMyPage - 1) * pageSize, safeMyPage * pageSize),
-    [settledHistory, safeMyPage]
+    () => allMyBets.slice((safeMyPage - 1) * pageSize, safeMyPage * pageSize),
+    [allMyBets, safeMyPage]
   );
 
   const digitStats = useMemo(() => {
@@ -101,7 +98,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
   if (activeTab === 'history') {
     return (
       <div className="space-y-3">
-        <div className="rounded-2xl bg-[#1A2154] overflow-hidden shadow-md border border-[#2B357A]/70">
+        <div className="rounded-2xl bg-[#0C1338] overflow-hidden shadow-md border border-[#1D2C73]">
           <div className="coral-gradient grid grid-cols-12 px-3 py-3 text-white text-xs font-bold">
             <div className="col-span-5">Period</div>
             <div className="col-span-2 text-center">Number</div>
@@ -150,7 +147,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
         </div>
 
         {/* Pagination Card */}
-        <div className="rounded-2xl bg-[#1A2154] py-3 px-4 shadow-sm border border-[#2B357A]/70 flex items-center justify-center gap-6">
+        <div className="rounded-2xl bg-[#0C1338] py-3 px-4 shadow-sm border border-[#1D2C73] flex items-center justify-center gap-6">
           <button
             type="button"
             disabled={safePage <= 1}
@@ -158,7 +155,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
             aria-label="Previous page"
             className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
               safePage <= 1
-                ? 'bg-[#11163B] text-slate-500 cursor-not-allowed'
+                ? 'bg-[#080D29] text-slate-500 cursor-not-allowed'
                 : 'coral-gradient text-white shadow-xs'
             }`}
           >
@@ -176,7 +173,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
             aria-label="Next page"
             className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
               safePage >= totalPages
-                ? 'bg-[#11163B] text-slate-500 cursor-not-allowed'
+                ? 'bg-[#080D29] text-slate-500 cursor-not-allowed'
                 : 'coral-gradient text-white shadow-xs'
             }`}
           >
@@ -199,7 +196,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
       .join(' ');
 
     return (
-      <div className="rounded-2xl bg-[#1A2154] overflow-hidden shadow-md border border-[#2B357A]/70">
+      <div className="rounded-2xl bg-[#0C1338] overflow-hidden shadow-md border border-[#1D2C73]">
         {/* Header */}
         <div className="coral-gradient grid grid-cols-12 px-3 py-3 text-white text-xs font-bold">
           <div className="col-span-5">Period</div>
@@ -302,7 +299,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
                         className={`w-[18px] h-[18px] rounded-full flex items-center justify-center text-[10px] font-bold font-mono-num ${
                           hit
                             ? `${getChartDotBg(digit)} shadow-xs`
-                            : 'border border-[#3E4C9C] text-[#9BA8D6] bg-[#13183F]'
+                            : 'border border-[#2A3B8F] text-[#9BA8D6] bg-[#080D29]'
                         }`}
                       >
                         {digit}
@@ -328,21 +325,24 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
     );
   }
 
-  // My History Tab (Only settled Win / Lose trades)
-  const totalWins = settledHistory.filter((b) => b.status === 'Won').length;
-  const totalLosses = settledHistory.filter((b) => b.status === 'Lost').length;
-  const totalWonSum = settledHistory
+  // My History Tab (Shows Pending trades immediately + settled Win / Lose trades)
+  const totalWins = allMyBets.filter((b) => b.status === 'Won').length;
+  const totalLosses = allMyBets.filter((b) => b.status === 'Lost').length;
+  const totalWonSum = allMyBets
     .filter((b) => b.status === 'Won')
     .reduce((acc, b) => acc + b.payout, 0);
-  const totalLossSum = settledHistory
+  const totalLossSum = allMyBets
     .filter((b) => b.status === 'Lost')
     .reduce((acc, b) => acc + b.amount, 0);
 
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl bg-[#1A2154] shadow-md border border-[#2B357A]/70 overflow-hidden">
+      <div className="rounded-2xl bg-[#0C1338] shadow-md border border-[#1D2C73] overflow-hidden">
         {/* Top-right Detail > pill button */}
-        <div className="px-3.5 pt-3 pb-1 flex justify-end">
+        <div className="px-3.5 pt-3 pb-1 flex items-center justify-between">
+          <span className="text-xs font-bold text-[#9BA8D6]">
+            My Trades ({allMyBets.length})
+          </span>
           <button
             type="button"
             onClick={() => setDetailOpen(true)}
@@ -355,12 +355,12 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
           </button>
         </div>
 
-        {/* Win / Lose History Rows or Clean Empty State */}
+        {/* Pending + Win / Lose History Rows or Clean Empty State */}
         {pagedMyHistory.length === 0 ? (
           <div className="px-4 py-10 text-center space-y-1.5">
-            <div className="text-sm font-bold text-white">No Win / Lose History Yet</div>
+            <div className="text-sm font-bold text-white">No Trades Yet</div>
             <p className="text-xs text-[#9BA8D6]">
-              Your settled Win and Lose results will appear here after your round completes.
+              Place a bet on Big, Small, Color or Number to track your live trade and result here.
             </p>
           </div>
         ) : (
@@ -368,6 +368,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
             {pagedMyHistory.map((item) => {
               const isWin = item.status === 'Won';
               const isLost = item.status === 'Lost';
+              const isPending = item.status === 'Pending';
               const isExpanded = expandedId === item.id;
 
               const amountFormatted = (isWin ? item.payout : item.amount).toLocaleString('en-US', {
@@ -392,11 +393,14 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
                       </span>
 
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1 text-[13px] font-semibold text-white font-mono-num">
+                        <div className="flex items-center gap-1.5 text-[13px] font-semibold text-white font-mono-num">
                           <span className="truncate">{item.period}</span>
                           <span className="text-[9px] text-[#9BA8D6]">▾</span>
                         </div>
-                        <div className="text-[11px] text-[#9BA8D6] font-mono-num mt-0.5">
+                        <div className="text-[11px] font-semibold text-[#60C5FF] mt-0.5">
+                          {item.selection} · Bet ৳{item.amount.toFixed(2)} (X{item.multiplier})
+                        </div>
+                        <div className="text-[10.5px] text-[#8B97C6] font-mono-num">
                           {item.timestamp || 'Just now'}
                         </div>
                       </div>
@@ -406,10 +410,10 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
                       <span
                         className={`min-w-[74px] text-center rounded-md border px-2.5 py-0.5 text-[11px] font-semibold leading-tight ${
                           isWin
-                            ? 'border-[#25C16F] text-[#25C16F]'
+                            ? 'border-[#25C16F] text-[#25C16F] bg-emerald-500/10'
                             : isLost
-                            ? 'border-[#F65347] text-[#F65347]'
-                            : 'border-amber-400 text-amber-400'
+                            ? 'border-[#F65347] text-[#F65347] bg-rose-500/10'
+                            : 'border-[#FFD13B] text-[#FFD13B] bg-amber-400/10 animate-pulse'
                         }`}
                       >
                         {isWin ? 'Win' : isLost ? 'Lose' : 'Pending'}
@@ -420,16 +424,20 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
                             ? 'text-[#25C16F]'
                             : isLost
                             ? 'text-[#F65347]'
-                            : 'text-amber-400'
+                            : 'text-[#FFD13B]'
                         }`}
                       >
-                        {isWin ? `+৳${amountFormatted}` : `-৳${amountFormatted}`}
+                        {isWin
+                          ? `+৳${amountFormatted}`
+                          : isPending
+                          ? `৳${amountFormatted}`
+                          : `-৳${amountFormatted}`}
                       </span>
                     </div>
                   </button>
 
                   {isExpanded && (
-                    <div className="mt-2.5 rounded-xl bg-[#11163B] px-3 py-2 text-[11px] text-[#9BA8D6] space-y-1">
+                    <div className="mt-2.5 rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2 text-[11px] text-[#9BA8D6] space-y-1">
                       <div className="flex justify-between">
                         <span>Order Number</span>
                         <span className="font-mono-num font-bold text-white">{item.id}</span>
@@ -450,10 +458,10 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
                         <span>Status</span>
                         <span
                           className={`font-bold ${
-                            isWin ? 'text-[#25C16F]' : isLost ? 'text-[#F65347]' : 'text-amber-400'
+                            isWin ? 'text-[#25C16F]' : isLost ? 'text-[#F65347]' : 'text-[#FFD13B]'
                           }`}
                         >
-                          {isWin ? 'Win' : isLost ? 'Lose' : 'Pending'}
+                          {isWin ? 'Win' : isLost ? 'Lose' : 'Waiting for 30s Draw'}
                         </span>
                       </div>
                     </div>
@@ -466,8 +474,8 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
       </div>
 
       {/* Pagination Card */}
-      {settledHistory.length > 0 && (
-        <div className="rounded-2xl bg-[#1A2154] py-3 px-4 shadow-sm border border-[#2B357A]/70 flex items-center justify-center gap-6">
+      {allMyBets.length > 0 && (
+        <div className="rounded-2xl bg-[#0C1338] py-3 px-4 shadow-sm border border-[#1D2C73] flex items-center justify-center gap-6">
           <button
             type="button"
             disabled={safeMyPage <= 1}
@@ -475,7 +483,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
             aria-label="Previous history page"
             className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
               safeMyPage <= 1
-                ? 'bg-[#11163B] text-slate-500 cursor-not-allowed'
+                ? 'bg-[#080D29] text-slate-500 cursor-not-allowed'
                 : 'coral-gradient text-white shadow-xs'
             }`}
           >
@@ -493,7 +501,7 @@ export const WinGoBottomTabs: React.FC<WinGoBottomTabsProps> = ({
             aria-label="Next history page"
             className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
               safeMyPage >= myTotalPages
-                ? 'bg-[#11163B] text-slate-500 cursor-not-allowed'
+                ? 'bg-[#080D29] text-slate-500 cursor-not-allowed'
                 : 'coral-gradient text-white shadow-xs'
             }`}
           >

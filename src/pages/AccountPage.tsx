@@ -111,7 +111,7 @@ export const AccountPage: React.FC = () => {
 
   return (
     <AppShell>
-      <div className="pb-8 bg-[#0F132C]">
+      <div className="pb-8 bg-[#060A1F]">
         {/* Red-to-Blue Diagonal Wave Hero Backdrop matching screenshot */}
         <div className="relative overflow-hidden l7-hero-wave px-4 pt-5 pb-16 rounded-b-[26px] text-white">
           {/* Subtle decorative wave arcs */}
@@ -183,7 +183,7 @@ export const AccountPage: React.FC = () => {
 
         <div className="relative z-10 px-3 -mt-11 space-y-3">
           {/* Overlapping Dark Navy Total Balance & 4 Quick Action Card */}
-          <div className="rounded-2xl bg-[#1A2153] px-4 pt-4 pb-4 shadow-[0_8px_24px_rgba(4,9,36,0.45)] border border-[#2B357A]/70">
+          <div className="rounded-2xl bg-[#0C1338] px-4 pt-4 pb-4 shadow-[0_8px_24px_rgba(2,5,20,0.65)] border border-[#1D2C73]">
             <div className="space-y-1">
               <div className="text-[13px] font-medium text-[#C5D0F0]">Total balance</div>
               <div className="flex items-center gap-2.5">
@@ -203,21 +203,25 @@ export const AccountPage: React.FC = () => {
 
             <div className="border-t border-white/10 my-3.5" />
 
-            {/* 4 Quick Action Icons: ARWallet, Deposit, Withdraw, VIP */}
+            {/* 4 Quick Action Icons: ARWallet, Deposit, Withdraw, VIP matching WA0028 */}
             <div className="grid grid-cols-4 gap-2 text-center">
               <button
                 type="button"
                 onClick={() => navigate('/wallet')}
                 className="flex flex-col items-center gap-1.5 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <img
-                  src="/assets/icons/acc_arwallet.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-10 h-10 rounded-xl object-cover"
-                />
-                <span className="text-[12px] font-medium text-white">ARWallet</span>
+                <span className="w-12 h-12 rounded-2xl bg-[#241132] border border-[#FB7185]/70 flex items-center justify-center shadow-[0_4px_14px_rgba(244,63,94,0.32)]">
+                  <svg viewBox="0 0 40 40" className="w-8 h-8" aria-hidden="true">
+                    {/* Top red flap */}
+                    <rect x="6" y="7" width="22" height="10" rx="4" fill="#EF4444" />
+                    {/* Coral-pink wallet body */}
+                    <rect x="6" y="12" width="26" height="20" rx="5.5" fill="#FDA4AF" />
+                    {/* Red side clasp */}
+                    <rect x="24" y="19" width="10" height="7" rx="3.5" fill="#EF4444" />
+                    <circle cx="27.5" cy="22.5" r="1.7" fill="#FFF1F2" />
+                  </svg>
+                </span>
+                <span className="text-[12.5px] font-semibold text-white">ARWallet</span>
               </button>
 
               <button
@@ -225,14 +229,19 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/deposit')}
                 className="flex flex-col items-center gap-1.5 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <img
-                  src="/assets/icons/acc_deposit.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-10 h-10 rounded-xl object-cover"
-                />
-                <span className="text-[12px] font-medium text-white">Deposit</span>
+                <span className="w-12 h-12 rounded-2xl bg-[#251828] border border-[#FB923C]/70 flex items-center justify-center shadow-[0_4px_14px_rgba(249,115,22,0.32)]">
+                  <svg viewBox="0 0 40 40" className="w-8 h-8" aria-hidden="true">
+                    {/* Folded bright orange note/flap inside */}
+                    <path d="M10 15 L23 7 L31 15 Z" fill="#EA580C" />
+                    <path d="M13 15 L26 9 L32 16 Z" fill="#F97316" />
+                    {/* Warm gold-peach wallet front */}
+                    <path
+                      d="M7 16 C7 14.3 8.3 13 10 13 H14.5 C16.2 13 17.5 14.5 20 14.5 C22.5 14.5 23.8 13 25.5 13 H30 C31.7 13 33 14.3 33 16 V26 C33 29.8 29.8 33 26 33 H14 C10.2 33 7 29.8 7 26 Z"
+                      fill="#FDBA74"
+                    />
+                  </svg>
+                </span>
+                <span className="text-[12.5px] font-semibold text-white">Deposit</span>
               </button>
 
               <button
@@ -240,14 +249,18 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/withdraw')}
                 className="flex flex-col items-center gap-1.5 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <img
-                  src="/assets/icons/acc_withdraw.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-10 h-10 rounded-xl object-cover"
-                />
-                <span className="text-[12px] font-medium text-white">Withdraw</span>
+                <span className="w-12 h-12 rounded-2xl bg-[#0A1D4D] border border-[#38BDF8]/70 flex items-center justify-center shadow-[0_4px_14px_rgba(56,189,248,0.34)]">
+                  <svg viewBox="0 0 40 40" className="w-8 h-8" aria-hidden="true">
+                    {/* Sky-blue ATM card body */}
+                    <rect x="6" y="9" width="28" height="22" rx="5" fill="#93C5FD" />
+                    {/* Royal-blue top stripe */}
+                    <path d="M6 14 C6 11.2 8.2 9 11 9 H29 C31.8 9 34 11.2 34 14 V16 H6 Z" fill="#2563EB" />
+                    {/* Crisp white card chip & bars */}
+                    <rect x="10" y="21" width="6" height="3.5" rx="1.5" fill="#FFFFFF" opacity="0.9" />
+                    <rect x="18" y="21.5" width="4" height="2.5" rx="1.2" fill="#FFFFFF" opacity="0.7" />
+                  </svg>
+                </span>
+                <span className="text-[12.5px] font-semibold text-white">Withdraw</span>
               </button>
 
               <button
@@ -255,14 +268,24 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/vip')}
                 className="flex flex-col items-center gap-1.5 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <img
-                  src="/assets/icons/acc_vip.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-10 h-10 rounded-xl object-cover"
-                />
-                <span className="text-[12px] font-medium text-white">VIP</span>
+                <span className="w-12 h-12 rounded-2xl bg-[#082534] border border-[#34D399]/70 flex items-center justify-center shadow-[0_4px_14px_rgba(16,185,129,0.34)]">
+                  <svg viewBox="0 0 40 40" className="w-8 h-8" aria-hidden="true">
+                    {/* Mint-emerald faceted diamond gem */}
+                    <polygon points="12,8 28,8 35,17 20,34 5,17" fill="#6EE7B7" />
+                    <polygon points="12,8 28,8 31,17 9,17" fill="#A7F3D0" opacity="0.55" />
+                    <polygon points="5,17 35,17 20,34" fill="#34D399" opacity="0.5" />
+                    {/* Bold deep emerald V */}
+                    <path
+                      d="M15 14 L20 26 L25 14"
+                      fill="none"
+                      stroke="#047857"
+                      strokeWidth="3.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="text-[12.5px] font-semibold text-white">VIP</span>
               </button>
             </div>
           </div>
@@ -273,7 +296,7 @@ export const AccountPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/game-statistics')}
-              className="rounded-xl bg-[#1A2153] border border-[#2B357A]/60 px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#131E54] active:scale-[0.99] transition-all cursor-pointer"
             >
               <img
                 src="/assets/icons/acc_game_hist.png"
@@ -292,7 +315,7 @@ export const AccountPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSheet('transactions')}
-              className="rounded-xl bg-[#1A2153] border border-[#2B357A]/60 px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#131E54] active:scale-[0.99] transition-all cursor-pointer"
             >
               <img
                 src="/assets/icons/acc_transaction.png"
@@ -313,7 +336,7 @@ export const AccountPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/deposit-history')}
-              className="rounded-xl bg-[#1A2153] border border-[#2B357A]/60 px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#131E54] active:scale-[0.99] transition-all cursor-pointer"
             >
               <img
                 src="/assets/icons/acc_dep_hist.png"
@@ -333,8 +356,8 @@ export const AccountPage: React.FC = () => {
             {/* 4. Withdraw */}
             <button
               type="button"
-              onClick={() => setSheet('withdrawHistory')}
-              className="rounded-xl bg-[#1A2153] border border-[#2B357A]/60 px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
+              onClick={() => navigate('/withdraw-history')}
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#131E54] active:scale-[0.99] transition-all cursor-pointer"
             >
               <img
                 src="/assets/icons/acc_wdr_hist.png"
@@ -353,7 +376,7 @@ export const AccountPage: React.FC = () => {
           </div>
 
           {/* 5-Row Menu Card matching user's exact screenshot */}
-          <div className="rounded-2xl bg-[#1A2153] border border-[#2B357A]/60 divide-y divide-white/10 overflow-hidden">
+          <div className="rounded-2xl bg-[#0C1338] border border-[#1D2C73] divide-y divide-white/10 overflow-hidden">
             {/* 1. Notification */}
             <button
               type="button"
@@ -426,9 +449,9 @@ export const AccountPage: React.FC = () => {
             >
               <div className="flex items-center gap-3">
                 <svg viewBox="0 0 28 28" className="w-6 h-6 shrink-0" aria-hidden="true">
-                  <rect x="4" y="15" width="4.5" height="8.5" rx="2" fill="#38BDF8" />
-                  <rect x="11.75" y="10" width="4.5" height="13.5" rx="2" fill="#1EA3EC" />
-                  <rect x="19.5" y="5" width="4.5" height="18.5" rx="2" fill="#FFD13B" />
+                  <rect x="4" y="15" width="4.5" height="8.5" rx="2" fill="#22C55E" />
+                  <rect x="11.75" y="10" width="4.5" height="13.5" rx="2" fill="#38BDF8" />
+                  <rect x="19.5" y="5" width="4.5" height="18.5" rx="2" fill="#F59E0B" />
                 </svg>
                 <span className="text-[14px] font-medium text-white">Game statistics</span>
               </div>
@@ -443,8 +466,8 @@ export const AccountPage: React.FC = () => {
             >
               <div className="flex items-center gap-3">
                 <svg viewBox="0 0 28 28" className="w-6 h-6 shrink-0" aria-hidden="true">
-                  <circle cx="14" cy="14" r="10" fill="#1EA3EC" />
-                  <ellipse cx="14" cy="14" rx="4.5" ry="10" fill="#1749A6" opacity="0.9" />
+                  <circle cx="14" cy="14" r="10" fill="#0EA5E9" />
+                  <ellipse cx="14" cy="14" rx="4.5" ry="10" fill="#6366F1" opacity="0.88" />
                   <line x1="4" y1="10.5" x2="24" y2="10.5" stroke="#BAE6FD" strokeWidth="1.4" />
                   <line x1="4" y1="17.5" x2="24" y2="17.5" stroke="#BAE6FD" strokeWidth="1.4" />
                   <line x1="14" y1="4" x2="14" y2="24" stroke="#FFD13B" strokeWidth="1.3" />
@@ -461,7 +484,7 @@ export const AccountPage: React.FC = () => {
           </div>
 
           {/* Service center Card */}
-          <div className="rounded-2xl bg-[#1A2153] p-4 border border-[#2B357A]/60">
+          <div className="rounded-2xl bg-[#0C1338] p-4 border border-[#1D2C73]">
             <h2 className="text-[15px] font-bold text-white mb-4">Service center</h2>
 
             <div className="grid grid-cols-3 gap-y-5 gap-x-2 text-center">
@@ -470,13 +493,13 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/settings')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                <span className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#38BDF8]/40 flex items-center justify-center shadow-[0_2px_10px_rgba(56,189,248,0.22)]">
                   <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
                     <path
                       d="M15.4 5.2C16.2 3.8 19.8 3.8 20.6 5.2L21.5 6.8C22 7.6 23 8 23.9 7.8L25.7 7.4C27.3 7 29.1 8.8 28.7 10.4L28.3 12.2C28.1 13.1 28.5 14.1 29.3 14.6L30.9 15.5C32.3 16.3 32.3 19.9 30.9 20.7L29.3 21.6C28.5 22.1 28.1 23.1 28.3 24L28.7 25.8C29.1 27.4 27.3 29.2 25.7 28.8L23.9 28.4C23 28.2 22 28.6 21.5 29.4L20.6 31C19.8 32.4 16.2 32.4 15.4 31L14.5 29.4C14 28.6 13 28.2 12.1 28.4L10.3 28.8C8.7 29.2 6.9 27.4 7.3 25.8L7.7 24C7.9 23.1 7.5 22.1 6.7 21.6L5.1 20.7C3.7 19.9 3.7 16.3 5.1 15.5L6.7 14.6C7.5 14.1 7.9 13.1 7.7 12.2L7.3 10.4C6.9 8.8 8.7 7 10.3 7.4L12.1 7.8C13 8 14 7.6 14.5 6.8L15.4 5.2Z"
                       fill="#38BDF8"
                     />
-                    <circle cx="18" cy="18" r="5" fill="#172554" stroke="#FFD13B" strokeWidth="1.5" />
+                    <circle cx="18" cy="18" r="5" fill="#080D29" stroke="#FFD13B" strokeWidth="1.5" />
                   </svg>
                 </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">Settings</span>
@@ -487,12 +510,12 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('feedback')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                <span className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#22C55E]/40 flex items-center justify-center shadow-[0_2px_10px_rgba(34,197,94,0.22)]">
                   <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
-                    <rect x="8" y="6" width="20" height="24" rx="4" fill="#38BDF8" />
-                    <rect x="13" y="4" width="10" height="5" rx="2" fill="#FFD13B" />
-                    <rect x="12.5" y="14" width="11" height="2.4" rx="1.2" fill="#0F172A" />
-                    <rect x="12.5" y="19.5" width="7.5" height="2.4" rx="1.2" fill="#0F172A" />
+                    <rect x="8" y="6" width="20" height="24" rx="4" fill="#22C55E" />
+                    <rect x="13" y="4" width="10" height="5" rx="2" fill="#FACC15" />
+                    <rect x="12.5" y="14" width="11" height="2.4" rx="1.2" fill="#062E18" />
+                    <rect x="12.5" y="19.5" width="7.5" height="2.4" rx="1.2" fill="#062E18" />
                   </svg>
                 </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">Feedback</span>
@@ -503,11 +526,11 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('announcement')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                <span className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#FB7185]/40 flex items-center justify-center shadow-[0_2px_10px_rgba(251,113,133,0.22)]">
                   <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
-                    <path d="M8 14.5H13.5L23.5 8.5V25.5L13.5 19.5H8C6.9 19.5 6 18.6 6 17.5V16.5C6 15.4 6.9 14.5 8 14.5Z" fill="#38BDF8" />
+                    <path d="M8 14.5H13.5L23.5 8.5V25.5L13.5 19.5H8C6.9 19.5 6 18.6 6 17.5V16.5C6 15.4 6.9 14.5 8 14.5Z" fill="#FB7185" />
                     <path d="M23.5 12.5C26 13.5 27.5 15.2 27.5 17C27.5 18.8 26 20.5 23.5 21.5V12.5Z" fill="#FFD13B" />
-                    <rect x="10.5" y="19.5" width="4" height="8" rx="1.8" fill="#1EA3EC" />
+                    <rect x="10.5" y="19.5" width="4" height="8" rx="1.8" fill="#F43F5E" />
                   </svg>
                 </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">
@@ -520,15 +543,15 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/customer-service')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                <span className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#A855F7]/40 flex items-center justify-center shadow-[0_2px_10px_rgba(168,85,247,0.22)]">
                   <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
                     <path
                       d="M18 5C10.8 5 5 10.4 5 17C5 23.6 10.8 29 18 29H27.5C28.8 29 29.8 27.9 29.5 26.6L28.7 23.1C30.1 21.3 31 19.2 31 17C31 10.4 25.2 5 18 5Z"
-                      fill="#1EA3EC"
+                      fill="#A855F7"
                     />
-                    <circle cx="18" cy="17.2" r="8.2" fill="#E0F2FE" />
-                    <circle cx="15" cy="16.5" r="1.4" fill="#172554" />
-                    <circle cx="21" cy="16.5" r="1.4" fill="#172554" />
+                    <circle cx="18" cy="17.2" r="8.2" fill="#F3E8FF" />
+                    <circle cx="15" cy="16.5" r="1.4" fill="#3B0764" />
+                    <circle cx="21" cy="16.5" r="1.4" fill="#3B0764" />
                   </svg>
                 </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">
@@ -541,12 +564,12 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('guide')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                <span className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#F59E0B]/40 flex items-center justify-center shadow-[0_2px_10px_rgba(245,158,11,0.22)]">
                   <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
-                    <path d="M5 10C5 8.9 5.9 8 7 8H17.5V27H7C5.9 27 5 26.1 5 25V10Z" fill="#BAE6FD" />
-                    <path d="M18.5 8H29C30.1 8 31 8.9 31 10V25C31 26.1 30.1 27 29 27H18.5V8Z" fill="#1EA3EC" />
-                    <rect x="8.5" y="13" width="5.5" height="2" rx="1" fill="#172554" />
-                    <rect x="8.5" y="17.5" width="5.5" height="2" rx="1" fill="#FFD13B" />
+                    <path d="M5 10C5 8.9 5.9 8 7 8H17.5V27H7C5.9 27 5 26.1 5 25V10Z" fill="#FEF3C7" />
+                    <path d="M18.5 8H29C30.1 8 31 8.9 31 10V25C31 26.1 30.1 27 29 27H18.5V8Z" fill="#F59E0B" />
+                    <rect x="8.5" y="13" width="5.5" height="2" rx="1" fill="#78350F" />
+                    <rect x="8.5" y="17.5" width="5.5" height="2" rx="1" fill="#F97316" />
                   </svg>
                 </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">
@@ -559,11 +582,11 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('about')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                <span className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#14B8A6]/40 flex items-center justify-center shadow-[0_2px_10px_rgba(20,184,166,0.22)]">
                   <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
-                    <polygon points="18,5 30,11.5 18,18 6,11.5" fill="#BAE6FD" />
-                    <polygon points="6,12.5 17.5,18.8 17.5,31 6,24.5" fill="#38BDF8" />
-                    <polygon points="30,12.5 18.5,18.8 18.5,31 30,24.5" fill="#1D4ED8" />
+                    <polygon points="18,5 30,11.5 18,18 6,11.5" fill="#99F6E4" />
+                    <polygon points="6,12.5 17.5,18.8 17.5,31 6,24.5" fill="#14B8A6" />
+                    <polygon points="30,12.5 18.5,18.8 18.5,31 30,24.5" fill="#6366F1" />
                     <polygon points="18,9.5 22,11.5 18,13.5 14,11.5" fill="#FFD13B" />
                   </svg>
                 </span>
@@ -577,7 +600,7 @@ export const AccountPage: React.FC = () => {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full py-2.5 rounded-full border border-[#38BDF8]/60 bg-[#1A2153] text-[#60C5FF] text-[15px] font-medium inline-flex items-center justify-center gap-2.5 hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
+              className="w-full py-2.5 rounded-full border border-[#38BDF8]/60 bg-[#0C1338] text-[#60C5FF] text-[15px] font-medium inline-flex items-center justify-center gap-2.5 hover:bg-[#131E54] active:scale-[0.99] transition-all cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
                 <path d="M12 4V11.5" stroke="#60C5FF" strokeWidth="1.8" strokeLinecap="round" />
@@ -597,13 +620,13 @@ export const AccountPage: React.FC = () => {
       {/* Notification Sheet */}
       <ModalSheet open={sheet === 'notification'} onClose={() => setSheet(null)} title="Notifications">
         <div className="space-y-3 text-xs">
-          <div className="rounded-xl bg-[#1E2761] p-3 border border-[#344294]">
+          <div className="rounded-xl bg-[#131E54] p-3 border border-[#1D2C73]">
             <div className="font-bold text-[#38BDF8]">Welcome Bonus Credited</div>
             <p className="text-slate-300 mt-1">
               Your LOTTERY7 account is active. Enjoy WinGo, K3, 5D Win &amp; TRX Win lottery rounds.
             </p>
           </div>
-          <div className="rounded-xl bg-[#1E2761] p-3 border border-[#344294]">
+          <div className="rounded-xl bg-[#131E54] p-3 border border-[#1D2C73]">
             <div className="font-bold text-white">Deposit Channel Upgrade</div>
             <p className="text-slate-300 mt-1">
               Nagad, bKash and USDT channels are operating normally with fast demo settlement.
@@ -637,7 +660,7 @@ export const AccountPage: React.FC = () => {
             value={giftCode}
             onChange={(e) => setGiftCode(e.target.value)}
             placeholder="Enter gift code (e.g. L7GIFT)"
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3 py-2.5 text-sm font-mono-num text-white"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2.5 text-sm font-mono-num text-white"
           />
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -673,7 +696,7 @@ export const AccountPage: React.FC = () => {
       {/* Top-Up Coupons Sheet */}
       <ModalSheet open={sheet === 'coupons'} onClose={() => setSheet(null)} title="My Top-Up Coupons">
         <div className="space-y-3 text-xs">
-          <div className="rounded-xl bg-[#1E2761] border border-[#344294] p-3.5 flex items-center justify-between">
+          <div className="rounded-xl bg-[#131E54] border border-[#1D2C73] p-3.5 flex items-center justify-between">
             <div>
               <div className="text-sm font-extrabold text-[#38BDF8]">+5% Deposit Boost</div>
               <div className="text-slate-300 mt-0.5">Valid for Nagad &amp; bKash demo deposits</div>
@@ -689,7 +712,7 @@ export const AccountPage: React.FC = () => {
               Use
             </button>
           </div>
-          <div className="rounded-xl bg-[#1E2761] border border-[#344294] p-3.5 flex items-center justify-between">
+          <div className="rounded-xl bg-[#131E54] border border-[#1D2C73] p-3.5 flex items-center justify-between">
             <div>
               <div className="text-sm font-extrabold text-white">+3% USDT Bonus</div>
               <div className="text-slate-300 mt-0.5">Valid for TRC20 demo deposits</div>
@@ -716,19 +739,19 @@ export const AccountPage: React.FC = () => {
       >
         <div className="space-y-3 text-xs">
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-[#1E2761] p-3">
+            <div className="rounded-xl bg-[#131E54] p-3">
               <div className="text-slate-400">Total Bets</div>
               <div className="text-base font-extrabold text-white font-mono-num mt-0.5">
                 {totalBetCount}
               </div>
             </div>
-            <div className="rounded-xl bg-[#1E2761] p-3">
+            <div className="rounded-xl bg-[#131E54] p-3">
               <div className="text-slate-400">Bet Amount</div>
               <div className="text-base font-extrabold text-[#38BDF8] font-mono-num mt-0.5">
                 ৳{totalBetAmount.toFixed(0)}
               </div>
             </div>
-            <div className="rounded-xl bg-[#1E2761] p-3">
+            <div className="rounded-xl bg-[#131E54] p-3">
               <div className="text-slate-400">Won Payout</div>
               <div className="text-base font-extrabold text-[#16B964] font-mono-num mt-0.5">
                 ৳{totalWinAmount.toFixed(0)}
@@ -868,7 +891,7 @@ export const AccountPage: React.FC = () => {
               className={`w-full px-4 py-3 rounded-xl text-left text-sm font-bold flex items-center justify-between cursor-pointer ${
                 language === lang.code
                   ? 'coral-gradient text-white'
-                  : 'bg-[#1E2761] text-slate-200'
+                  : 'bg-[#131E54] text-slate-200'
               }`}
             >
               <span>{lang.label}</span>
@@ -884,7 +907,7 @@ export const AccountPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setSheet('security')}
-            className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#1E2761] cursor-pointer"
+            className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#131E54] cursor-pointer"
           >
             <span className="font-bold text-white">Account Security</span>
             <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -892,7 +915,7 @@ export const AccountPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setSheet('payment')}
-            className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#1E2761] cursor-pointer"
+            className="w-full flex items-center justify-between py-2.5 px-3 rounded-xl bg-[#131E54] cursor-pointer"
           >
             <span className="font-bold text-white">Payment Methods (bKash Demo)</span>
             <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -942,7 +965,7 @@ export const AccountPage: React.FC = () => {
             type="text"
             value={bkashInput}
             onChange={(e) => setBkashInput(e.target.value)}
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3 py-2 text-sm font-mono-num text-white"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2 text-sm font-mono-num text-white"
           />
           <button
             type="button"
@@ -966,7 +989,7 @@ export const AccountPage: React.FC = () => {
             value={feedbackText}
             onChange={(e) => setFeedbackText(e.target.value)}
             placeholder="Share your feedback or suggestions..."
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] p-3 text-sm text-white"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] p-3 text-sm text-white"
           />
           <button
             type="button"

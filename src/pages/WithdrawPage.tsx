@@ -1,37 +1,94 @@
 import React, { useState } from 'react';
-import { History, RefreshCw } from 'lucide-react';
-import { AppShell } from '../components/AppShell';
-import { PaymentMethodBadge } from '../components/BrandIllustrations';
+import { ChevronLeft, ChevronRight, RefreshCw, Wallet } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
-import { TransactionType, WithdrawMethod } from '../types/platform';
+import { WithdrawMethod } from '../types/platform';
 
-const WITHDRAW_PRESETS = [100, 500, 1000, 2000, 5000, 10000, 20000, 25000];
+const WITHDRAW_PRESETS = [100, 500, 2000, 5000, 10000, 15000, 20000, 25000];
 
 export const WithdrawPage: React.FC = () => {
+  const navigate = useNavigate();
   const {
     balance,
-    transactions,
+    boundNagad,
     boundBkash,
+    boundUsdt,
+    setBoundNagad,
+    setBoundBkash,
+    setBoundUsdt,
     simulateWithdraw,
     refreshBalance,
     showToast,
   } = usePlatform();
 
-  const [method, setMethod] = useState<WithdrawMethod>(WithdrawMethod.BKASH);
+  const [method, setMethod] = useState<'E-Wallet' | 'USDT'>('E-Wallet');
+  const [ewalletProvider, setEwalletProvider] = useState<'NAGAD' | 'BKASH'>('NAGAD');
   const [amountInput, setAmountInput] = useState<string>('');
+  const [spinning, setSpinning] = useState(false);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [editValue, setEditValue] = useState('');
 
-  const parsedAmount = Number(amountInput) || 0;
-  const withdrawHistory = transactions.filter((t) => t.type === TransactionType.WITHDRAW);
+  const parsedAmount = Math.max(0, Number(amountInput) || 0);
+  const formattedBalance = balance.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
-  const accountDisplay =
-    method === WithdrawMethod.BKASH
-      ? `bKash: ${boundBkash}`
-      : method === WithdrawMethod.USDT
-      ? 'TRC20: TQn9...8xLp (Demo)'
-      : 'E-Wallet: A9-EW-123456';
+  const activeAccountLabel =
+    method === 'USDT' ? 'USDT-TRC20' : ewalletProvider;
+  const activeAccountValue =
+    method === 'USDT'
+      ? boundUsdt
+      : ewalletProvider === 'NAGAD'
+      ? boundNagad
+      : boundBkash;
+
+  const handleRefresh = () => {
+    setSpinning(true);
+    refreshBalance();
+    setTimeout(() => setSpinning(false), 600);
+  };
+
+  const handleFillAll = () => {
+    if (balance <= 0) {
+      setAmountInput('0');
+      showToast('No withdrawable balance available', 'info');
+      return;
+    }
+    setAmountInput(balance.toFixed(2));
+  };
+
+  const handleOpenAccountModal = () => {
+    setEditValue(activeAccountValue);
+    setAccountModalOpen(true);
+  };
+
+  const handleSaveAccount = () => {
+    const trimmed = editValue.trim();
+    if (!trimmed) {
+      showToast('Enter a valid account number or address', 'error');
+      return;
+    }
+    if (method === 'USDT') {
+      setBoundUsdt(trimmed);
+    } else if (ewalletProvider === 'NAGAD') {
+      setBoundNagad(trimmed);
+    } else {
+      setBoundBkash(trimmed);
+    }
+    setAccountModalOpen(false);
+    showToast(`${activeAccountLabel} account updated`, 'success');
+  };
 
   const handleWithdraw = () => {
-    const res = simulateWithdraw(parsedAmount, method, accountDisplay);
+    const withdrawMethod =
+      method === 'USDT' ? WithdrawMethod.USDT : WithdrawMethod.EWALLET;
+    const res = simulateWithdraw(
+      parsedAmount,
+      withdrawMethod,
+      `${activeAccountLabel} · ${activeAccountValue}`
+    );
     if (!res.ok) {
       showToast(res.error || 'Unable to process simulated withdrawal', 'error');
       return;
@@ -40,133 +97,262 @@ export const WithdrawPage: React.FC = () => {
   };
 
   return (
-    <AppShell showBack>
-      <div className="px-3 pt-3 pb-8 space-y-3 bg-[#0F132C]">
-        {/* Available Balance Card */}
-        <div className="coral-gradient rounded-2xl p-4 text-white shadow-md">
-          <div className="text-xs font-semibold text-white/85">Available balance</div>
-          <div className="flex items-center gap-2 mt-1">
-            <span className="text-3xl font-extrabold font-mono-num">৳{balance.toFixed(2)}</span>
+    <div className="min-h-screen bg-[#060A1F] text-slate-100 pb-10">
+      {/* Sticky Top Bar matching screenshot */}
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
+        <div className="max-w-4xl mx-auto h-[52px] px-3 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="Go back"
+            className="l7-back-btn"
+          >
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
+          </button>
+          <h1 className="text-[17px] font-semibold text-white">Withdraw</h1>
+          <button
+            type="button"
+            onClick={() => navigate('/withdraw-history')}
+            className="min-h-[44px] px-1 text-[13px] font-medium text-[#DCE7FF] hover:text-white cursor-pointer"
+          >
+            Withdrawal history
+          </button>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-3.5 pt-3.5 space-y-3.5">
+        {/* Golden Available Balance Card matching screenshot */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#F2C94C] via-[#EAB934] to-[#D49B1B] p-4 text-white shadow-lg">
+          <div
+            className="pointer-events-none absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/12"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute right-14 -top-12 w-32 h-32 rounded-full bg-white/8"
+            aria-hidden="true"
+          />
+          <div className="relative flex items-center gap-1.5 text-[13px] font-medium text-white/95">
+            <Wallet className="w-4 h-4" />
+            <span>Available balance</span>
+          </div>
+          <div className="relative flex items-center gap-2.5 mt-2">
+            <span className="text-[28px] font-extrabold font-mono-num tracking-tight leading-none">
+              ৳{formattedBalance}
+            </span>
             <button
               type="button"
-              onClick={refreshBalance}
+              onClick={handleRefresh}
               aria-label="Refresh balance"
-              className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer"
+              className="min-h-[44px] min-w-[44px] -my-2 flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className={`w-4 h-4 text-white ${spinning ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </div>
 
-        {/* Method Selector: E-Wallet / USDT / bKash */}
-        <div className="grid grid-cols-3 gap-2.5">
-          {[WithdrawMethod.EWALLET, WithdrawMethod.USDT, WithdrawMethod.BKASH].map((m) => {
-            const active = method === m;
-            return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setMethod(m)}
-                className={`rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
-                  active
-                    ? 'coral-gradient text-white shadow-sm'
-                    : 'bg-[#1A2154] text-slate-200 border border-[#2B357A]/70'
-                }`}
-              >
-                <PaymentMethodBadge method={m} />
-                <span className="text-xs font-bold">{m}</span>
-              </button>
-            );
-          })}
+        {/* 2 Method Tiles: E-Wallet & USDT matching screenshot */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMethod('E-Wallet')}
+            className={`w-[116px] min-h-[76px] rounded-xl px-3 py-2.5 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+              method === 'E-Wallet'
+                ? 'bg-gradient-to-br from-[#F2C94C] to-[#DB9F1D] border-[#FFE48A]/60 text-white shadow-md'
+                : 'bg-[#0C1338] border-[#1D2C73] text-[#C5D0F0] hover:bg-[#131E54]'
+            }`}
+          >
+            <span className="w-8 h-8 rounded-lg bg-[#2563EB] border border-white/25 flex items-center justify-center shadow-sm">
+              <Wallet className="w-4.5 h-4.5 text-[#FFD13B]" />
+            </span>
+            <span className="text-[12.5px] font-semibold leading-none">E-Wallet</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMethod('USDT')}
+            className={`w-[116px] min-h-[76px] rounded-xl px-3 py-2.5 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+              method === 'USDT'
+                ? 'bg-gradient-to-br from-[#F2C94C] to-[#DB9F1D] border-[#FFE48A]/60 text-white shadow-md'
+                : 'bg-[#0C1338] border-[#1D2C73] text-[#C5D0F0] hover:bg-[#131E54]'
+            }`}
+          >
+            <img
+              src="/assets/icons/pay_usdt.png"
+              alt="USDT"
+              draggable={false}
+              className="w-8 h-8 rounded-full object-cover shadow-sm"
+            />
+            <span className="text-[12.5px] font-semibold leading-none">USDT</span>
+          </button>
         </div>
 
-        {/* Bound Account Display */}
-        <div className="rounded-xl bg-[#1A2154] px-4 py-3 shadow-sm border border-[#2B357A]/70 flex items-center justify-between text-xs">
-          <span className="text-[#9BA8D6] font-medium">Receiving Account</span>
-          <span className="font-bold text-white font-mono-num">{accountDisplay}</span>
-        </div>
+        {/* Bound Receiving Account Row (NAGAD / BKASH / USDT-TRC20) matching screenshot */}
+        <button
+          type="button"
+          onClick={handleOpenAccountModal}
+          className="w-full rounded-2xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3.5 flex items-center justify-between text-left hover:bg-[#131E54] transition-colors cursor-pointer shadow-sm"
+        >
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2">
+              {method === 'USDT' ? (
+                <img
+                  src="/assets/icons/pay_usdt.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-5 h-5 rounded-full object-cover"
+                />
+              ) : (
+                <span className="w-5 h-5 rounded bg-[#2563EB] flex items-center justify-center">
+                  <Wallet className="w-3.5 h-3.5 text-white" />
+                </span>
+              )}
+              <span className="text-[14px] font-bold text-white tracking-wide">
+                {activeAccountLabel}
+              </span>
+            </div>
+            <div className="text-[13.5px] font-mono-num text-[#9BA8D6]">
+              {activeAccountValue}
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-[#8B98C7]" />
+        </button>
 
-        {/* Withdrawal Amount Card */}
-        <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/70 space-y-3">
-          <div className="text-xs font-extrabold text-white">Withdrawal Amount</div>
-
-          <div className="grid grid-cols-4 gap-2">
-            {WITHDRAW_PRESETS.map((amt) => (
-              <button
-                key={amt}
-                type="button"
-                onClick={() => setAmountInput(String(amt))}
-                className={`py-1.5 rounded-lg text-xs font-bold font-mono-num border transition-colors cursor-pointer ${
-                  parsedAmount === amt
-                    ? 'border-[#38BDF8] bg-[#1E3A8A] text-[#60C5FF]'
-                    : 'border-[#2E3B88] bg-[#13183F] text-slate-200 hover:bg-[#1D255E]'
-                }`}
-              >
-                {amt >= 1000 ? `${amt / 1000}K` : amt}
-              </button>
-            ))}
+        {/* Withdrawal Amount Card matching screenshot */}
+        <div className="rounded-2xl bg-[#0C1338] border border-[#1D2C73] p-4 shadow-md space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-md bg-[#F59E0B]/20 border border-[#F59E0B]/40 flex items-center justify-center">
+              <Wallet className="w-3.5 h-3.5 text-[#FFD13B]" />
+            </span>
+            <h2 className="text-[15px] font-bold text-white">Withdrawal Amount</h2>
           </div>
 
-          <div className="rounded-xl bg-[#11163B] border border-[#2B357A] px-3 py-2.5 flex items-center gap-2">
-            <span className="text-base font-extrabold text-[#38BDF8]">৳</span>
+          {/* 4x2 Presets: 100, 500, 2K, 5K, 10K, 15K, 20K, 25K */}
+          <div className="grid grid-cols-4 gap-2">
+            {WITHDRAW_PRESETS.map((amt) => {
+              const active = parsedAmount === amt;
+              return (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => setAmountInput(String(amt))}
+                  className={`min-h-[38px] rounded-lg text-[13px] font-bold font-mono-num border transition-colors cursor-pointer ${
+                    active
+                      ? 'border-[#FFD13B] bg-[#131E54] text-[#FFD13B]'
+                      : 'border-[#1D2C73] bg-[#080D29] text-[#F2C94C] hover:bg-[#131E54]'
+                  }`}
+                >
+                  {amt >= 1000 ? `${amt / 1000}K` : amt}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Rounded Pill Amount Input */}
+          <div className="rounded-full bg-[#080D29] border border-[#1D2C73] px-4 py-2.5 flex items-center gap-2.5">
+            <span className="text-[18px] font-extrabold text-[#F2C94C]">
+              {method === 'USDT' ? '₮' : '৳'}
+            </span>
             <input
               type="number"
               min="0"
-              placeholder="Enter amount"
+              placeholder="0"
               value={amountInput}
               onChange={(e) => setAmountInput(e.target.value)}
-              className="w-full bg-transparent text-sm font-bold font-mono-num text-white placeholder:text-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-[15px] font-bold font-mono-num text-[#F2C94C] placeholder:text-[#F2C94C]/65 focus:outline-none"
             />
           </div>
 
-          <div className="space-y-1 text-xs">
-            <div className="flex justify-between text-[#9BA8D6]">
-              <span>Withdrawable balance</span>
-              <span className="font-bold text-[#38BDF8] font-mono-num">৳{balance.toFixed(2)}</span>
+          {/* Balance + All Button + Received Row */}
+          <div className="space-y-2.5 text-[12.5px]">
+            <div className="flex items-center justify-between">
+              <span className="text-[#F2C94C] font-medium">
+                Withdrawable balance{' '}
+                <span className="font-mono-num font-bold">৳{balance.toFixed(2)}</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleFillAll}
+                className="min-w-[68px] py-1 px-3 rounded-md border border-[#F2C94C]/70 text-[#F2C94C] text-[12px] font-semibold hover:bg-[#F2C94C]/10 cursor-pointer"
+              >
+                All
+              </button>
             </div>
-            <div className="flex justify-between text-[#9BA8D6]">
-              <span>Withdrawal amount received</span>
-              <span className="font-bold text-white font-mono-num">
+
+            <div className="flex items-center justify-between">
+              <span className="text-[#9BA8D6]">Withdrawal amount received</span>
+              <span className="font-mono-num font-bold text-[#F2C94C]">
                 ৳{parsedAmount.toFixed(2)}
               </span>
             </div>
           </div>
 
+          {/* Full-width Withdraw Pill Button */}
           <button
             type="button"
             onClick={handleWithdraw}
-            className="w-full py-3 rounded-full l7-cta-gradient text-white text-sm font-extrabold shadow-md active:scale-[0.99] transition-transform cursor-pointer"
+            className={`w-full min-h-[46px] rounded-full text-[15px] font-semibold transition-all cursor-pointer ${
+              parsedAmount > 0
+                ? 'l7-cta-gradient text-white shadow-md active:scale-[0.99]'
+                : 'bg-[#1D254F] text-[#8E9BC7] border border-[#2C3B80]'
+            }`}
           >
-            Withdraw (Simulated Demo)
+            Withdraw
           </button>
         </div>
-
-        {/* Withdrawal History */}
-        <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/70 space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-white">
-            <History className="w-4 h-4 text-[#38BDF8]" />
-            <span>Withdrawal history</span>
-          </div>
-          <div className="divide-y divide-white/10">
-            {withdrawHistory.map((tx) => (
-              <div key={tx.id} className="py-2.5 flex items-center justify-between text-xs">
-                <div>
-                  <div className="font-bold text-white">
-                    {tx.method} · {tx.channel}
-                  </div>
-                  <div className="text-[11px] text-[#9BA8D6]">{tx.timestamp}</div>
-                </div>
-                <div className="text-right">
-                  <div className="font-extrabold text-[#60C5FF] font-mono-num">
-                    -৳{tx.amount.toFixed(2)}
-                  </div>
-                  <div className="text-[10px] text-[#9BA8D6]">{tx.status}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
-    </AppShell>
+
+      {/* Edit / Switch Receiving Account Modal */}
+      <ModalSheet
+        open={accountModalOpen}
+        onClose={() => setAccountModalOpen(false)}
+        title="Receiving Account"
+      >
+        <div className="space-y-3.5 text-xs">
+          {method === 'E-Wallet' && (
+            <div className="grid grid-cols-2 gap-2">
+              {(['NAGAD', 'BKASH'] as const).map((prov) => (
+                <button
+                  key={prov}
+                  type="button"
+                  onClick={() => {
+                    setEwalletProvider(prov);
+                    setEditValue(prov === 'NAGAD' ? boundNagad : boundBkash);
+                  }}
+                  className={`py-2.5 rounded-xl font-bold border cursor-pointer ${
+                    ewalletProvider === prov
+                      ? 'l7-cta-gradient text-white border-[#38BDF8]/60'
+                      : 'bg-[#080D29] text-slate-300 border-[#1D2C73]'
+                  }`}
+                >
+                  {prov}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div>
+            <label className="block text-[#9BA8D6] mb-1.5 font-medium">
+              {method === 'USDT'
+                ? 'TRC20 Wallet Address'
+                : `${ewalletProvider} Account Number`}
+            </label>
+            <input
+              type="text"
+              value={editValue}
+              onChange={(e) => setEditValue(e.target.value)}
+              className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3.5 py-2.5 text-sm font-mono-num text-white focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSaveAccount}
+            className="w-full py-2.5 rounded-full l7-cta-gradient text-white text-sm font-bold cursor-pointer"
+          >
+            Save Account
+          </button>
+        </div>
+      </ModalSheet>
+    </div>
   );
 };

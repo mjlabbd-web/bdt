@@ -12,19 +12,19 @@ export const SuperJackpotPage: React.FC = () => {
   const [starOpen, setStarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
-      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/70">
+    <div className="min-h-screen bg-[#060A1F] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium text-white">Super Jackpot</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-[38px]" aria-hidden="true" />
         </div>
       </header>
 
@@ -54,7 +54,7 @@ export const SuperJackpotPage: React.FC = () => {
           <button
             type="button"
             onClick={() => showToast('No claimable Super Jackpot rewards right now.', 'info')}
-            className="w-full py-2.5 rounded-full bg-[#1E2761] border border-[#2B357A] text-[#9BA8D6] text-[14.5px] font-medium flex items-center justify-center gap-2 cursor-pointer hover:text-white"
+            className="w-full py-2.5 rounded-full bg-[#0C1338] border border-[#1D2C73] text-[#9BA8D6] text-[14.5px] font-medium flex items-center justify-center gap-2 cursor-pointer hover:text-white"
           >
             <LayoutGrid className="w-4 h-4 text-[#38BDF8]" />
             <span>Receive in batches</span>
@@ -65,9 +65,9 @@ export const SuperJackpotPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setRuleOpen(true)}
-              className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] hover:bg-[#1E2761] cursor-pointer"
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_6px_18px_rgba(2,5,20,0.6)] hover:bg-[#131E54] cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#131A45] border border-[#38BDF8]/30 p-1 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#080D29] border border-[#F59E0B]/45 p-1 flex items-center justify-center shrink-0">
                 <img
                   src="/assets/icons/jackpot_rule_icon.png"
                   alt=""
@@ -82,9 +82,9 @@ export const SuperJackpotPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setStarOpen(true)}
-              className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] hover:bg-[#1E2761] cursor-pointer"
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_6px_18px_rgba(2,5,20,0.6)] hover:bg-[#131E54] cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#131A45] border border-[#38BDF8]/30 p-1 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#080D29] border border-[#A855F7]/45 p-1 flex items-center justify-center shrink-0">
                 <img
                   src="/assets/icons/jackpot_star_icon.png"
                   alt=""
@@ -98,7 +98,7 @@ export const SuperJackpotPage: React.FC = () => {
           </div>
 
           {/* Empty State Card */}
-          <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-10 text-center shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-2">
+          <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] px-4 py-10 text-center shadow-[0_6px_18px_rgba(2,5,20,0.6)] space-y-2">
             <img
               src="/assets/icons/empty_scroll_grey.png"
               alt="No jackpot yet"
@@ -133,11 +133,11 @@ export const SuperJackpotPage: React.FC = () => {
 
       <ModalSheet open={starOpen} onClose={() => setStarOpen(false)} title="Winning Star">
         <div className="space-y-2 text-xs text-slate-300">
-          <div className="rounded-xl bg-[#1E2761] p-3 flex items-center justify-between">
+          <div className="rounded-xl bg-[#131E54] p-3 flex items-center justify-between">
             <span className="font-bold text-white">91****482</span>
             <span className="font-mono-num font-bold text-[#FBBF24]">৳5,000.00</span>
           </div>
-          <div className="rounded-xl bg-[#1E2761] p-3 flex items-center justify-between">
+          <div className="rounded-xl bg-[#131E54] p-3 flex items-center justify-between">
             <span className="font-bold text-white">88****193</span>
             <span className="font-mono-num font-bold text-[#FBBF24]">৳2,500.00</span>
           </div>

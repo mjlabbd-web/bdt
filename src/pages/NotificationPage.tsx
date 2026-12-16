@@ -81,25 +81,25 @@ export const NotificationPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
-      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/70">
+    <div className="min-h-screen bg-[#060A1F] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium text-white">Notification</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-[38px]" aria-hidden="true" />
         </div>
       </header>
 
       <div className="max-w-4xl mx-auto px-3.5 pt-3 space-y-3">
         {/* Top 2-Tab Bar */}
-        <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/80 p-1 grid grid-cols-2 shadow-sm">
+        <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-1 grid grid-cols-2 shadow-sm">
           {(['Notification', 'Information'] as const).map((t) => {
             const active = tab === t;
             return (
@@ -121,7 +121,7 @@ export const NotificationPage: React.FC = () => {
 
         {/* Message Cards */}
         {visibleItems.length === 0 ? (
-          <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-10 text-center space-y-2">
+          <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-10 text-center space-y-2">
             <img
               src="/assets/icons/empty_scroll_grey.png"
               alt="No notifications"
@@ -134,7 +134,7 @@ export const NotificationPage: React.FC = () => {
             {visibleItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-2"
+                className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">

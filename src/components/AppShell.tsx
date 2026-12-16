@@ -23,6 +23,7 @@ interface AppShellProps {
   children: React.ReactNode;
   showBack?: boolean;
   headerTitle?: string;
+  hideTopActions?: boolean;
 }
 
 /* User's Exact Cropped 3D Glossy Bottom Nav Icons from screenshots */
@@ -76,7 +77,12 @@ const DockAccountIcon: React.FC = () => (
   />
 );
 
-export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, headerTitle }) => {
+export const AppShell: React.FC<AppShellProps> = ({
+  children,
+  showBack = false,
+  headerTitle,
+  hideTopActions = false,
+}) => {
   const navigate = useNavigate();
   const { user, balance, showToast } = usePlatform();
   const [notifOpen, setNotifOpen] = useState(false);
@@ -99,9 +105,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
   ];
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#060A1F] text-slate-100 flex flex-col lg:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#141A42] border-r border-[#273170] z-30">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#0B1238] border-r border-[#1D2C73] z-30">
         <div className="coral-gradient px-5 py-5 flex items-center justify-between">
           <button type="button" onClick={() => navigate('/')} className="cursor-pointer">
             <BrandLogo variant="white" size="md" />
@@ -112,9 +118,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
         </div>
 
         {/* User Wallet Summary */}
-        <div className="p-4 border-b border-[#273170]">
+        <div className="p-4 border-b border-[#1D2C73]">
           {user ? (
-            <div className="rounded-xl bg-[#1D245A] p-3.5 space-y-2 border border-[#2F3B87]/60">
+            <div className="rounded-xl bg-[#0C1338] p-3.5 space-y-2 border border-[#1D2C73]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-200 truncate">{user.username}</span>
                 <span className="text-[11px] font-bold text-[#38BDF8]">VIP{user.vipLevel}</span>
@@ -205,32 +211,32 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
       <div className="flex-1 lg:pl-64 flex flex-col min-h-screen pb-24 lg:pb-8">
         {/* Top Header */}
         {headerTitle ? (
-          <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/60">
+          <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
             <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label="Go back"
-                className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
+                className="l7-back-btn"
               >
-                <ChevronLeft className="w-5 h-5 text-white" />
+                <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
               </button>
               <h1 className="text-[16px] font-semibold text-white tracking-wide">{headerTitle}</h1>
-              <span className="w-9" aria-hidden="true" />
+              <span className="w-[38px]" aria-hidden="true" />
             </div>
           </header>
         ) : (
           <header className="sticky top-0 z-30 coral-gradient text-white shadow-sm">
             <div className="max-w-4xl mx-auto h-[54px] px-3 flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {showBack ? (
                   <button
                     type="button"
                     onClick={() => navigate(-1)}
                     aria-label="Go back"
-                    className="min-h-[40px] min-w-[32px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
+                    className="l7-back-btn"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
                   </button>
                 ) : null}
                 <button
@@ -242,32 +248,34 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
                 </button>
               </div>
 
-              <div className="flex items-center justify-end gap-1">
-                <button
-                  type="button"
-                  onClick={() => navigate(user ? '/vip' : '/auth')}
-                  className="mr-1 px-2.5 py-1 flex items-center gap-1 rounded-full bg-white/18 border border-white/15 text-[11px] font-bold hover:bg-white/25 transition-colors cursor-pointer"
-                >
-                  <Crown className="w-3.5 h-3.5 text-[#FFD13B]" />
-                  <span>{user ? `VIP${user.vipLevel}` : 'VIP2'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/notifications')}
-                  aria-label="Notifications"
-                  className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
-                >
-                  <Bell className="w-[18px] h-[18px]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/customer-service')}
-                  aria-label="Customer Service"
-                  className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
-                >
-                  <Headphones className="w-[18px] h-[18px]" />
-                </button>
-              </div>
+              {!hideTopActions && (
+                <div className="flex items-center justify-end gap-1">
+                  <button
+                    type="button"
+                    onClick={() => navigate(user ? '/vip' : '/auth')}
+                    className="mr-1 px-2.5 py-1 flex items-center gap-1 rounded-full bg-white/18 border border-white/15 text-[11px] font-bold hover:bg-white/25 transition-colors cursor-pointer"
+                  >
+                    <Crown className="w-3.5 h-3.5 text-[#FFD13B]" />
+                    <span>{user ? `VIP${user.vipLevel}` : 'VIP2'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/notifications')}
+                    aria-label="Notifications"
+                    className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
+                  >
+                    <Bell className="w-[18px] h-[18px]" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/customer-service')}
+                    aria-label="Customer Service"
+                    className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
+                  >
+                    <Headphones className="w-[18px] h-[18px]" />
+                  </button>
+                </div>
+              )}
             </div>
           </header>
         )}
@@ -348,13 +356,13 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
       {/* Notifications Sheet */}
       <ModalSheet open={notifOpen} onClose={() => setNotifOpen(false)} title="Notifications">
         <div className="space-y-3">
-          <div className="rounded-xl bg-[#1E2761] p-3.5 border border-[#344294]">
+          <div className="rounded-xl bg-[#131E54] p-3.5 border border-[#1D2C73]">
             <p className="text-xs font-bold text-[#38BDF8]">Welcome Bonus Active</p>
             <p className="text-xs text-slate-300 mt-1">
               Register with your phone number &amp; password to unlock ৳188.00 simulated demo credits.
             </p>
           </div>
-          <div className="rounded-xl bg-[#1E2761] p-3.5 border border-[#344294]">
+          <div className="rounded-xl bg-[#131E54] p-3.5 border border-[#1D2C73]">
             <p className="text-xs font-bold text-white">VIP Monthly Settlement</p>
             <p className="text-xs text-slate-300 mt-1">
               VIP level rewards are settled at 2:00 am on the 1st of every month in demo mode.

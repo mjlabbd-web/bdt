@@ -27,9 +27,9 @@ export const GiftPage: React.FC = () => {
 
   return (
     <AppShell showBack headerTitle="Gift">
-      <div className="min-h-[calc(100vh-116px)] bg-[#0F132C] pb-10 text-slate-100">
+      <div className="min-h-[calc(100vh-116px)] bg-[#060A1F] pb-10 text-slate-100">
         {/* Top Gift Banner */}
-        <div className="w-full overflow-hidden border-b border-[#2B357A]/60">
+        <div className="w-full overflow-hidden border-b border-[#1D2C73]">
           <img
             src="/assets/icons/gift_hero_banner.png"
             alt="Gift Box"
@@ -42,7 +42,7 @@ export const GiftPage: React.FC = () => {
           {/* Redeem Card */}
           <form
             onSubmit={handleReceive}
-            className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 space-y-4"
+            className="rounded-2xl bg-[#0C1338] p-4 shadow-md border border-[#1D2C73] space-y-4"
           >
             <div className="space-y-0.5 text-[14px] text-[#B8C5EE] font-medium">
               <div>Hi</div>
@@ -62,7 +62,7 @@ export const GiftPage: React.FC = () => {
                 value={giftCode}
                 onChange={(e) => setGiftCode(e.target.value)}
                 placeholder="Please enter gift code"
-                className="w-full rounded-full bg-[#11163B] border border-[#2B357A] px-5 py-3 text-[14px] font-medium text-white placeholder:text-[#8B98C7] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
+                className="w-full rounded-full bg-[#080D29] border border-[#1D2C73] px-5 py-3 text-[14px] font-medium text-white placeholder:text-[#8B98C7] focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
               />
             </div>
 
@@ -75,7 +75,7 @@ export const GiftPage: React.FC = () => {
           </form>
 
           {/* History Card */}
-          <div className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 space-y-4">
+          <div className="rounded-2xl bg-[#0C1338] p-4 shadow-md border border-[#1D2C73] space-y-4">
             <div className="flex items-center gap-2 text-[15px] font-bold text-white">
               <span className="w-6 h-6 rounded-md bg-[#1EA3EC] text-white flex items-center justify-center">
                 <CalendarDays className="w-4 h-4" />

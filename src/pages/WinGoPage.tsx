@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Clock, HelpCircle, RefreshCw, Shuffle, Wallet } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
@@ -81,41 +81,52 @@ export const WinGoPage: React.FC = () => {
 
   const currentHistory = historyByMode[mode];
   const lastFive = useMemo(() => currentHistory.slice(0, 5), [currentHistory]);
+  const activePeriodBets = useMemo(
+    () => bets.filter((b) => b.period === periodId && b.status === 'Pending'),
+    [bets, periodId]
+  );
+
+  const periodRef = useRef<string>(periodId);
 
   useEffect(() => {
-    setRemaining(getRemainingSeconds(mode));
-    setPeriodId(getPeriodId(mode));
+    const rem = getRemainingSeconds(mode);
+    const pid = getPeriodId(mode);
+    setRemaining(rem);
+    periodRef.current = pid;
+    setPeriodId(pid);
   }, [mode]);
 
   useEffect(() => {
     const timer = setInterval(() => {
       const nextRem = getRemainingSeconds(mode);
       const nextPeriod = getPeriodId(mode);
-
       setRemaining(nextRem);
-      setPeriodId((prevPeriod) => {
-        if (nextPeriod !== prevPeriod) {
-          const result = simulateDrawResult(prevPeriod);
-          setHistoryByMode((prev) => ({
-            ...prev,
-            [mode]: [result, ...prev[mode]].slice(0, 50),
-          }));
-          const settlement = settleBetsForPeriod(prevPeriod, (bet) => {
-            const mult = evaluateSelectionWin(bet.selection, result);
-            return mult > 0 ? Number((bet.amount * mult).toFixed(2)) : 0;
+
+      if (nextPeriod !== periodRef.current) {
+        const finishedPeriod = periodRef.current;
+        periodRef.current = nextPeriod;
+        setPeriodId(nextPeriod);
+
+        const result = simulateDrawResult(finishedPeriod);
+        setHistoryByMode((prev) => ({
+          ...prev,
+          [mode]: [result, ...prev[mode]].slice(0, 50),
+        }));
+
+        const settlement = settleBetsForPeriod(finishedPeriod, (bet) => {
+          const mult = evaluateSelectionWin(bet.selection, result);
+          return mult > 0 ? Number((bet.amount * mult).toFixed(2)) : 0;
+        });
+        if (settlement.hadBets) {
+          setResultPopup({
+            open: true,
+            won: settlement.won,
+            payout: settlement.totalPayout,
+            staked: settlement.totalStaked,
+            result,
           });
-          if (settlement.hadBets) {
-            setResultPopup({
-              open: true,
-              won: settlement.won,
-              payout: settlement.totalPayout,
-              staked: settlement.totalStaked,
-              result,
-            });
-          }
         }
-        return nextPeriod;
-      });
+      }
     }, 1000);
 
     return () => clearInterval(timer);
@@ -179,13 +190,13 @@ export const WinGoPage: React.FC = () => {
 
   return (
     <AppShell showBack>
-      <div className="relative pb-8 bg-[#0F132C]">
+      <div className="relative pb-8 bg-[#060A1F]">
         {/* Blue Top Curve Backdrop */}
         <div className="coral-gradient h-28 rounded-b-[28px] px-3 pt-2" />
 
         <div className="px-3 -mt-24 space-y-3">
           {/* Wallet Summary Card */}
-          <div className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 text-center space-y-3">
+          <div className="rounded-2xl bg-[#0C1338] p-4 shadow-md border border-[#1D2C73] text-center space-y-3">
             <div>
               <div className="flex items-center justify-center gap-2">
                 <span className="text-2xl font-extrabold text-white font-mono-num">
@@ -210,7 +221,7 @@ export const WinGoPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/withdraw')}
-                className="py-2 rounded-full bg-[#2B3782] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
+                className="py-2 rounded-full bg-[#1C2C72] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
               >
                 Withdraw
               </button>
@@ -234,7 +245,7 @@ export const WinGoPage: React.FC = () => {
           )}
 
           {/* 4 Game Mode Selector Cards */}
-          <div className="grid grid-cols-4 gap-2 bg-[#1A2154] rounded-2xl p-1.5 shadow-sm border border-[#2B357A]/70">
+          <div className="grid grid-cols-4 gap-2 bg-[#0C1338] rounded-2xl p-1.5 shadow-sm border border-[#1D2C73]">
             {modeTabs.map((item) => {
               const active = mode === item.key;
               return (
@@ -306,13 +317,13 @@ export const WinGoPage: React.FC = () => {
           </div>
 
           {/* Betting Controls Card with 5-second big countdown overlay */}
-          <div className="relative rounded-2xl bg-[#1A2154] p-3.5 shadow-md border border-[#2B357A]/70 space-y-3 overflow-hidden">
+          <div className="relative rounded-2xl bg-[#0C1338] p-3.5 shadow-md border border-[#1D2C73] space-y-3 overflow-hidden">
             {isLocked && (
               <div className="absolute inset-0 z-30 bg-black/65 backdrop-blur-[1.5px] flex items-center justify-center gap-4">
-                <div className="w-28 h-36 rounded-2xl bg-[#13183F] border border-[#38BDF8]/50 shadow-xl flex items-center justify-center text-[84px] font-black text-[#38BDF8] font-mono-num leading-none">
+                <div className="w-28 h-36 rounded-2xl bg-[#080D29] border border-[#38BDF8]/50 shadow-xl flex items-center justify-center text-[84px] font-black text-[#38BDF8] font-mono-num leading-none">
                   0
                 </div>
-                <div className="w-28 h-36 rounded-2xl bg-[#13183F] border border-[#38BDF8]/50 shadow-xl flex items-center justify-center text-[84px] font-black text-white font-mono-num leading-none">
+                <div className="w-28 h-36 rounded-2xl bg-[#080D29] border border-[#38BDF8]/50 shadow-xl flex items-center justify-center text-[84px] font-black text-white font-mono-num leading-none">
                   {remaining}
                 </div>
               </div>
@@ -344,7 +355,7 @@ export const WinGoPage: React.FC = () => {
             </div>
 
             {/* 0 - 9 Number Balls Grid */}
-            <div className="rounded-2xl bg-[#11163B] border border-[#2A3373] p-3 grid grid-cols-5 gap-y-3 gap-x-2 justify-items-center">
+            <div className="rounded-2xl bg-[#080D29] border border-[#1D2C73] p-3 grid grid-cols-5 gap-y-3 gap-x-2 justify-items-center">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <button
                   key={num}
@@ -377,7 +388,7 @@ export const WinGoPage: React.FC = () => {
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors cursor-pointer ${
                     multiplier === m
                       ? 'bg-[#16B964] text-white'
-                      : 'bg-[#11163B] text-slate-300 hover:bg-[#232C6D]'
+                      : 'bg-[#080D29] text-slate-300 hover:bg-[#131E54]'
                   }`}
                 >
                   X{m}
@@ -404,12 +415,66 @@ export const WinGoPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Live Active Bet Strip for Current Period */}
+          {activePeriodBets.length > 0 && (
+            <div className="rounded-2xl bg-[#0C1338] border border-[#38BDF8]/50 p-3 shadow-md space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-[#38BDF8]">
+                  Active Bet · Period {periodId}
+                </span>
+                <span className="font-mono-num font-bold text-[#FFD13B]">
+                  Draw in {mins}:{secs}
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                {activePeriodBets.map((bet) => {
+                  const sideColor =
+                    bet.selection === 'Big'
+                      ? 'bg-[#FFA11B] text-white'
+                      : bet.selection === 'Small'
+                      ? 'bg-[#47A2FF] text-white'
+                      : bet.selection === 'Green'
+                      ? 'bg-[#16B964] text-white'
+                      : bet.selection === 'Red'
+                      ? 'bg-[#F64444] text-white'
+                      : bet.selection === 'Violet'
+                      ? 'bg-[#9B51E0] text-white'
+                      : 'bg-[#1EA3EC] text-white';
+                  return (
+                    <div
+                      key={bet.id}
+                      className="rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2 flex items-center justify-between text-xs"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className={`px-2.5 py-0.5 rounded-md font-extrabold ${sideColor}`}>
+                          {bet.selection}
+                        </span>
+                        <span className="text-[#9BA8D6] font-mono-num">X{bet.multiplier}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-num font-extrabold text-white">
+                          ৳{bet.amount.toFixed(2)}
+                        </span>
+                        <span className="px-2 py-0.5 rounded border border-[#FFD13B]/60 text-[#FFD13B] text-[10px] font-bold">
+                          Pending
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Tabs: Game history / Chart / My History */}
           <div className="grid grid-cols-3 gap-2">
             {[
               { id: 'history', label: 'Game history' },
               { id: 'chart', label: 'Chart' },
-              { id: 'myhistory', label: 'My History' },
+              {
+                id: 'myhistory',
+                label: bets.length > 0 ? `My History (${bets.length})` : 'My History',
+              },
             ].map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -420,7 +485,7 @@ export const WinGoPage: React.FC = () => {
                   className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     active
                       ? 'coral-gradient text-white shadow-sm'
-                      : 'bg-[#1A2154] text-slate-300 border border-[#2B357A]/70'
+                      : 'bg-[#0C1338] text-slate-300 border border-[#1D2C73]'
                   }`}
                 >
                   {tab.label}
@@ -452,7 +517,7 @@ export const WinGoPage: React.FC = () => {
                   className={`py-2 rounded-lg text-xs font-bold font-mono-num cursor-pointer ${
                     baseAmount === amt
                       ? 'coral-gradient text-white'
-                      : 'bg-[#1E2761] text-slate-200'
+                      : 'bg-[#131E54] text-slate-200'
                   }`}
                 >
                   ৳{amt}
@@ -472,7 +537,7 @@ export const WinGoPage: React.FC = () => {
                   className={`py-2 rounded-lg text-xs font-bold font-mono-num cursor-pointer ${
                     slipMultiplier === m
                       ? 'bg-[#16B964] text-white'
-                      : 'bg-[#1E2761] text-slate-200'
+                      : 'bg-[#131E54] text-slate-200'
                   }`}
                 >
                   X{m}
@@ -481,7 +546,7 @@ export const WinGoPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#1E2761] p-3 flex items-center justify-between text-xs">
+          <div className="rounded-xl bg-[#131E54] p-3 flex items-center justify-between text-xs">
             <span className="text-slate-300">Simulated Entry Total</span>
             <span className="text-base font-extrabold text-[#38BDF8] font-mono-num">
               ৳{(baseAmount * slipMultiplier).toFixed(2)}

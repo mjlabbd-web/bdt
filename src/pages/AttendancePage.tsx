@@ -46,9 +46,9 @@ export const AttendancePage: React.FC = () => {
 
   return (
     <AppShell showBack headerTitle="Attendance">
-      <div className="min-h-[calc(100vh-116px)] bg-[#0F132C] pb-10 text-slate-100">
+      <div className="min-h-[calc(100vh-116px)] bg-[#060A1F] pb-10 text-slate-100">
         {/* L7 Hero Banner */}
-        <div className="relative overflow-hidden l7-hero-wave text-white px-4 pt-4 pb-5 border-b border-[#2B357A]/60">
+        <div className="relative overflow-hidden l7-hero-wave text-white px-4 pt-4 pb-5 border-b border-[#1D2C73]">
           {/* Right Calendar Artwork */}
           <img
             src="/assets/icons/att_hero_calendar.png"
@@ -67,7 +67,7 @@ export const AttendancePage: React.FC = () => {
             </div>
 
             {/* Navy & Gold Ribbon Tag */}
-            <div className="inline-block bg-[#1A2154]/90 border border-[#38BDF8]/40 text-white px-3 py-1.5 rounded-r-md shadow-xs text-[12px] font-semibold leading-tight">
+            <div className="inline-block bg-[#0C1338]/90 border border-[#38BDF8]/40 text-white px-3 py-1.5 rounded-r-md shadow-xs text-[12px] font-semibold leading-tight">
               <div className="text-[#B8C5EE]">Attended consecutively</div>
               <div className="font-extrabold text-[14px] text-[#FFD13B] font-mono-num">
                 {streakDays} Day
@@ -86,14 +86,14 @@ export const AttendancePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setRulesOpen(true)}
-              className="px-6 py-1.5 rounded-full bg-[#1A2154]/90 border border-[#38BDF8]/50 text-[#60C5FF] text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
+              className="px-6 py-1.5 rounded-full bg-[#0C1338]/90 border border-[#38BDF8]/50 text-[#60C5FF] text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
             >
               Game Rules
             </button>
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
-              className="px-5 py-1.5 rounded-full bg-[#1A2154]/90 border border-[#38BDF8]/50 text-[#60C5FF] text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
+              className="px-5 py-1.5 rounded-full bg-[#0C1338]/90 border border-[#38BDF8]/50 text-[#60C5FF] text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
             >
               Attendance history
             </button>
@@ -108,10 +108,10 @@ export const AttendancePage: React.FC = () => {
               return (
                 <div
                   key={item.day}
-                  className={`rounded-xl bg-[#1A2154] py-3.5 px-2 text-center shadow-md border transition-all ${
+                  className={`rounded-xl bg-[#0C1338] py-3.5 px-2 text-center shadow-md border transition-all ${
                     isCurrent
                       ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/30'
-                      : 'border-[#2B357A]/70'
+                      : 'border-[#1D2C73]'
                   }`}
                 >
                   <div className="text-[15px] font-bold text-[#FFD13B] font-mono-num">
@@ -134,10 +134,10 @@ export const AttendancePage: React.FC = () => {
 
           {/* 7 Day Special Gift Card */}
           <div
-            className={`rounded-xl bg-[#1A2154] px-4 py-3.5 shadow-md border flex items-center justify-between gap-3 ${
+            className={`rounded-xl bg-[#0C1338] px-4 py-3.5 shadow-md border flex items-center justify-between gap-3 ${
               streakDays === 7
                 ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/30'
-                : 'border-[#2B357A]/70'
+                : 'border-[#1D2C73]'
             }`}
           >
             <img
@@ -160,7 +160,7 @@ export const AttendancePage: React.FC = () => {
               type="button"
               onClick={handleAttendance}
               className={`w-full py-3 rounded-full text-white text-[15px] font-bold shadow-md transition-transform cursor-pointer active:scale-[0.99] ${
-                claimedToday ? 'bg-[#2B357A] text-slate-400 cursor-not-allowed' : 'l7-cta-gradient'
+                claimedToday ? 'bg-[#131E54] text-slate-400 cursor-not-allowed' : 'l7-cta-gradient'
               }`}
             >
               {claimedToday ? 'Checked in Today' : 'Attendance'}

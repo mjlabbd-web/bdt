@@ -20,8 +20,8 @@ export const PromotionPage: React.FC = () => {
 
   return (
     <AppShell>
-      <div className="pb-8 bg-[#0F132C]">
-        {/* Red-to-Blue Diagonal Wave Hero matching screenshot */}
+      <div className="pb-8 bg-[#060A1F]">
+        {/* Red-to-Blue Diagonal Wave Hero */}
         <div className="relative overflow-hidden l7-hero-wave px-4 pt-5 pb-20 text-center text-white">
           <svg
             viewBox="0 0 400 180"
@@ -36,7 +36,7 @@ export const PromotionPage: React.FC = () => {
           <div className="relative space-y-2">
             <div className="text-[28px] font-bold font-mono-num leading-none">0</div>
             <div>
-              <span className="inline-block rounded-full bg-[#1C2568] px-5 py-1 text-[13px] font-medium text-[#79A6FF] shadow-xs">
+              <span className="inline-block rounded-full bg-[#0C1338] px-5 py-1 text-[13px] font-medium text-[#79A6FF] shadow-xs border border-[#1D2C73]">
                 Yesterday&apos;s total commission
               </span>
             </div>
@@ -47,9 +47,9 @@ export const PromotionPage: React.FC = () => {
         </div>
 
         <div className="relative z-10 px-3 -mt-16 space-y-3.5">
-          {/* Direct Subordinates vs Team Subordinates Dark Navy Card */}
-          <div className="rounded-2xl bg-[#1A2154] overflow-hidden shadow-lg border border-[#2B357A]/70">
-            <div className="grid grid-cols-2 bg-[#3945A4] text-white text-center text-[13px] font-medium">
+          {/* Direct Subordinates vs Team Subordinates Deep Navy Card */}
+          <div className="rounded-2xl bg-[#0C1338] overflow-hidden shadow-lg border border-[#1D2C73]">
+            <div className="grid grid-cols-2 bg-[#1D2D82] text-white text-center text-[13px] font-medium">
               <div className="py-2.5 px-2">Direct subordinates</div>
               <div className="py-2.5 px-2">Team subordinates</div>
             </div>
@@ -89,13 +89,13 @@ export const PromotionPage: React.FC = () => {
             INVITATION LINK
           </button>
 
-          {/* 4 Dark Navy Menu Cards matching user's exact screenshot */}
+          {/* 4 Deep Navy Menu Cards */}
           <div className="space-y-2.5">
             {/* Row 1: Copy invitation code */}
             <button
               type="button"
               onClick={() => handleCopy(inviteCode, 'Invitation code')}
-              className="w-full rounded-xl bg-[#081A80] border border-[#24398E]/70 px-4 py-3 flex items-center justify-between hover:bg-[#102696] transition-colors cursor-pointer"
+              className="w-full rounded-xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3 flex items-center justify-between hover:bg-[#131E54] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <img
@@ -103,13 +103,13 @@ export const PromotionPage: React.FC = () => {
                   alt=""
                   aria-hidden="true"
                   draggable={false}
-                  className="w-8 h-8 rounded-lg object-cover shrink-0"
+                  className="w-8 h-8 rounded-lg object-cover ring-1 ring-amber-400/45 shrink-0"
                 />
                 <span className="text-[13.5px] font-medium text-white">Copy invitation code</span>
               </div>
               <div className="flex items-center gap-2 text-[13px] font-mono-num text-[#DCE4FF]">
                 <span>{inviteCode}</span>
-                <Copy className="w-4 h-4 text-white" />
+                <Copy className="w-4 h-4 text-[#38BDF8]" />
               </div>
             </button>
 
@@ -117,7 +117,7 @@ export const PromotionPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveSheet('subordinate')}
-              className="w-full rounded-xl bg-[#081A80] border border-[#24398E]/70 px-4 py-3 flex items-center justify-between hover:bg-[#102696] transition-colors cursor-pointer"
+              className="w-full rounded-xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3 flex items-center justify-between hover:bg-[#131E54] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <img
@@ -125,7 +125,7 @@ export const PromotionPage: React.FC = () => {
                   alt=""
                   aria-hidden="true"
                   draggable={false}
-                  className="w-8 h-8 rounded-lg object-cover shrink-0"
+                  className="w-8 h-8 rounded-lg object-cover ring-1 ring-sky-400/45 shrink-0"
                 />
                 <span className="text-[13.5px] font-medium text-white">Subordinate data</span>
               </div>
@@ -136,7 +136,7 @@ export const PromotionPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveSheet('partner')}
-              className="w-full rounded-xl bg-[#081A80] border border-[#24398E]/70 px-4 py-3 flex items-center justify-between hover:bg-[#102696] transition-colors cursor-pointer"
+              className="w-full rounded-xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3 flex items-center justify-between hover:bg-[#131E54] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <img
@@ -144,7 +144,7 @@ export const PromotionPage: React.FC = () => {
                   alt=""
                   aria-hidden="true"
                   draggable={false}
-                  className="w-8 h-8 rounded-lg object-cover shrink-0"
+                  className="w-8 h-8 rounded-lg object-cover ring-1 ring-emerald-400/45 shrink-0"
                 />
                 <span className="text-[13.5px] font-medium text-white">Subordinate data</span>
               </div>
@@ -155,7 +155,7 @@ export const PromotionPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveSheet('commission')}
-              className="w-full rounded-xl bg-[#081A80] border border-[#24398E]/70 px-4 py-3 flex items-center justify-between hover:bg-[#102696] transition-colors cursor-pointer"
+              className="w-full rounded-xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3 flex items-center justify-between hover:bg-[#131E54] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <img
@@ -163,7 +163,7 @@ export const PromotionPage: React.FC = () => {
                   alt=""
                   aria-hidden="true"
                   draggable={false}
-                  className="w-8 h-8 rounded-lg object-cover shrink-0"
+                  className="w-8 h-8 rounded-lg object-cover ring-1 ring-purple-400/45 shrink-0"
                 />
                 <span className="text-[13.5px] font-medium text-white">Commission detail</span>
               </div>
@@ -180,7 +180,7 @@ export const PromotionPage: React.FC = () => {
         title="Invitation Link (Demo)"
       >
         <div className="space-y-3 text-center">
-          <div className="rounded-xl bg-[#0F132C] p-3 text-xs font-mono-num text-slate-200 break-all border border-[#344294]">
+          <div className="rounded-xl bg-[#080D29] p-3 text-xs font-mono-num text-slate-200 break-all border border-[#1D2C73]">
             {inviteUrl}
           </div>
           <button
@@ -208,7 +208,7 @@ export const PromotionPage: React.FC = () => {
           ].map((item) => (
             <div
               key={item.tier}
-              className="flex items-center justify-between rounded-xl bg-[#1E2761] border border-[#344294] p-3"
+              className="flex items-center justify-between rounded-xl bg-[#131E54] border border-[#1D2C73] p-3"
             >
               <span className="font-semibold text-slate-200">{item.tier}</span>
               <span className="font-extrabold text-[#38BDF8] font-mono-num">{item.reward}</span>

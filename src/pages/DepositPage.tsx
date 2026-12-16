@@ -584,7 +584,7 @@ export const DepositPage: React.FC = () => {
 
     // 3. USDT TRC20 GATEWAY CHECKOUT (TRONPAY-USDT / 66wallet-USDT)
     return (
-      <div className="min-h-screen bg-[#0F132C] text-white flex flex-col">
+      <div className="min-h-screen bg-[#060A1F] text-white flex flex-col">
         <div className="bg-gradient-to-b from-[#1AA3E8] to-[#1659BE] px-4 pt-3 pb-5 shadow-sm">
           <div className="max-w-md mx-auto">
             <div className="flex items-center justify-between mb-3">
@@ -611,7 +611,7 @@ export const DepositPage: React.FC = () => {
           onSubmit={handleConfirmGateway}
           className="flex-1 max-w-md w-full mx-auto px-4 py-5 space-y-4"
         >
-          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A] p-4 space-y-3">
+          <div className="rounded-2xl bg-[#0C1338] border border-[#1D2C73] p-4 space-y-3">
             <div className="flex items-center gap-3">
               <img
                 src="/assets/icons/pay_usdt.png"
@@ -625,7 +625,7 @@ export const DepositPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#0F132C] border border-[#2B357A] px-3 py-2.5 flex items-center justify-between gap-2">
+            <div className="rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2.5 flex items-center justify-between gap-2">
               <span className="text-xs font-mono-num text-slate-200 break-all">
                 {activeChannel.walletNo}
               </span>
@@ -639,7 +639,7 @@ export const DepositPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A] p-4 space-y-2.5">
+          <div className="rounded-2xl bg-[#0C1338] border border-[#1D2C73] p-4 space-y-2.5">
             <label className="block text-xs font-bold text-slate-200">
               Enter TRC20 TxID / Transaction Hash <span className="text-rose-400">*</span>
             </label>
@@ -648,7 +648,7 @@ export const DepositPage: React.FC = () => {
               value={trxId}
               onChange={(e) => setTrxId(e.target.value)}
               placeholder="Paste TxID (8+ characters)"
-              className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3.5 py-3 text-sm font-mono-num text-white focus:outline-none focus:border-[#38BDF8]"
+              className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3.5 py-3 text-sm font-mono-num text-white focus:outline-none focus:border-[#38BDF8]"
             />
             <button
               type="submit"
@@ -664,7 +664,7 @@ export const DepositPage: React.FC = () => {
 
   return (
     <AppShell showBack headerTitle="Deposit">
-      <div className="px-3 pt-3 pb-24 space-y-3 bg-[#0F132C]">
+      <div className="px-3 pt-3 pb-24 space-y-3 bg-[#060A1F]">
         {/* Top Balance Card */}
         <div className="coral-gradient rounded-2xl p-4 text-white shadow-md relative overflow-hidden">
           <div className="flex items-center justify-between">
@@ -710,7 +710,7 @@ export const DepositPage: React.FC = () => {
                 className={`relative rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   active
                     ? 'coral-gradient text-white shadow-md border border-[#60C5FF]/50'
-                    : 'bg-[#1A2154] text-slate-200 border border-[#2B357A]/70'
+                    : 'bg-[#0C1338] text-slate-200 border border-[#1D2C73]'
                 }`}
               >
                 {item.badge && (
@@ -727,7 +727,7 @@ export const DepositPage: React.FC = () => {
         </div>
 
         {/* Select Channel — matching exact 2-col grid for Nagad/bKash & stacked cards for USDT */}
-        <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/70 space-y-3">
+        <div className="rounded-2xl bg-[#0C1338] p-3.5 shadow-sm border border-[#1D2C73] space-y-3">
           <div className="text-sm font-extrabold text-white">Select channel</div>
 
           {method === DepositMethod.USDT ? (
@@ -742,7 +742,7 @@ export const DepositPage: React.FC = () => {
                     className={`w-full rounded-xl p-3 flex items-center gap-3 text-left transition-all cursor-pointer ${
                       active
                         ? 'coral-gradient text-white shadow-sm'
-                        : 'bg-[#13183F] text-slate-200 border border-[#2B357A]/60 hover:bg-[#1E2761]'
+                        : 'bg-[#080D29] text-slate-200 border border-[#1D2C73] hover:bg-[#131E54]'
                     }`}
                   >
                     <PaymentMethodBadge method={DepositMethod.USDT} />
@@ -773,7 +773,7 @@ export const DepositPage: React.FC = () => {
                     className={`rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer ${
                       active
                         ? 'coral-gradient text-white shadow-sm'
-                        : 'bg-[#13183F] text-slate-200 border border-[#2B357A]/60 hover:bg-[#1E2761]'
+                        : 'bg-[#080D29] text-slate-200 border border-[#1D2C73] hover:bg-[#131E54]'
                     }`}
                   >
                     <div className="text-[13px] font-bold leading-snug truncate">{ch.name}</div>
@@ -792,7 +792,7 @@ export const DepositPage: React.FC = () => {
         </div>
 
         {/* Select Amount */}
-        <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/70 space-y-3">
+        <div className="rounded-2xl bg-[#0C1338] p-3.5 shadow-sm border border-[#1D2C73] space-y-3">
           <div className="flex items-center gap-2 text-sm font-extrabold text-white">
             {method === DepositMethod.USDT && (
               <img
@@ -820,7 +820,7 @@ export const DepositPage: React.FC = () => {
                   className={`py-2 rounded-lg text-xs font-extrabold font-mono-num border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     active
                       ? 'border-[#38BDF8] bg-[#1E3A8A] text-[#60C5FF]'
-                      : 'border-[#2E3B88] bg-[#13183F] text-slate-200'
+                      : 'border-[#1D2C73] bg-[#080D29] text-slate-200'
                   }`}
                 >
                   {method === DepositMethod.USDT ? (
@@ -839,7 +839,7 @@ export const DepositPage: React.FC = () => {
             })}
           </div>
 
-          <div className="rounded-xl bg-[#11163B] border border-[#2B357A] px-3 py-2.5 flex items-center gap-2">
+          <div className="rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2.5 flex items-center gap-2">
             <span className="text-base font-extrabold text-[#38BDF8]">
               {method === DepositMethod.USDT ? '₮' : '৳'}
             </span>
@@ -865,7 +865,7 @@ export const DepositPage: React.FC = () => {
         {/* Deposit History */}
         <div
           ref={historyRef}
-          className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/70 space-y-2.5"
+          className="rounded-2xl bg-[#0C1338] p-3.5 shadow-sm border border-[#1D2C73] space-y-2.5"
         >
           <div className="flex items-center gap-2 text-xs font-extrabold text-white">
             <History className="w-4 h-4 text-[#38BDF8]" />
@@ -896,7 +896,7 @@ export const DepositPage: React.FC = () => {
       </div>
 
       {/* Bottom Sticky Method & Channel Bar matching user's screenshot */}
-      <div className="fixed bottom-[66px] lg:bottom-0 left-0 lg:left-64 right-0 z-20 bg-[#141A42]/95 backdrop-blur border-t border-[#273170] px-4 py-2.5">
+      <div className="fixed bottom-[66px] lg:bottom-0 left-0 lg:left-64 right-0 z-20 bg-[#0B1238]/95 backdrop-blur border-t border-[#1D2C73] px-4 py-2.5">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="text-[11px] text-[#9BA8D6]">

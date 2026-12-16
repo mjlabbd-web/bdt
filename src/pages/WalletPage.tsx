@@ -92,8 +92,8 @@ export const WalletPage: React.FC = () => {
 
   return (
     <AppShell showBack headerTitle="Wallet">
-      <div className="pb-8 bg-[#0F132C]">
-        {/* Blue Gradient Wallet Hero matching screenshot */}
+      <div className="pb-8 bg-[#060A1F]">
+        {/* Blue Gradient Wallet Hero */}
         <div className="bg-gradient-to-b from-[#1AA6E8] to-[#1A4FA8] px-4 pt-3 pb-5 text-white text-center space-y-3">
           <div className="flex items-center justify-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center">
@@ -126,8 +126,8 @@ export const WalletPage: React.FC = () => {
         </div>
 
         <div className="px-3 pt-3 space-y-3">
-          {/* Main Wallet & 3rd Party Wallet Dark Navy Card matching screenshot */}
-          <div className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 space-y-4">
+          {/* Main Wallet & 3rd Party Wallet Deep Navy Card */}
+          <div className="rounded-2xl bg-[#0C1338] p-4 shadow-md border border-[#1D2C73] space-y-4">
             <div className="grid grid-cols-2 gap-3 text-center">
               <div className="space-y-1.5">
                 <WalletRing percent={mainPct} />
@@ -154,7 +154,7 @@ export const WalletPage: React.FC = () => {
               Main wallet transfer
             </button>
 
-            {/* 4 Rounded-Square Quick Action Icons matching user's exact screenshot */}
+            {/* 4 Rounded-Square Quick Action Icons */}
             <div className="grid grid-cols-4 gap-2 text-center pt-1">
               <button
                 type="button"
@@ -165,7 +165,7 @@ export const WalletPage: React.FC = () => {
                   src="/assets/icons/wallet_deposit.png"
                   alt="Deposit"
                   draggable={false}
-                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                  className="w-12 h-12 rounded-2xl object-cover ring-1 ring-amber-400/45 shadow-[0_4px_12px_rgba(245,158,11,0.28)]"
                 />
                 <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">Deposit</span>
               </button>
@@ -179,7 +179,7 @@ export const WalletPage: React.FC = () => {
                   src="/assets/icons/wallet_withdraw.png"
                   alt="Withdraw"
                   draggable={false}
-                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                  className="w-12 h-12 rounded-2xl object-cover ring-1 ring-sky-400/45 shadow-[0_4px_12px_rgba(56,189,248,0.28)]"
                 />
                 <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">Withdraw</span>
               </button>
@@ -193,7 +193,7 @@ export const WalletPage: React.FC = () => {
                   src="/assets/icons/wallet_dep_hist.png"
                   alt="Deposit history"
                   draggable={false}
-                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                  className="w-12 h-12 rounded-2xl object-cover ring-1 ring-rose-400/45 shadow-[0_4px_12px_rgba(244,63,94,0.28)]"
                 />
                 <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                   Deposit history
@@ -202,14 +202,14 @@ export const WalletPage: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => scrollToHistory('withdraw')}
+                onClick={() => navigate('/withdraw-history')}
                 className="flex flex-col items-center gap-2 active:scale-95 transition-transform cursor-pointer"
               >
                 <img
                   src="/assets/icons/wallet_wdr_hist.png"
                   alt="Withdrawal history"
                   draggable={false}
-                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                  className="w-12 h-12 rounded-2xl object-cover ring-1 ring-emerald-400/45 shadow-[0_4px_12px_rgba(16,185,129,0.28)]"
                 />
                 <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                   Withdrawal history
@@ -218,9 +218,9 @@ export const WalletPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 2 Game Wallet Summary Tiles (ARGame + Lottery with 8-ball watermark) matching screenshot */}
+          {/* 2 Game Wallet Summary Tiles (ARGame + Lottery with 8-ball watermark) */}
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/60 py-5 px-3 text-center">
+            <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] py-5 px-3 text-center">
               <div className="text-[14px] font-bold text-white font-mono-num">
                 {thirdPartyBalance.toFixed(2)}
               </div>
@@ -230,7 +230,7 @@ export const WalletPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/wingo')}
-              className="relative overflow-hidden rounded-xl bg-[#1A2154] border border-[#2B357A]/60 py-5 px-3 text-center cursor-pointer hover:bg-[#212A66] transition-colors"
+              className="relative overflow-hidden rounded-xl bg-[#0C1338] border border-[#1D2C73] py-5 px-3 text-center cursor-pointer hover:bg-[#131E54] transition-colors"
             >
               <div
                 className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15"
@@ -248,7 +248,7 @@ export const WalletPage: React.FC = () => {
           </div>
 
           {/* bKash Quick Withdraw Card */}
-          <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/60 space-y-3">
+          <div className="rounded-2xl bg-[#0C1338] p-3.5 shadow-sm border border-[#1D2C73] space-y-3">
             <button
               type="button"
               onClick={() => navigate('/withdraw')}
@@ -274,7 +274,7 @@ export const WalletPage: React.FC = () => {
                   className={`py-1.5 rounded-lg text-xs font-bold font-mono-num border transition-colors cursor-pointer ${
                     Number(quickAmount) === amt
                       ? 'border-[#38BDF8] bg-[#1E3A8A] text-[#60C5FF]'
-                      : 'border-[#2E3B88] bg-[#13183F] text-slate-200 hover:bg-[#1D255E]'
+                      : 'border-[#1D2C73] bg-[#080D29] text-slate-200 hover:bg-[#131E54]'
                   }`}
                 >
                   {amt >= 1000 ? `${amt / 1000}K` : amt}
@@ -282,7 +282,7 @@ export const WalletPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="rounded-xl bg-[#11163B] border border-[#2B357A] px-3 py-2 flex items-center gap-2">
+            <div className="rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2 flex items-center gap-2">
               <span className="text-base font-extrabold text-[#38BDF8]">৳</span>
               <input
                 type="number"
@@ -310,9 +310,9 @@ export const WalletPage: React.FC = () => {
           {/* Deposit & Withdrawal History */}
           <div
             ref={historyRef}
-            className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/60 space-y-3"
+            className="rounded-2xl bg-[#0C1338] p-3.5 shadow-sm border border-[#1D2C73] space-y-3"
           >
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#11163B]">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#080D29]">
               <button
                 type="button"
                 onClick={() => setHistoryTab('deposit')}

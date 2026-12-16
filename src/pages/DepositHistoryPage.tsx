@@ -5,7 +5,7 @@ import { usePlatform } from '../context/PlatformContext';
 import { DepositMethod, TransactionStatus, TransactionType } from '../types/platform';
 
 type MethodFilter = 'All' | 'Nagad' | 'bKash' | 'USDT';
-type StatusFilter = 'All' | 'Completed' | 'Processing';
+type StatusFilter = 'All' | 'Complete' | 'Processing';
 
 export const DepositHistoryPage: React.FC = () => {
   const navigate = useNavigate();
@@ -17,19 +17,42 @@ export const DepositHistoryPage: React.FC = () => {
 
   const depositRecords = useMemo(() => {
     const userDeposits = transactions.filter((t) => t.type === TransactionType.DEPOSIT);
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterdayStr = yesterdayDate.toISOString().slice(0, 10);
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+
     return userDeposits.filter((tx) => {
-      if (methodFilter !== 'All' && !tx.method.toLowerCase().includes(methodFilter.toLowerCase())) {
+      if (
+        methodFilter !== 'All' &&
+        !tx.method.toLowerCase().includes(methodFilter.toLowerCase()) &&
+        !(tx.channel || '').toLowerCase().includes(methodFilter.toLowerCase())
+      ) {
         return false;
       }
-      if (statusFilter === 'Completed' && tx.status !== TransactionStatus.COMPLETED) {
+      if (statusFilter === 'Complete' && tx.status !== TransactionStatus.COMPLETED) {
         return false;
       }
       if (statusFilter === 'Processing' && tx.status !== TransactionStatus.PENDING) {
         return false;
       }
+      if (dateFilter === 'Today' && !tx.timestamp.startsWith(todayStr)) {
+        return false;
+      }
+      if (dateFilter === 'Yesterday' && !tx.timestamp.startsWith(yesterdayStr)) {
+        return false;
+      }
+      if (dateFilter === 'Last 7 days') {
+        const parsed = new Date(tx.timestamp.replace(' ', 'T'));
+        if (!Number.isNaN(parsed.getTime()) && parsed < weekAgo) {
+          return false;
+        }
+      }
       return true;
     });
-  }, [transactions, methodFilter, statusFilter]);
+  }, [transactions, methodFilter, statusFilter, dateFilter]);
 
   const handleCopyOrder = (orderNo: string) => {
     navigator.clipboard?.writeText(orderNo).catch(() => {});
@@ -37,35 +60,35 @@ export const DepositHistoryPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-slate-100 pb-8">
-      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/60">
+    <div className="min-h-screen bg-[#060A1F] text-slate-100 pb-8">
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium text-white">Deposit history</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-10" aria-hidden="true" />
         </div>
       </header>
 
       <div className="max-w-4xl mx-auto px-3.5 pt-3 space-y-3">
-        {/* Payment Method Filter Row */}
+        {/* Payment Method Filter Row matching screenshots */}
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
           <button
             type="button"
             onClick={() => setMethodFilter('All')}
             className={`shrink-0 px-4 py-2 rounded-lg text-[13px] font-medium flex items-center gap-2 cursor-pointer border ${
               methodFilter === 'All'
-                ? 'coral-gradient text-white font-semibold border-[#38BDF8]/50'
-                : 'bg-[#1A2154] text-[#DCE7FF] border-[#2B357A]/70'
+                ? 'bg-gradient-to-r from-[#F2C94C] to-[#DB9F1D] text-white font-semibold border-[#FFE48A]/50 shadow-sm'
+                : 'bg-[#0C1338] text-[#DCE7FF] border-[#1D2C73]'
             }`}
           >
-            <LayoutGrid className="w-4 h-4 text-[#38BDF8]" />
+            <LayoutGrid className="w-4 h-4" />
             <span>All</span>
           </button>
 
@@ -74,8 +97,8 @@ export const DepositHistoryPage: React.FC = () => {
             onClick={() => setMethodFilter('Nagad')}
             className={`shrink-0 px-3.5 py-2 rounded-lg text-[13px] font-medium flex items-center gap-2 cursor-pointer border ${
               methodFilter === 'Nagad'
-                ? 'coral-gradient text-white font-semibold border-[#38BDF8]/50'
-                : 'bg-[#1A2154] text-[#DCE7FF] border-[#2B357A]/70'
+                ? 'bg-gradient-to-r from-[#F2C94C] to-[#DB9F1D] text-white font-semibold border-[#FFE48A]/50 shadow-sm'
+                : 'bg-[#0C1338] text-[#DCE7FF] border-[#1D2C73]'
             }`}
           >
             <img
@@ -92,8 +115,8 @@ export const DepositHistoryPage: React.FC = () => {
             onClick={() => setMethodFilter('bKash')}
             className={`shrink-0 px-3.5 py-2 rounded-lg text-[13px] font-medium flex items-center gap-2 cursor-pointer border ${
               methodFilter === 'bKash'
-                ? 'coral-gradient text-white font-semibold border-[#38BDF8]/50'
-                : 'bg-[#1A2154] text-[#DCE7FF] border-[#2B357A]/70'
+                ? 'bg-gradient-to-r from-[#F2C94C] to-[#DB9F1D] text-white font-semibold border-[#FFE48A]/50 shadow-sm'
+                : 'bg-[#0C1338] text-[#DCE7FF] border-[#1D2C73]'
             }`}
           >
             <img
@@ -110,8 +133,8 @@ export const DepositHistoryPage: React.FC = () => {
             onClick={() => setMethodFilter('USDT')}
             className={`shrink-0 px-3.5 py-2 rounded-lg text-[13px] font-medium flex items-center gap-2 cursor-pointer border ${
               methodFilter === 'USDT'
-                ? 'coral-gradient text-white font-semibold border-[#38BDF8]/50'
-                : 'bg-[#1A2154] text-[#DCE7FF] border-[#2B357A]/70'
+                ? 'bg-gradient-to-r from-[#F2C94C] to-[#DB9F1D] text-white font-semibold border-[#FFE48A]/50 shadow-sm'
+                : 'bg-[#0C1338] text-[#DCE7FF] border-[#1D2C73]'
             }`}
           >
             <img
@@ -130,10 +153,10 @@ export const DepositHistoryPage: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-              className="w-full appearance-none rounded-lg bg-[#1A2154] border border-[#2B357A]/70 px-3.5 py-2.5 text-[13.5px] text-slate-200 focus:outline-none cursor-pointer"
+              className="w-full appearance-none rounded-lg bg-[#0C1338] border border-[#1D2C73] px-3.5 py-2.5 text-[13.5px] text-slate-200 focus:outline-none cursor-pointer"
             >
               <option value="All">All</option>
-              <option value="Completed">Completed</option>
+              <option value="Complete">Complete</option>
               <option value="Processing">Processing</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B98C7]" />
@@ -143,7 +166,7 @@ export const DepositHistoryPage: React.FC = () => {
             <select
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="w-full appearance-none rounded-lg bg-[#1A2154] border border-[#2B357A]/70 px-3.5 py-2.5 text-[13.5px] text-slate-200 focus:outline-none cursor-pointer"
+              className="w-full appearance-none rounded-lg bg-[#0C1338] border border-[#1D2C73] px-3.5 py-2.5 text-[13.5px] text-slate-200 focus:outline-none cursor-pointer"
             >
               <option value="Choose a date">Choose a date</option>
               <option value="Today">Today</option>
@@ -156,7 +179,7 @@ export const DepositHistoryPage: React.FC = () => {
 
         {/* Deposit Cards */}
         {depositRecords.length === 0 ? (
-          <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-10 text-center space-y-2">
+          <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-10 text-center space-y-2">
             <img
               src="/assets/icons/empty_scroll_grey.png"
               alt="No deposit history"
@@ -171,10 +194,10 @@ export const DepositHistoryPage: React.FC = () => {
               return (
                 <div
                   key={tx.id}
-                  className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-md space-y-3"
+                  className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-4 shadow-md space-y-3"
                 >
                   <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-                    <span className="rounded-md bg-[#1EA3EC] px-4 py-1 text-[13px] font-medium text-white">
+                    <span className="rounded-md bg-[#16B964] px-4 py-1 text-[13px] font-medium text-white">
                       Deposit
                     </span>
                     <span
@@ -182,7 +205,7 @@ export const DepositHistoryPage: React.FC = () => {
                         isCompleted ? 'text-[#25C16F]' : 'text-[#FFD13B]'
                       }`}
                     >
-                      {tx.status}
+                      {isCompleted ? 'Complete' : 'Processing'}
                     </span>
                   </div>
 
@@ -190,9 +213,27 @@ export const DepositHistoryPage: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-[#9BA8D6]">Order amount</span>
                       <span className="font-mono-num font-semibold text-[#FFD13B]">
-                        ৳{tx.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        ৳
+                        {tx.amount.toLocaleString('en-US', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
                       </span>
                     </div>
+
+                    {typeof tx.receivedAmount === 'number' && (
+                      <div className="rounded-lg bg-[#080D29] border border-[#1D2C73]/70 px-3 py-2 flex items-center justify-between">
+                        <span className="text-[#9BA8D6] text-[13px]">You get</span>
+                        <span className="inline-flex items-center gap-1 font-mono-num font-semibold text-[#25C16F]">
+                          ৳
+                          {tx.receivedAmount.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                          <ChevronDown className="w-3.5 h-3.5 opacity-80" />
+                        </span>
+                      </div>
+                    )}
 
                     <div className="flex items-center justify-between">
                       <span className="text-[#9BA8D6]">Type</span>
@@ -205,30 +246,20 @@ export const DepositHistoryPage: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[#9BA8D6]">Order number</span>
-                      <div className="flex items-center gap-1.5 font-mono-num text-slate-200">
-                        <span>{tx.id}</span>
+                      <span className="text-[#9BA8D6] shrink-0">Order number</span>
+                      <div className="flex items-center gap-1.5 font-mono-num text-slate-200 min-w-0">
+                        <span className="truncate">{tx.id}</span>
                         <button
                           type="button"
                           onClick={() => handleCopyOrder(tx.id)}
                           aria-label="Copy order number"
-                          className="p-0.5 text-[#38BDF8] hover:text-white cursor-pointer"
+                          className="p-1 -mr-1 text-[#38BDF8] hover:text-white cursor-pointer shrink-0"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      showToast(`Receipt verified for order ${tx.id}`, 'success')
-                    }
-                    className="w-full py-2.5 rounded-full l7-cta-gradient text-white text-[14px] font-semibold shadow-sm hover:opacity-95 cursor-pointer"
-                  >
-                    Submit Receipt
-                  </button>
                 </div>
               );
             })}

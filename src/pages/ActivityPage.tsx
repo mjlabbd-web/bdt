@@ -58,8 +58,8 @@ export const ActivityPage: React.FC = () => {
 
   return (
     <AppShell showBack>
-      <div className="pb-8 bg-[#0F132C]">
-        {/* Blue Gradient Bonus Header matching screenshot */}
+      <div className="pb-8 bg-[#060A1F]">
+        {/* Blue Gradient Bonus Header */}
         <div className="bg-gradient-to-b from-[#1AA3E8] to-[#1A4DA8] px-4 pt-4 pb-5 text-white text-center space-y-4">
           <div className="grid grid-cols-2">
             <div className="border-r border-white/25 pr-2">
@@ -100,7 +100,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_award.png"
                 alt="Activity Award"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-rose-400/50 shadow-[0_4px_14px_rgba(244,63,94,0.3)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Activity Award
@@ -116,7 +116,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_invite.png"
                 alt="Invitation bonus"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-sky-400/50 shadow-[0_4px_14px_rgba(56,189,248,0.3)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Invitation bonus
@@ -132,7 +132,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_rebate.png"
                 alt="Betting rebate"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-amber-400/50 shadow-[0_4px_14px_rgba(245,158,11,0.3)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Betting rebate
@@ -148,7 +148,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_jackpot.png"
                 alt="Super Jackpot"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-emerald-400/50 shadow-[0_4px_14px_rgba(16,185,129,0.3)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Super Jackpot
@@ -156,12 +156,12 @@ export const ActivityPage: React.FC = () => {
             </button>
           </div>
 
-          {/* 2 Illustrated Cards: Gifts & Attendance bonus matching user's exact artwork */}
+          {/* 2 Illustrated Cards: Gifts & Attendance bonus */}
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => navigate('/gift')}
-              className="rounded-xl bg-[#1E2457] overflow-hidden shadow-md border border-[#2C367C]/70 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
+              className="rounded-xl bg-[#0C1338] overflow-hidden shadow-md border border-[#1D2C73] text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
             >
               <img
                 src="/assets/icons/act_gifts_art.png"
@@ -180,7 +180,7 @@ export const ActivityPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/attendance')}
-              className="rounded-xl bg-[#1E2457] overflow-hidden shadow-md border border-[#2C367C]/70 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
+              className="rounded-xl bg-[#0C1338] overflow-hidden shadow-md border border-[#1D2C73] text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
             >
               <img
                 src="/assets/icons/act_attendance_art.png"
@@ -204,7 +204,7 @@ export const ActivityPage: React.FC = () => {
                 key={banner.id}
                 type="button"
                 onClick={() => setBannerSheet(banner.id)}
-                className="w-full rounded-2xl bg-[#1A2154] overflow-hidden shadow-md border border-[#2B357A]/80 text-left active:scale-[0.99] transition-transform cursor-pointer block"
+                className="w-full rounded-2xl bg-[#0C1338] overflow-hidden shadow-md border border-[#1D2C73] text-left active:scale-[0.99] transition-transform cursor-pointer block"
               >
                 <img
                   src={banner.image}
@@ -213,7 +213,7 @@ export const ActivityPage: React.FC = () => {
                   className="w-full h-auto block select-none"
                   draggable={false}
                 />
-                <div className="px-3.5 py-2.5 bg-[#1A2154] border-t border-[#2B357A]/50">
+                <div className="px-3.5 py-2.5 bg-[#0C1338] border-t border-[#1D2C73]/80">
                   <div className="text-[13.5px] font-bold text-white leading-snug">
                     {banner.caption}
                   </div>
@@ -253,7 +253,7 @@ export const ActivityPage: React.FC = () => {
             value={giftCode}
             onChange={(e) => setGiftCode(e.target.value)}
             placeholder="Enter gift code"
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#38BDF8]"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#38BDF8]"
           />
           <button
             type="submit"
@@ -278,7 +278,7 @@ export const ActivityPage: React.FC = () => {
                 className={`rounded-xl p-2 text-center border ${
                   i === 0 && checkedInToday
                     ? 'border-[#16B964] bg-emerald-950/50'
-                    : 'border-[#344294] bg-[#1E2761]'
+                    : 'border-[#1D2C73] bg-[#131E54]'
                 }`}
               >
                 <div className="text-[10px] font-semibold text-slate-300">Day {i + 1}</div>

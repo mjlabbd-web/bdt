@@ -54,19 +54,19 @@ export const GameStatisticsPage: React.FC = () => {
   const overallTotalBet = categories.reduce((acc, c) => acc + c.totalBet, 0);
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-slate-100 pb-8">
-      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/60">
+    <div className="min-h-screen bg-[#060A1F] text-slate-100 pb-8">
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium text-white">Game statistics</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-[38px]" aria-hidden="true" />
         </div>
       </header>
 
@@ -83,7 +83,7 @@ export const GameStatisticsPage: React.FC = () => {
                 className={`py-2 rounded-full text-[12.5px] font-medium transition-all cursor-pointer border ${
                   active
                     ? 'coral-gradient text-white font-semibold border-[#38BDF8]/50 shadow-sm'
-                    : 'bg-[#1A2154] text-[#DCE7FF] border-[#2B357A]/70 hover:bg-[#212A66]'
+                    : 'bg-[#0C1338] text-[#DCE7FF] border-[#1D2C73] hover:bg-[#131E54]'
                 }`}
               >
                 {tab}
@@ -93,7 +93,7 @@ export const GameStatisticsPage: React.FC = () => {
         </div>
 
         {/* Total Bet Summary Card */}
-        <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-6 px-4 text-center shadow-md">
+        <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] py-6 px-4 text-center shadow-md">
           <div className="text-[22px] font-bold text-[#FFD13B] font-mono-num">
             ৳{overallTotalBet.toFixed(2)}
           </div>
@@ -101,7 +101,7 @@ export const GameStatisticsPage: React.FC = () => {
         </div>
 
         {/* Category Breakdown Card */}
-        <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-md space-y-5">
+        <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-4 shadow-md space-y-5">
           {categories.map((cat) => (
             <div key={cat.id} className="space-y-3">
               <div className="flex items-center gap-2.5">
@@ -121,7 +121,7 @@ export const GameStatisticsPage: React.FC = () => {
                 />
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#1A2154] flex items-center justify-center">
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#0C1338] flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   </span>
                   <span className="text-[#9BA8D6]">Total bet</span>
@@ -131,7 +131,7 @@ export const GameStatisticsPage: React.FC = () => {
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#1A2154] flex items-center justify-center">
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#0C1338] flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   </span>
                   <span className="text-[#9BA8D6]">Number of bets</span>
@@ -139,7 +139,7 @@ export const GameStatisticsPage: React.FC = () => {
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#1A2154] flex items-center justify-center">
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#0C1338] flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FFD13B]" />
                   </span>
                   <span className="text-[#9BA8D6]">Winning amount</span>

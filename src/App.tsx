@@ -27,6 +27,7 @@ import { SuperJackpotPage } from './pages/SuperJackpotPage';
 import { VipPage } from './pages/VipPage';
 import { WalletPage } from './pages/WalletPage';
 import { WinGoPage } from './pages/WinGoPage';
+import { WithdrawHistoryPage } from './pages/WithdrawHistoryPage';
 import { WithdrawPage } from './pages/WithdrawPage';
 
 export default function App() {
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="/game-statistics" element={<GameStatisticsPage />} />
             <Route path="/coupons" element={<CouponsPage />} />
             <Route path="/deposit-history" element={<DepositHistoryPage />} />
+            <Route path="/withdraw-history" element={<WithdrawHistoryPage />} />
             <Route path="/activity-award" element={<ActivityAwardPage />} />
             <Route path="/super-jackpot" element={<SuperJackpotPage />} />
             <Route path="/rebate" element={<RebatePage />} />

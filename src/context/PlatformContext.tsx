@@ -35,6 +35,8 @@ interface PlatformContextValue {
   gameWallets: GameWalletItem[];
   bets: DemoBet[];
   boundBkash: string;
+  boundNagad: string;
+  boundUsdt: string;
   hasDeposited: boolean;
   language: 'en' | 'bn';
   setLanguage: (lang: 'en' | 'bn') => void;
@@ -59,6 +61,8 @@ interface PlatformContextValue {
   claimDemoBonus: (amount: number, label: string) => boolean;
   refreshBalance: () => void;
   setBoundBkash: (num: string) => void;
+  setBoundNagad: (num: string) => void;
+  setBoundUsdt: (addr: string) => void;
 }
 
 const PlatformContext = createContext<PlatformContextValue | null>(null);
@@ -81,6 +85,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     betsRef.current = bets;
   }, [bets]);
   const [boundBkash, setBoundBkash] = useState<string>('019****150');
+  const [boundNagad, setBoundNagad] = useState<string>('013****589');
+  const [boundUsdt, setBoundUsdt] = useState<string>('TQn9****8xLp');
   const [hasDeposited, setHasDeposited] = useState<boolean>(() => {
     return localStorage.getItem('l7_demo_has_deposited') === 'true';
   });
@@ -141,25 +147,47 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     showToast('Logged out of demo session.', 'info');
   }, [showToast]);
 
+  const formatTxTimestamp = () => {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(
+      now.getHours()
+    )}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  };
+
+  const makeOrderNo = (prefix: 'RC' | 'WD') => {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(
+      now.getHours()
+    )}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+    const tail = Math.floor(10000000 + Math.random() * 89999999);
+    return `${prefix}${stamp}${tail}b`;
+  };
+
   const simulateDeposit = useCallback(
     (amount: number, method: string, channel: string) => {
+      const received =
+        method.toLowerCase().includes('usdt') ? Number((amount * 1.02).toFixed(2)) : undefined;
+      const credited = received ?? amount;
       setHasDeposited(true);
-      setBalance((prev) => Number((prev + amount).toFixed(2)));
-      setTotalDepositAmount((prev) => prev + amount);
+      setBalance((prev) => Number((prev + credited).toFixed(2)));
+      setTotalDepositAmount((prev) => prev + credited);
       setTransactions((prev) => [
         {
-          id: `DEP-${Math.floor(100000 + Math.random() * 899999)}`,
+          id: makeOrderNo('RC'),
           type: TransactionType.DEPOSIT,
           method,
           channel,
           amount,
+          receivedAmount: received,
           status: TransactionStatus.COMPLETED,
-          timestamp: 'Just now',
+          timestamp: formatTxTimestamp(),
           note: `Simulated ${method} (${channel}) demo deposit`,
         },
         ...prev,
       ]);
-      showToast(`Demo deposit ৳${amount.toFixed(2)} added to wallet. Bonuses & betting unlocked!`, 'success');
+      showToast(`Demo deposit ৳${credited.toFixed(2)} added to wallet. Bonuses & betting unlocked!`, 'success');
     },
     [showToast]
   );
@@ -176,14 +204,15 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setTotalWithdrawAmount((prev) => prev + amount);
       setTransactions((prev) => [
         {
-          id: `WDR-${Math.floor(100000 + Math.random() * 899999)}`,
+          id: makeOrderNo('WD'),
           type: TransactionType.WITHDRAW,
           method,
           channel: account,
           amount,
           status: TransactionStatus.COMPLETED,
-          timestamp: 'Just now',
+          timestamp: formatTxTimestamp(),
           note: `Simulated ${method} withdrawal to ${account}`,
+          remark: '',
         },
         ...prev,
       ]);
@@ -222,7 +251,11 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         payout: 0,
         timestamp: formattedTs,
       };
-      setBets((prev) => [newBet, ...prev]);
+      setBets((prev) => {
+        const next = [newBet, ...prev];
+        betsRef.current = next;
+        return next;
+      });
       setTransactions((prev) => [
         {
           id: `PLY-${Math.floor(100000 + Math.random() * 899999)}`,
@@ -265,12 +298,14 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }
       }
 
-      setBets((prev) =>
-        prev.map((bet) => {
+      setBets((prev) => {
+        const next = prev.map((bet) => {
           const settled = updatedMap.get(bet.id);
           return settled ? { ...bet, ...settled } : bet;
-        })
-      );
+        });
+        betsRef.current = next;
+        return next;
+      });
 
       if (totalWinPayout > 0) {
         setBalance((prev) => Number((prev + totalWinPayout).toFixed(2)));
@@ -354,6 +389,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         gameWallets,
         bets,
         boundBkash,
+        boundNagad,
+        boundUsdt,
         hasDeposited,
         language,
         setLanguage,
@@ -370,6 +407,8 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         claimDemoBonus,
         refreshBalance,
         setBoundBkash,
+        setBoundNagad,
+        setBoundUsdt,
       }}
     >
       {children}

@@ -25,19 +25,19 @@ export const SettingsCenterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
+    <div className="min-h-screen bg-[#060A1F] text-white pb-8">
       <header className="sticky top-0 z-30 bg-[#1EA3EC] text-white">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium tracking-wide text-white">Settings Center</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-[38px]" aria-hidden="true" />
         </div>
       </header>
 
@@ -47,7 +47,7 @@ export const SettingsCenterPage: React.FC = () => {
 
         <div className="px-3.5 -mt-20 space-y-4">
           {/* Dark Navy Profile Card */}
-          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-4 shadow-[0_8px_22px_rgba(4,9,30,0.5)] divide-y divide-white/10">
+          <div className="rounded-2xl bg-[#0C1338] border border-[#1D2C73] px-4 py-4 shadow-[0_8px_22px_rgba(2,5,20,0.65)] divide-y divide-white/10">
             <button
               type="button"
               onClick={() => showToast('Avatar updated (Demo)', 'info')}
@@ -104,10 +104,10 @@ export const SettingsCenterPage: React.FC = () => {
                 setPwdDraft('');
                 setModal('password');
               }}
-              className="w-full rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-3.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] flex items-center justify-between cursor-pointer hover:bg-[#1E2761]"
+              className="w-full rounded-2xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3.5 shadow-[0_6px_18px_rgba(2,5,20,0.6)] flex items-center justify-between cursor-pointer hover:bg-[#131E54]"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 p-1.5 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#F59E0B]/45 p-1.5 flex items-center justify-center shrink-0">
                   <img
                     src="/assets/icons/set_lock_icon.png"
                     alt=""
@@ -130,10 +130,10 @@ export const SettingsCenterPage: React.FC = () => {
                 setEmailDraft(boundEmail);
                 setModal('email');
               }}
-              className="w-full rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-3.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] flex items-center justify-between cursor-pointer hover:bg-[#1E2761]"
+              className="w-full rounded-2xl bg-[#0C1338] border border-[#1D2C73] px-4 py-3.5 shadow-[0_6px_18px_rgba(2,5,20,0.6)] flex items-center justify-between cursor-pointer hover:bg-[#131E54]"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 p-1.5 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#080D29] border border-[#38BDF8]/45 p-1.5 flex items-center justify-center shrink-0">
                   <img
                     src="/assets/icons/set_mail_icon.png"
                     alt=""
@@ -161,7 +161,7 @@ export const SettingsCenterPage: React.FC = () => {
             value={nickDraft}
             onChange={(e) => setNickDraft(e.target.value)}
             placeholder="Enter nickname"
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3 py-2.5 text-sm text-white"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2.5 text-sm text-white"
           />
           <button
             type="button"
@@ -190,7 +190,7 @@ export const SettingsCenterPage: React.FC = () => {
             value={pwdDraft}
             onChange={(e) => setPwdDraft(e.target.value)}
             placeholder="Enter new login password"
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3 py-2.5 text-sm text-white"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2.5 text-sm text-white"
           />
           <button
             type="button"
@@ -217,7 +217,7 @@ export const SettingsCenterPage: React.FC = () => {
             value={emailDraft}
             onChange={(e) => setEmailDraft(e.target.value)}
             placeholder="Enter your email address"
-            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3 py-2.5 text-sm text-white"
+            className="w-full rounded-xl bg-[#080D29] border border-[#1D2C73] px-3 py-2.5 text-sm text-white"
           />
           <button
             type="button"

@@ -67,9 +67,11 @@ export interface TransactionRecord {
   method: string;
   channel?: string;
   amount: number;
+  receivedAmount?: number;
   status: TransactionStatus;
   timestamp: string;
   note: string;
+  remark?: string;
 }
 
 export interface GameWalletItem {

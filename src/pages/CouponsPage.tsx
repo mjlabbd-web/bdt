@@ -9,19 +9,19 @@ export const CouponsPage: React.FC = () => {
   const [tab, setTab] = useState<CouponTab>('Unused');
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-slate-100">
-      <header className="sticky top-0 z-30 bg-[#17215B] text-white">
-        <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between border-b border-[#25327E]/60">
+    <div className="min-h-screen bg-[#060A1F] text-slate-100">
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white">
+        <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between border-b border-[#1D2C73]">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium text-white">My Top-Up Coupons</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-[38px]" aria-hidden="true" />
         </div>
 
         {/* L7 Royal Blue Tab Strip */}
@@ -40,7 +40,7 @@ export const CouponsPage: React.FC = () => {
                 <span>{item}</span>
                 {active && (
                   <span
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[6px] border-b-[#0F132C]"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[6px] border-b-[#060A1F]"
                     aria-hidden="true"
                   />
                 )}

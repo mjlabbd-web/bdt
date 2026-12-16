@@ -108,7 +108,7 @@ export const HomePage: React.FC = () => {
           <h2 className="text-base font-extrabold text-white">{title}</h2>
         </div>
         {countLabel && (
-          <span className="rounded-md bg-[#1B2354] border border-[#2B357A] px-2 py-0.5 text-[11px] font-bold text-slate-300">
+          <span className="rounded-md bg-[#0C1338] border border-[#1D2C73] px-2 py-0.5 text-[11px] font-bold text-slate-300">
             {countLabel}
           </span>
         )}
@@ -136,11 +136,11 @@ export const HomePage: React.FC = () => {
   );
 
   return (
-    <AppShell>
-      <div className="px-2.5 pt-2.5 pb-6 space-y-3 bg-[#0F132C]">
-        {/* Top Hero Banner + White Category Strip matching user's exact Home screenshot */}
+    <AppShell hideTopActions>
+      <div className="px-2.5 pt-2.5 pb-6 space-y-3 bg-[#060A1F]">
+        {/* Top Hero Banner + Category Strip */}
         <div className="space-y-2">
-          <div className="relative rounded-2xl overflow-hidden shadow-md border border-[#2B357A]/80 bg-[#0F172A]">
+          <div className="relative rounded-2xl overflow-hidden shadow-md border border-[#1D2C73] bg-[#080D29]">
             <button
               type="button"
               onClick={() => navigate(currentBanner.to)}
@@ -170,8 +170,8 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* 6-Category Strip matched to L7 Dark Royal Navy + Gold Theme */}
-          <div className="rounded-xl bg-[#182052] border border-[#2B357A]/80 px-1.5 py-1.5 grid grid-cols-6 gap-1 shadow-md">
+          {/* 6-Category Strip matched to Deep Royal Navy + Gold Theme */}
+          <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] px-1.5 py-1.5 grid grid-cols-6 gap-1 shadow-md">
             {CATEGORY_TABS.map((cat) => {
               const active = activeCategory === cat.id;
               return (
@@ -323,7 +323,7 @@ export const HomePage: React.FC = () => {
       >
         {selectedGame && (
           <div className="space-y-4 text-xs text-slate-300">
-            <div className="rounded-xl bg-[#1E2761] border border-[#344294] p-3.5 flex items-center gap-3">
+            <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-3.5 flex items-center gap-3">
               <img
                 src={selectedGame.image}
                 alt={selectedGame.title}

@@ -65,19 +65,19 @@ export const RebatePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
-      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/70">
+    <div className="min-h-screen bg-[#060A1F] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#0B1238] text-white border-b border-[#1D2C73]">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
+            className="l7-back-btn"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5 stroke-[2.75] text-white -ml-0.5" />
           </button>
           <h1 className="text-[17px] font-medium text-white">Rebate</h1>
-          <span className="w-9" aria-hidden="true" />
+          <span className="w-[38px]" aria-hidden="true" />
         </div>
       </header>
 
@@ -100,7 +100,7 @@ export const RebatePage: React.FC = () => {
                 className={`rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-1 text-[12px] transition-all cursor-pointer ${
                   active
                     ? 'coral-gradient text-white font-semibold shadow-md'
-                    : 'bg-[#1A2154] border border-[#2B357A]/70 text-[#9BA8D6] hover:text-white'
+                    : 'bg-[#0C1338] border border-[#1D2C73] text-[#9BA8D6] hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -111,13 +111,13 @@ export const RebatePage: React.FC = () => {
         </div>
 
         {/* All-Total Betting Rebate Summary Card */}
-        <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3">
+        <div className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3">
           <div className="text-[15px] font-medium text-white">
             {category}-Total betting rebate
           </div>
 
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#38BDF8]/60 bg-[#11163B] px-2.5 py-1 text-[12px] font-medium text-[#60C5FF]">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#38BDF8]/60 bg-[#080D29] px-2.5 py-1 text-[12px] font-medium text-[#60C5FF]">
               <span className="w-4 h-4 rounded-full bg-[#1EA3EC] text-white flex items-center justify-center">
                 <Check className="w-2.5 h-2.5 stroke-[3]" />
               </span>
@@ -141,19 +141,19 @@ export const RebatePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/vip')}
-            className="w-full rounded-md bg-[#11163B] border border-[#2B357A]/60 px-3 py-2 text-left text-[12px] text-[#9BA8D6] hover:text-white cursor-pointer"
+            className="w-full rounded-md bg-[#080D29] border border-[#1D2C73] px-3 py-2 text-left text-[12px] text-[#9BA8D6] hover:text-white cursor-pointer"
           >
             Upgrade VIP level to increase rebate rate
           </button>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-lg bg-[#11163B] border border-[#2B357A]/60 p-3 space-y-1">
+            <div className="rounded-lg bg-[#080D29] border border-[#1D2C73] p-3 space-y-1">
               <div className="text-[12px] text-[#9BA8D6]">Today rebate</div>
               <div className="text-[17px] font-bold text-[#FFD13B] font-mono-num">
                 {todayRebate}
               </div>
             </div>
-            <div className="rounded-lg bg-[#11163B] border border-[#2B357A]/60 p-3 space-y-1">
+            <div className="rounded-lg bg-[#080D29] border border-[#1D2C73] p-3 space-y-1">
               <div className="text-[12px] text-[#9BA8D6]">Total rebate</div>
               <div className="text-[17px] font-bold text-[#FFD13B] font-mono-num">
                 {claimedTotal.toFixed(2)}
@@ -171,7 +171,7 @@ export const RebatePage: React.FC = () => {
             className={`w-full py-3 rounded-full text-[15px] font-semibold transition-all cursor-pointer ${
               claimable > 0
                 ? 'l7-cta-gradient text-white shadow-md hover:opacity-95'
-                : 'bg-[#1E2761] border border-[#2B357A] text-[#9BA8D6]'
+                : 'bg-[#131E54] border border-[#1D2C73] text-[#9BA8D6]'
             }`}
           >
             One-Click Rebate
@@ -188,7 +188,7 @@ export const RebatePage: React.FC = () => {
           {history.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3"
+              className="rounded-xl bg-[#0C1338] border border-[#1D2C73] p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <div>
@@ -205,7 +205,7 @@ export const RebatePage: React.FC = () => {
                 />
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#11163B] flex items-center justify-center">
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#080D29] flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   </span>
                   <span className="text-[#9BA8D6]">Betting rebate</span>
@@ -213,7 +213,7 @@ export const RebatePage: React.FC = () => {
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#11163B] flex items-center justify-center">
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#080D29] flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   </span>
                   <span className="text-[#9BA8D6]">Rebate rate</span>
@@ -221,7 +221,7 @@ export const RebatePage: React.FC = () => {
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#FFD13B] bg-[#11163B] flex items-center justify-center">
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#FFD13B] bg-[#080D29] flex items-center justify-center">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FFD13B]" />
                   </span>
                   <span className="text-[#9BA8D6]">Rebate amount</span>
