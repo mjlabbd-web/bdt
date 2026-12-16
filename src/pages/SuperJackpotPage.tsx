@@ -12,34 +12,34 @@ export const SuperJackpotPage: React.FC = () => {
   const [starOpen, setStarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 pb-8">
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-100">
+    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/70">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-slate-100 cursor-pointer"
+            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 text-slate-700" />
+            <ChevronLeft className="w-5 h-5 text-white" />
           </button>
-          <h1 className="text-[17px] font-medium text-slate-900">Super Jackpot</h1>
+          <h1 className="text-[17px] font-medium text-white">Super Jackpot</h1>
           <span className="w-9" aria-hidden="true" />
         </div>
       </header>
 
       <div className="max-w-4xl mx-auto">
-        {/* Orange Peach Jackpot Banner matching Screenshot_20261216-190847_51fd95e1.jpg */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#ED7D3A] via-[#F28D50] to-[#F7A46B] text-white px-4 py-5">
+        {/* Signature LOTTERY7 Hero Wave Banner */}
+        <div className="relative overflow-hidden l7-hero-wave text-white px-4 py-5">
           <img
             src="/assets/icons/jackpot_hero_art.png"
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute right-0 top-0 h-full w-auto object-contain"
+            className="pointer-events-none absolute right-0 top-0 h-full w-auto object-contain opacity-95"
           />
           <div className="relative z-10 max-w-[66%] space-y-2.5">
-            <h2 className="text-[20px] font-bold leading-tight">Super Jackpot</h2>
+            <h2 className="text-[20px] font-bold leading-tight drop-shadow-sm">Super Jackpot</h2>
             <p className="text-[12px] text-white/95 leading-snug">
               When you get the Super Jackpot in 【Slots】 Can get 1 additional bonus
             </p>
@@ -54,9 +54,9 @@ export const SuperJackpotPage: React.FC = () => {
           <button
             type="button"
             onClick={() => showToast('No claimable Super Jackpot rewards right now.', 'info')}
-            className="w-full py-2.5 rounded-full bg-[#CBD0DC] text-white text-[14.5px] font-medium flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 rounded-full bg-[#1E2761] border border-[#2B357A] text-[#9BA8D6] text-[14.5px] font-medium flex items-center justify-center gap-2 cursor-pointer hover:text-white"
           >
-            <LayoutGrid className="w-4 h-4 text-white" />
+            <LayoutGrid className="w-4 h-4 text-[#38BDF8]" />
             <span>Receive in batches</span>
           </button>
 
@@ -65,43 +65,47 @@ export const SuperJackpotPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setRuleOpen(true)}
-              className="rounded-xl bg-white py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:bg-slate-50 cursor-pointer"
+              className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] hover:bg-[#1E2761] cursor-pointer"
             >
-              <img
-                src="/assets/icons/jackpot_rule_icon.png"
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                className="w-6 h-6 object-contain"
-              />
-              <span className="text-[14.5px] font-medium text-slate-900">Rule</span>
+              <div className="w-8 h-8 rounded-lg bg-[#131A45] border border-[#38BDF8]/30 p-1 flex items-center justify-center shrink-0">
+                <img
+                  src="/assets/icons/jackpot_rule_icon.png"
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <span className="text-[14.5px] font-medium text-white">Rule</span>
             </button>
 
             <button
               type="button"
               onClick={() => setStarOpen(true)}
-              className="rounded-xl bg-white py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] hover:bg-slate-50 cursor-pointer"
+              className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-3 px-4 flex items-center justify-center gap-2.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] hover:bg-[#1E2761] cursor-pointer"
             >
-              <img
-                src="/assets/icons/jackpot_star_icon.png"
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                className="w-6 h-6 object-contain"
-              />
-              <span className="text-[14.5px] font-medium text-slate-900">Winning star</span>
+              <div className="w-8 h-8 rounded-lg bg-[#131A45] border border-[#38BDF8]/30 p-1 flex items-center justify-center shrink-0">
+                <img
+                  src="/assets/icons/jackpot_star_icon.png"
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <span className="text-[14.5px] font-medium text-white">Winning star</span>
             </button>
           </div>
 
           {/* Empty State Card */}
-          <div className="rounded-xl bg-white px-4 py-10 text-center shadow-[0_2px_10px_rgba(15,23,42,0.04)] space-y-2">
+          <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-10 text-center shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-2">
             <img
               src="/assets/icons/empty_scroll_grey.png"
               alt="No jackpot yet"
               draggable={false}
-              className="w-52 mx-auto object-contain opacity-90"
+              className="w-52 mx-auto object-contain opacity-75"
             />
-            <div className="text-[14px] text-slate-400">
+            <div className="text-[14px] text-[#9BA8D6]">
               You don&apos;t have a big jackpot yet, let&apos;s bet
             </div>
           </div>
@@ -111,7 +115,7 @@ export const SuperJackpotPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/wingo')}
-              className="w-full py-3 rounded-full bg-gradient-to-r from-[#F5C531] to-[#E5B01B] text-white text-[15px] font-semibold shadow-sm hover:opacity-95 cursor-pointer"
+              className="w-full py-3 rounded-full l7-cta-gradient text-white text-[15px] font-semibold shadow-md hover:opacity-95 cursor-pointer"
             >
               Go bet
             </button>

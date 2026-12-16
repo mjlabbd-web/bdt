@@ -426,9 +426,9 @@ export const AccountPage: React.FC = () => {
             >
               <div className="flex items-center gap-3">
                 <svg viewBox="0 0 28 28" className="w-6 h-6 shrink-0" aria-hidden="true">
-                  <rect x="4" y="15" width="4.5" height="8.5" rx="2" fill="#60A5FA" />
-                  <rect x="11.75" y="10" width="4.5" height="13.5" rx="2" fill="#3B82F6" />
-                  <rect x="19.5" y="5" width="4.5" height="18.5" rx="2" fill="#93C5FD" />
+                  <rect x="4" y="15" width="4.5" height="8.5" rx="2" fill="#38BDF8" />
+                  <rect x="11.75" y="10" width="4.5" height="13.5" rx="2" fill="#1EA3EC" />
+                  <rect x="19.5" y="5" width="4.5" height="18.5" rx="2" fill="#FFD13B" />
                 </svg>
                 <span className="text-[14px] font-medium text-white">Game statistics</span>
               </div>
@@ -443,11 +443,11 @@ export const AccountPage: React.FC = () => {
             >
               <div className="flex items-center gap-3">
                 <svg viewBox="0 0 28 28" className="w-6 h-6 shrink-0" aria-hidden="true">
-                  <circle cx="14" cy="14" r="10" fill="#3B82F6" />
-                  <ellipse cx="14" cy="14" rx="4.5" ry="10" fill="#1E40AF" opacity="0.85" />
+                  <circle cx="14" cy="14" r="10" fill="#1EA3EC" />
+                  <ellipse cx="14" cy="14" rx="4.5" ry="10" fill="#1749A6" opacity="0.9" />
                   <line x1="4" y1="10.5" x2="24" y2="10.5" stroke="#BAE6FD" strokeWidth="1.4" />
                   <line x1="4" y1="17.5" x2="24" y2="17.5" stroke="#BAE6FD" strokeWidth="1.4" />
-                  <line x1="14" y1="4" x2="14" y2="24" stroke="#BAE6FD" strokeWidth="1.4" />
+                  <line x1="14" y1="4" x2="14" y2="24" stroke="#FFD13B" strokeWidth="1.3" />
                 </svg>
                 <span className="text-[14px] font-medium text-white">Language</span>
               </div>
@@ -470,13 +470,15 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/settings')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                  <path
-                    d="M15.4 5.2C16.2 3.8 19.8 3.8 20.6 5.2L21.5 6.8C22 7.6 23 8 23.9 7.8L25.7 7.4C27.3 7 29.1 8.8 28.7 10.4L28.3 12.2C28.1 13.1 28.5 14.1 29.3 14.6L30.9 15.5C32.3 16.3 32.3 19.9 30.9 20.7L29.3 21.6C28.5 22.1 28.1 23.1 28.3 24L28.7 25.8C29.1 27.4 27.3 29.2 25.7 28.8L23.9 28.4C23 28.2 22 28.6 21.5 29.4L20.6 31C19.8 32.4 16.2 32.4 15.4 31L14.5 29.4C14 28.6 13 28.2 12.1 28.4L10.3 28.8C8.7 29.2 6.9 27.4 7.3 25.8L7.7 24C7.9 23.1 7.5 22.1 6.7 21.6L5.1 20.7C3.7 19.9 3.7 16.3 5.1 15.5L6.7 14.6C7.5 14.1 7.9 13.1 7.7 12.2L7.3 10.4C6.9 8.8 8.7 7 10.3 7.4L12.1 7.8C13 8 14 7.6 14.5 6.8L15.4 5.2Z"
-                    fill="#60A5FA"
-                  />
-                  <circle cx="18" cy="18" r="5" fill="#1E3A8A" />
-                </svg>
+                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                  <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
+                    <path
+                      d="M15.4 5.2C16.2 3.8 19.8 3.8 20.6 5.2L21.5 6.8C22 7.6 23 8 23.9 7.8L25.7 7.4C27.3 7 29.1 8.8 28.7 10.4L28.3 12.2C28.1 13.1 28.5 14.1 29.3 14.6L30.9 15.5C32.3 16.3 32.3 19.9 30.9 20.7L29.3 21.6C28.5 22.1 28.1 23.1 28.3 24L28.7 25.8C29.1 27.4 27.3 29.2 25.7 28.8L23.9 28.4C23 28.2 22 28.6 21.5 29.4L20.6 31C19.8 32.4 16.2 32.4 15.4 31L14.5 29.4C14 28.6 13 28.2 12.1 28.4L10.3 28.8C8.7 29.2 6.9 27.4 7.3 25.8L7.7 24C7.9 23.1 7.5 22.1 6.7 21.6L5.1 20.7C3.7 19.9 3.7 16.3 5.1 15.5L6.7 14.6C7.5 14.1 7.9 13.1 7.7 12.2L7.3 10.4C6.9 8.8 8.7 7 10.3 7.4L12.1 7.8C13 8 14 7.6 14.5 6.8L15.4 5.2Z"
+                      fill="#38BDF8"
+                    />
+                    <circle cx="18" cy="18" r="5" fill="#172554" stroke="#FFD13B" strokeWidth="1.5" />
+                  </svg>
+                </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">Settings</span>
               </button>
 
@@ -485,12 +487,14 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('feedback')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                  <rect x="8" y="6" width="20" height="24" rx="4" fill="#60A5FA" />
-                  <rect x="13" y="4" width="10" height="5" rx="2" fill="#1E40AF" />
-                  <rect x="12.5" y="14" width="11" height="2.4" rx="1.2" fill="#EFF6FF" />
-                  <rect x="12.5" y="19.5" width="7.5" height="2.4" rx="1.2" fill="#EFF6FF" />
-                </svg>
+                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                  <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
+                    <rect x="8" y="6" width="20" height="24" rx="4" fill="#38BDF8" />
+                    <rect x="13" y="4" width="10" height="5" rx="2" fill="#FFD13B" />
+                    <rect x="12.5" y="14" width="11" height="2.4" rx="1.2" fill="#0F172A" />
+                    <rect x="12.5" y="19.5" width="7.5" height="2.4" rx="1.2" fill="#0F172A" />
+                  </svg>
+                </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">Feedback</span>
               </button>
 
@@ -499,11 +503,13 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('announcement')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                  <path d="M8 14.5H13.5L23.5 8.5V25.5L13.5 19.5H8C6.9 19.5 6 18.6 6 17.5V16.5C6 15.4 6.9 14.5 8 14.5Z" fill="#38BDF8" />
-                  <path d="M23.5 12.5C26 13.5 27.5 15.2 27.5 17C27.5 18.8 26 20.5 23.5 21.5V12.5Z" fill="#BAE6FD" />
-                  <rect x="10.5" y="19.5" width="4" height="8" rx="1.8" fill="#1E40AF" />
-                </svg>
+                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                  <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
+                    <path d="M8 14.5H13.5L23.5 8.5V25.5L13.5 19.5H8C6.9 19.5 6 18.6 6 17.5V16.5C6 15.4 6.9 14.5 8 14.5Z" fill="#38BDF8" />
+                    <path d="M23.5 12.5C26 13.5 27.5 15.2 27.5 17C27.5 18.8 26 20.5 23.5 21.5V12.5Z" fill="#FFD13B" />
+                    <rect x="10.5" y="19.5" width="4" height="8" rx="1.8" fill="#1EA3EC" />
+                  </svg>
+                </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">
                   Announcement
                 </span>
@@ -514,15 +520,17 @@ export const AccountPage: React.FC = () => {
                 onClick={() => navigate('/customer-service')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                  <path
-                    d="M18 5C10.8 5 5 10.4 5 17C5 23.6 10.8 29 18 29H27.5C28.8 29 29.8 27.9 29.5 26.6L28.7 23.1C30.1 21.3 31 19.2 31 17C31 10.4 25.2 5 18 5Z"
-                    fill="#3B82F6"
-                  />
-                  <circle cx="18" cy="17.2" r="8.2" fill="#E0F2FE" />
-                  <circle cx="15" cy="16.5" r="1.4" fill="#1E3A8A" />
-                  <circle cx="21" cy="16.5" r="1.4" fill="#1E3A8A" />
-                </svg>
+                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                  <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
+                    <path
+                      d="M18 5C10.8 5 5 10.4 5 17C5 23.6 10.8 29 18 29H27.5C28.8 29 29.8 27.9 29.5 26.6L28.7 23.1C30.1 21.3 31 19.2 31 17C31 10.4 25.2 5 18 5Z"
+                      fill="#1EA3EC"
+                    />
+                    <circle cx="18" cy="17.2" r="8.2" fill="#E0F2FE" />
+                    <circle cx="15" cy="16.5" r="1.4" fill="#172554" />
+                    <circle cx="21" cy="16.5" r="1.4" fill="#172554" />
+                  </svg>
+                </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">
                   Customer Service
                 </span>
@@ -533,12 +541,14 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('guide')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                  <path d="M5 10C5 8.9 5.9 8 7 8H17.5V27H7C5.9 27 5 26.1 5 25V10Z" fill="#93C5FD" />
-                  <path d="M18.5 8H29C30.1 8 31 8.9 31 10V25C31 26.1 30.1 27 29 27H18.5V8Z" fill="#3B82F6" />
-                  <rect x="8.5" y="13" width="5.5" height="2" rx="1" fill="#1E3A8A" />
-                  <rect x="8.5" y="17.5" width="5.5" height="2" rx="1" fill="#1E3A8A" />
-                </svg>
+                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                  <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
+                    <path d="M5 10C5 8.9 5.9 8 7 8H17.5V27H7C5.9 27 5 26.1 5 25V10Z" fill="#BAE6FD" />
+                    <path d="M18.5 8H29C30.1 8 31 8.9 31 10V25C31 26.1 30.1 27 29 27H18.5V8Z" fill="#1EA3EC" />
+                    <rect x="8.5" y="13" width="5.5" height="2" rx="1" fill="#172554" />
+                    <rect x="8.5" y="17.5" width="5.5" height="2" rx="1" fill="#FFD13B" />
+                  </svg>
+                </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">
                   Beginner&apos;s Guide
                 </span>
@@ -549,12 +559,14 @@ export const AccountPage: React.FC = () => {
                 onClick={() => setSheet('about')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
-                <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-                  <polygon points="18,5 30,11.5 18,18 6,11.5" fill="#E0F2FE" />
-                  <polygon points="6,12.5 17.5,18.8 17.5,31 6,24.5" fill="#38BDF8" />
-                  <polygon points="30,12.5 18.5,18.8 18.5,31 30,24.5" fill="#1D4ED8" />
-                  <polygon points="18,9.5 22,11.5 18,13.5 14,11.5" fill="#0284C7" />
-                </svg>
+                <span className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 flex items-center justify-center shadow-[0_2px_10px_rgba(30,163,236,0.2)]">
+                  <svg viewBox="0 0 36 36" className="w-7 h-7" aria-hidden="true">
+                    <polygon points="18,5 30,11.5 18,18 6,11.5" fill="#BAE6FD" />
+                    <polygon points="6,12.5 17.5,18.8 17.5,31 6,24.5" fill="#38BDF8" />
+                    <polygon points="30,12.5 18.5,18.8 18.5,31 30,24.5" fill="#1D4ED8" />
+                    <polygon points="18,9.5 22,11.5 18,13.5 14,11.5" fill="#FFD13B" />
+                  </svg>
+                </span>
                 <span className="text-[12px] font-medium text-[#C5D0F0] leading-tight">About us</span>
               </button>
             </div>

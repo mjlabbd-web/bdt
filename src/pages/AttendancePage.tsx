@@ -46,9 +46,9 @@ export const AttendancePage: React.FC = () => {
 
   return (
     <AppShell showBack headerTitle="Attendance">
-      <div className="min-h-[calc(100vh-116px)] bg-[#F2F4FA] pb-10 text-slate-900">
-        {/* Red Attendance Hero matching user's exact screenshot */}
-        <div className="relative overflow-hidden bg-[#EE444B] text-white px-4 pt-4 pb-5">
+      <div className="min-h-[calc(100vh-116px)] bg-[#0F132C] pb-10 text-slate-100">
+        {/* L7 Hero Banner */}
+        <div className="relative overflow-hidden l7-hero-wave text-white px-4 pt-4 pb-5 border-b border-[#2B357A]/60">
           {/* Right Calendar Artwork */}
           <img
             src="/assets/icons/att_hero_calendar.png"
@@ -66,17 +66,17 @@ export const AttendancePage: React.FC = () => {
               </p>
             </div>
 
-            {/* White Ribbon Tag */}
-            <div className="inline-block bg-white text-[#EE444B] px-3 py-1.5 rounded-r-sm shadow-xs text-[12px] font-semibold leading-tight">
-              <div>Attended consecutively</div>
-              <div className="font-extrabold text-[14px] font-mono-num">
+            {/* Navy & Gold Ribbon Tag */}
+            <div className="inline-block bg-[#1A2154]/90 border border-[#38BDF8]/40 text-white px-3 py-1.5 rounded-r-md shadow-xs text-[12px] font-semibold leading-tight">
+              <div className="text-[#B8C5EE]">Attended consecutively</div>
+              <div className="font-extrabold text-[14px] text-[#FFD13B] font-mono-num">
                 {streakDays} Day
               </div>
             </div>
 
             <div>
               <div className="text-[12px] text-white/95">Today accumulated bet</div>
-              <div className="text-[20px] font-extrabold font-mono-num mt-0.5">
+              <div className="text-[20px] font-extrabold font-mono-num mt-0.5 text-[#FFD13B]">
                 ৳{todayAccumulatedBet.toFixed(2)}
               </div>
             </div>
@@ -86,14 +86,14 @@ export const AttendancePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setRulesOpen(true)}
-              className="px-6 py-1.5 rounded-full bg-gradient-to-b from-[#FFB74D] to-[#F57C00] text-white text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
+              className="px-6 py-1.5 rounded-full bg-[#1A2154]/90 border border-[#38BDF8]/50 text-[#60C5FF] text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
             >
               Game Rules
             </button>
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
-              className="px-5 py-1.5 rounded-full bg-gradient-to-b from-[#FFB74D] to-[#F57C00] text-white text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
+              className="px-5 py-1.5 rounded-full bg-[#1A2154]/90 border border-[#38BDF8]/50 text-[#60C5FF] text-[13px] font-bold shadow cursor-pointer active:scale-95 transition-transform"
             >
               Attendance history
             </button>
@@ -108,11 +108,13 @@ export const AttendancePage: React.FC = () => {
               return (
                 <div
                   key={item.day}
-                  className={`rounded-xl bg-white py-3.5 px-2 text-center shadow-2xs border transition-all ${
-                    isCurrent ? 'border-[#3B82F6] ring-2 ring-[#3B82F6]/20' : 'border-slate-100'
+                  className={`rounded-xl bg-[#1A2154] py-3.5 px-2 text-center shadow-md border transition-all ${
+                    isCurrent
+                      ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/30'
+                      : 'border-[#2B357A]/70'
                   }`}
                 >
-                  <div className="text-[15px] font-bold text-[#1F2937] font-mono-num">
+                  <div className="text-[15px] font-bold text-[#FFD13B] font-mono-num">
                     ৳{item.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                   <div className="my-2.5 flex justify-center">
@@ -124,7 +126,7 @@ export const AttendancePage: React.FC = () => {
                       className="w-11 h-11 object-contain"
                     />
                   </div>
-                  <div className="text-[12px] font-medium text-[#6B7280]">{item.day} Day</div>
+                  <div className="text-[12px] font-medium text-[#B8C5EE]">{item.day} Day</div>
                 </div>
               );
             })}
@@ -132,8 +134,10 @@ export const AttendancePage: React.FC = () => {
 
           {/* 7 Day Special Gift Card */}
           <div
-            className={`rounded-xl bg-white px-4 py-3.5 shadow-2xs border flex items-center justify-between gap-3 ${
-              streakDays === 7 ? 'border-[#3B82F6] ring-2 ring-[#3B82F6]/20' : 'border-slate-100'
+            className={`rounded-xl bg-[#1A2154] px-4 py-3.5 shadow-md border flex items-center justify-between gap-3 ${
+              streakDays === 7
+                ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/30'
+                : 'border-[#2B357A]/70'
             }`}
           >
             <img
@@ -143,22 +147,20 @@ export const AttendancePage: React.FC = () => {
               className="w-32 h-22 object-contain shrink-0"
             />
             <div className="flex-1 text-center space-y-1">
-              <div className="text-[17px] font-bold text-[#1F2937] font-mono-num">
+              <div className="text-[17px] font-bold text-[#FFD13B] font-mono-num">
                 — ৳7,000.00 —
               </div>
-              <div className="text-[13px] font-medium text-[#6B7280]">7 Day</div>
+              <div className="text-[13px] font-medium text-[#B8C5EE]">7 Day</div>
             </div>
           </div>
 
-          {/* Bottom Blue Pill Attendance CTA */}
+          {/* Bottom L7 Gradient Pill Attendance CTA */}
           <div className="pt-4 px-4">
             <button
               type="button"
               onClick={handleAttendance}
               className={`w-full py-3 rounded-full text-white text-[15px] font-bold shadow-md transition-transform cursor-pointer active:scale-[0.99] ${
-                claimedToday
-                  ? 'bg-slate-400 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-[#458DFC] to-[#2669F5]'
+                claimedToday ? 'bg-[#2B357A] text-slate-400 cursor-not-allowed' : 'l7-cta-gradient'
               }`}
             >
               {claimedToday ? 'Checked in Today' : 'Attendance'}

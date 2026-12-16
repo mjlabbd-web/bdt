@@ -34,38 +34,38 @@ export const ActivityAwardPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 pb-8">
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-100">
+    <div className="min-h-screen bg-[#0F132C] text-slate-100 pb-8">
+      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/60">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-slate-100 cursor-pointer"
+            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 text-slate-700" />
+            <ChevronLeft className="w-5 h-5 text-white" />
           </button>
 
           <button
             type="button"
             onClick={() => setRecordOpen(true)}
-            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-slate-800 hover:text-slate-950 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#DCE7FF] hover:text-white cursor-pointer"
           >
-            <History className="w-4 h-4 text-slate-700" />
+            <History className="w-4 h-4 text-[#38BDF8]" />
             <span>Collection record</span>
           </button>
         </div>
       </header>
 
       <div className="max-w-4xl mx-auto">
-        {/* Orange Activity Award Hero Banner matching Screenshot_20261216-190840_bf3bfc0b.jpg */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#F47B2B] via-[#FA8B2B] to-[#FF9B32] text-white px-4 py-5">
+        {/* L7 Royal Blue Activity Award Hero Banner */}
+        <div className="relative overflow-hidden coral-banner-gradient text-white px-4 py-5 border-b border-[#2B357A]/70">
           <img
             src="/assets/icons/award_hero_art.png"
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute right-0 top-0 h-full w-auto object-contain"
+            className="pointer-events-none absolute right-0 top-0 h-full w-auto object-contain opacity-90"
           />
           <div className="relative z-10 max-w-[66%] space-y-2">
             <h1 className="text-[20px] font-bold leading-tight">Activity Award</h1>
@@ -80,7 +80,7 @@ export const ActivityAwardPage: React.FC = () => {
 
         <div className="px-3.5 pt-3.5 space-y-3">
           <div>
-            <span className="inline-block rounded-full bg-gradient-to-r from-[#F5C531] to-[#E5B01B] px-5 py-2 text-[14px] font-semibold text-white shadow-sm">
+            <span className="inline-block rounded-full coral-gradient px-5 py-2 text-[14px] font-semibold text-white shadow-sm border border-[#38BDF8]/30">
               Daily mission
             </span>
           </div>
@@ -93,15 +93,15 @@ export const ActivityAwardPage: React.FC = () => {
             return (
               <div
                 key={m.id}
-                className="rounded-xl bg-white overflow-hidden shadow-[0_2px_10px_rgba(15,23,42,0.05)]"
+                className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 overflow-hidden shadow-md"
               >
-                <div className="flex items-center justify-between pr-3.5 border-b border-slate-100">
-                  <span className="rounded-br-xl bg-[#16B964] px-6 py-1.5 text-[14px] font-medium text-white">
+                <div className="flex items-center justify-between pr-3.5 border-b border-white/10">
+                  <span className="rounded-br-xl bg-[#1EA3EC] px-6 py-1.5 text-[14px] font-semibold text-white">
                     Daily mission
                   </span>
                   <span
                     className={`text-[13.5px] font-medium ${
-                      claimed ? 'text-[#16B964]' : reached ? 'text-[#E5A913]' : 'text-slate-500'
+                      claimed ? 'text-[#25C16F]' : reached ? 'text-[#FFD13B]' : 'text-[#9BA8D6]'
                     }`}
                   >
                     {claimed ? 'Claimed' : reached ? 'Ready to claim' : 'Unfinished'}
@@ -117,20 +117,20 @@ export const ActivityAwardPage: React.FC = () => {
                       draggable={false}
                       className="w-7 h-7 rounded-full object-contain shrink-0"
                     />
-                    <span className="text-slate-600">Daily betting bonus</span>
-                    <span className="font-mono-num text-[#F97316] font-medium">
+                    <span className="text-slate-200">Daily betting bonus</span>
+                    <span className="font-mono-num text-[#38BDF8] font-semibold">
                       {progress}/{m.target}
                     </span>
                   </div>
 
-                  <div className="rounded-lg bg-[#F1F3F6] px-3 py-2 text-[13px] text-slate-600">
+                  <div className="rounded-lg bg-[#11163B] border border-[#2B357A]/60 px-3 py-2 text-[13px] text-[#B8C5EE]">
                     Daily betting bonus
                   </div>
 
                   <div className="flex items-center justify-between text-[13.5px]">
-                    <span className="text-slate-500">Award amount</span>
-                    <span className="inline-flex items-center gap-1.5 font-mono-num font-semibold text-[#F69D3C]">
-                      <Wallet className="w-4 h-4 text-[#F5C531]" />
+                    <span className="text-[#9BA8D6]">Award amount</span>
+                    <span className="inline-flex items-center gap-1.5 font-mono-num font-semibold text-[#FFD13B]">
+                      <Wallet className="w-4 h-4 text-[#38BDF8]" />
                       <span>৳{m.reward.toFixed(2)}</span>
                     </span>
                   </div>
@@ -140,10 +140,10 @@ export const ActivityAwardPage: React.FC = () => {
                     onClick={() => handleMissionAction(m.id, m.target, m.reward)}
                     className={`w-full py-2.5 rounded-full text-[14px] font-semibold transition-all cursor-pointer ${
                       claimed
-                        ? 'bg-slate-200 text-slate-500'
+                        ? 'bg-[#13183F] text-slate-400 border border-[#2B357A]'
                         : reached
-                        ? 'bg-gradient-to-r from-[#F5C531] to-[#E5B01B] text-white'
-                        : 'border border-[#E5B01B] text-[#E5A913] bg-white hover:bg-amber-50'
+                        ? 'l7-cta-gradient text-white shadow-md'
+                        : 'border border-[#38BDF8]/60 text-[#60C5FF] bg-[#13183F] hover:bg-[#1E2761]'
                     }`}
                   >
                     {claimed ? 'Received' : reached ? 'Receive' : 'to complete'}

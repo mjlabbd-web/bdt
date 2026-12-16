@@ -98,30 +98,32 @@ export const LiveChatPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
-      {/* Minimal Top Navigation matching LiveChat screenshot */}
-      <div className="sticky top-0 z-20 bg-white/95 backdrop-blur px-3 pt-3 pb-2 flex items-center justify-between max-w-2xl w-full mx-auto">
+    <div className="min-h-screen bg-[#0F132C] text-slate-100 flex flex-col">
+      {/* Top Navigation */}
+      <div className="sticky top-0 z-20 bg-[#17215B]/95 backdrop-blur border-b border-[#25327E]/60 px-3 pt-3 pb-2 flex items-center justify-between max-w-2xl w-full mx-auto">
         <button
           type="button"
           onClick={() => navigate(-1)}
           aria-label="Back to Customer Service"
-          className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer"
+          className="w-9 h-9 rounded-full bg-[#1A2154] border border-[#2B357A] hover:bg-[#212A66] flex items-center justify-center text-white cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
+
+        <span className="text-[15px] font-bold text-white tracking-wide">LiveChat Support</span>
 
         <div className="relative">
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Chat options"
-            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#1A2154] border border-[#2B357A] hover:bg-[#212A66] flex items-center justify-center text-white cursor-pointer"
           >
             <MoreHorizontal className="w-5 h-5" />
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 mt-1.5 w-44 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-30 text-xs">
+            <div className="absolute right-0 mt-1.5 w-44 rounded-xl bg-[#1A2154] border border-[#2B357A] shadow-xl py-1.5 z-30 text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -131,7 +133,7 @@ export const LiveChatPage: React.FC = () => {
                   setMenuOpen(false);
                   showToast('Chat restarted', 'info');
                 }}
-                className="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 font-medium cursor-pointer"
+                className="w-full px-3.5 py-2 text-left text-slate-200 hover:bg-white/10 font-medium cursor-pointer"
               >
                 Restart conversation
               </button>
@@ -141,7 +143,7 @@ export const LiveChatPage: React.FC = () => {
                   setMenuOpen(false);
                   navigate('/customer-service');
                 }}
-                className="w-full px-3.5 py-2 text-left text-slate-700 hover:bg-slate-50 font-medium cursor-pointer"
+                className="w-full px-3.5 py-2 text-left text-slate-200 hover:bg-white/10 font-medium cursor-pointer"
               >
                 Close chat
               </button>
@@ -151,25 +153,25 @@ export const LiveChatPage: React.FC = () => {
       </div>
 
       {/* Chat Stream */}
-      <div className="flex-1 max-w-2xl w-full mx-auto px-4 pb-32 space-y-5 overflow-y-auto">
-        {/* Centered Support Agent Card matching screenshot */}
+      <div className="flex-1 max-w-2xl w-full mx-auto px-4 pt-3 pb-32 space-y-5 overflow-y-auto">
+        {/* Centered Support Agent Card */}
         <div className="flex justify-center pt-1">
-          <div className="w-full max-w-[270px] rounded-2xl bg-white border border-slate-100 shadow-[0_6px_26px_rgba(15,23,42,0.08)] px-5 py-4 space-y-4">
+          <div className="w-full max-w-[270px] rounded-2xl bg-[#1A2154] border border-[#2B357A]/80 shadow-lg px-5 py-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="relative shrink-0">
-                <div className="w-11 h-11 rounded-full bg-[#C68912] text-white font-bold text-lg flex items-center justify-center">
+                <div className="w-11 h-11 rounded-full coral-gradient text-white font-bold text-lg flex items-center justify-center border border-[#38BDF8]/40">
                   L
                 </div>
                 <span
-                  className="absolute -top-0.5 right-0 w-3 h-3 rounded-full bg-[#16A34A] ring-2 ring-white"
+                  className="absolute -top-0.5 right-0 w-3 h-3 rounded-full bg-[#25C16F] ring-2 ring-[#1A2154]"
                   aria-hidden="true"
                 />
               </div>
               <div className="min-w-0">
-                <div className="text-[14px] font-extrabold text-slate-900 tracking-tight truncate">
+                <div className="text-[14px] font-extrabold text-white tracking-tight truncate">
                   L7 SUPPORT 03
                 </div>
-                <div className="text-[12.5px] text-slate-500 font-medium">Product Expert</div>
+                <div className="text-[12.5px] text-[#9BA8D6] font-medium">Product Expert</div>
               </div>
             </div>
 
@@ -180,8 +182,8 @@ export const LiveChatPage: React.FC = () => {
                 aria-label="Helpful"
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   rating === 'up'
-                    ? 'text-emerald-600 bg-emerald-50'
-                    : 'text-slate-800 hover:bg-slate-100'
+                    ? 'text-[#25C16F] bg-[#25C16F]/15'
+                    : 'text-[#DCE7FF] hover:bg-white/10'
                 }`}
               >
                 <ThumbsUp className="w-5 h-5" />
@@ -192,8 +194,8 @@ export const LiveChatPage: React.FC = () => {
                 aria-label="Not helpful"
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   rating === 'down'
-                    ? 'text-rose-600 bg-rose-50'
-                    : 'text-slate-800 hover:bg-slate-100'
+                    ? 'text-rose-400 bg-rose-500/15'
+                    : 'text-[#DCE7FF] hover:bg-white/10'
                 }`}
               >
                 <ThumbsDown className="w-5 h-5" />
@@ -202,21 +204,21 @@ export const LiveChatPage: React.FC = () => {
           </div>
         </div>
 
-        {/* User UID & Concern Ticket Card matching screenshot */}
+        {/* User UID & Concern Ticket Card */}
         <div className="flex items-start gap-2.5">
-          <div className="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-6 h-6 rounded-full bg-[#1EA3EC] text-white flex items-center justify-center shrink-0 mt-0.5">
             <User className="w-3.5 h-3.5" />
           </div>
-          <div className="flex-1 rounded-2xl bg-white border border-slate-200 px-4 py-3.5 space-y-2.5 text-[14px]">
+          <div className="flex-1 rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-3.5 space-y-2.5 text-[14px]">
             <div>
-              <div className="text-slate-500 text-[13px] font-medium">UID :</div>
-              <div className="text-slate-900 font-semibold font-mono-num">
+              <div className="text-[#9BA8D6] text-[13px] font-medium">UID :</div>
+              <div className="text-white font-semibold font-mono-num">
                 {user?.id || '1303618'}
               </div>
             </div>
             <div>
-              <div className="text-slate-500 text-[13px] font-medium">CONCERN :</div>
-              <div className="text-slate-900 font-medium">{concern}</div>
+              <div className="text-[#9BA8D6] text-[13px] font-medium">CONCERN :</div>
+              <div className="text-[#38BDF8] font-medium">{concern}</div>
             </div>
           </div>
         </div>
@@ -226,16 +228,16 @@ export const LiveChatPage: React.FC = () => {
           {messages.map((msg) =>
             msg.sender === 'agent' ? (
               <div key={msg.id} className="flex items-start gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-[#C68912] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full coral-gradient text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                   L
                 </div>
-                <div className="rounded-2xl bg-[#F4F6F9] px-3.5 py-2.5 text-[14px] text-slate-900 leading-snug max-w-[82%]">
+                <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-3.5 py-2.5 text-[14px] text-slate-100 leading-snug max-w-[82%]">
                   {msg.text}
                 </div>
               </div>
             ) : (
               <div key={msg.id} className="flex items-start justify-end gap-2">
-                <div className="rounded-2xl bg-[#1D63ED] px-3.5 py-2.5 text-[14px] text-white leading-snug max-w-[82%]">
+                <div className="rounded-2xl coral-gradient px-3.5 py-2.5 text-[14px] text-white leading-snug max-w-[82%] shadow-sm">
                   {msg.text}
                 </div>
               </div>
@@ -245,8 +247,8 @@ export const LiveChatPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Composer Bar matching LiveChat screenshot */}
-      <div className="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-100 px-3 pt-2.5 pb-3">
+      {/* Bottom Composer Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-20 bg-[#141A42] border-t border-[#273170] px-3 pt-2.5 pb-3">
         <div className="max-w-2xl mx-auto space-y-2">
           {quickOpen && (
             <div className="flex flex-wrap gap-1.5 pb-1">
@@ -260,8 +262,8 @@ export const LiveChatPage: React.FC = () => {
                   }}
                   className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     concern === opt
-                      ? 'bg-[#1D63ED] text-white border-[#1D63ED]'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'coral-gradient text-white border-[#38BDF8]'
+                      : 'bg-[#1A2154] text-[#DCE7FF] border-[#2B357A] hover:bg-[#212A66]'
                   }`}
                 >
                   {opt}
@@ -272,13 +274,13 @@ export const LiveChatPage: React.FC = () => {
 
           <form
             onSubmit={handleSubmit}
-            className="rounded-full bg-[#F8F9FA] border border-slate-200 px-3 py-1.5 flex items-center gap-2"
+            className="rounded-full bg-[#0F132C] border border-[#2B357A] px-3 py-1.5 flex items-center gap-2"
           >
             <button
               type="button"
               onClick={() => setQuickOpen((v) => !v)}
               aria-label="Quick concern topics"
-              className="w-8 h-8 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-slate-600 shrink-0 cursor-pointer"
+              className="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-[#38BDF8] shrink-0 cursor-pointer"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -288,7 +290,7 @@ export const LiveChatPage: React.FC = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Write a message..."
-              className="flex-1 bg-transparent text-[14px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              className="flex-1 bg-transparent text-[14px] text-white placeholder:text-[#8B98C7] focus:outline-none"
             />
 
             <button
@@ -297,20 +299,20 @@ export const LiveChatPage: React.FC = () => {
               aria-label="Send message"
               className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                 input.trim()
-                  ? 'bg-[#1D63ED] text-white hover:bg-[#174EC2]'
-                  : 'bg-[#E2E4E9] text-white'
+                  ? 'l7-cta-gradient text-white'
+                  : 'bg-[#1E2761] text-slate-400'
               }`}
             >
               <ArrowUp className="w-4 h-4" />
             </button>
           </form>
 
-          <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#9BA8D6]">
             <span>Powered by</span>
-            <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-[#EF4444] text-white font-black text-[9px]">
+            <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded coral-gradient text-white font-black text-[9px]">
               L
             </span>
-            <span className="font-semibold text-slate-700">LiveChat</span>
+            <span className="font-semibold text-white">LiveChat</span>
           </div>
         </div>
       </div>

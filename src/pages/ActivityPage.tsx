@@ -89,7 +89,7 @@ export const ActivityPage: React.FC = () => {
         <div className="h-[1.5px] w-full bg-[#C82333]/90" aria-hidden="true" />
 
         <div className="px-3 pt-4 space-y-3.5">
-          {/* 4 Activity Quick Icons Row matching user's exact screenshot */}
+          {/* 4 Activity Quick Icons Row */}
           <div className="grid grid-cols-4 gap-2 text-center">
             <button
               type="button"
@@ -100,7 +100,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_award.png"
                 alt="Activity Award"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Activity Award
@@ -116,7 +116,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_invite.png"
                 alt="Invitation bonus"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Invitation bonus
@@ -132,7 +132,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_rebate.png"
                 alt="Betting rebate"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Betting rebate
@@ -148,7 +148,7 @@ export const ActivityPage: React.FC = () => {
                 src="/assets/icons/act_jackpot.png"
                 alt="Super Jackpot"
                 draggable={false}
-                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+                className="w-12 h-12 rounded-xl object-cover ring-1 ring-[#38BDF8]/35 shadow-[0_4px_14px_rgba(30,163,236,0.28)] group-active:scale-95 transition-transform"
               />
               <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Super Jackpot
@@ -197,14 +197,14 @@ export const ActivityPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Scrollable Stacked Bonus Banners matching user's screenshot */}
+          {/* Scrollable Stacked Bonus Banners */}
           <div className="space-y-3 pt-0.5">
             {ACTIVITY_BONUS_BANNERS.map((banner) => (
               <button
                 key={banner.id}
                 type="button"
                 onClick={() => setBannerSheet(banner.id)}
-                className="w-full rounded-2xl bg-white overflow-hidden shadow-md border border-slate-200/80 text-left active:scale-[0.99] transition-transform cursor-pointer block"
+                className="w-full rounded-2xl bg-[#1A2154] overflow-hidden shadow-md border border-[#2B357A]/80 text-left active:scale-[0.99] transition-transform cursor-pointer block"
               >
                 <img
                   src={banner.image}
@@ -213,8 +213,8 @@ export const ActivityPage: React.FC = () => {
                   className="w-full h-auto block select-none"
                   draggable={false}
                 />
-                <div className="px-3.5 py-2.5 bg-white">
-                  <div className="text-[13.5px] font-bold text-[#0F2454] leading-snug">
+                <div className="px-3.5 py-2.5 bg-[#1A2154] border-t border-[#2B357A]/50">
+                  <div className="text-[13.5px] font-bold text-white leading-snug">
                     {banner.caption}
                   </div>
                 </div>

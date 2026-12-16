@@ -114,9 +114,9 @@ export const VipPage: React.FC = () => {
   const isReceived = receivedLevels.includes(activeTier.level);
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 pb-8">
-      {/* Top Gold Header Bar matching DKWIN VIP screenshots */}
-      <header className="sticky top-0 z-30 bg-[#E5BA32] text-white">
+    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
+      {/* Top Royal Blue Header Bar matching LOTTERY7 theme */}
+      <header className="sticky top-0 z-30 bg-[#1EA3EC] text-white">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
@@ -132,8 +132,8 @@ export const VipPage: React.FC = () => {
       </header>
 
       <div className="max-w-4xl mx-auto">
-        {/* Yellow VIP User Banner */}
-        <div className="bg-gradient-to-b from-[#E5BA32] to-[#E8C03C] px-4 pt-2 pb-12 text-white">
+        {/* Royal Blue VIP User Banner */}
+        <div className="coral-gradient px-4 pt-2 pb-12 text-white">
           <div className="flex items-center gap-3.5">
             <AnimeAvatar size="lg" />
             <div className="space-y-1.5">
@@ -164,26 +164,26 @@ export const VipPage: React.FC = () => {
         {/* Overlapping EXP & Payout Time Cards */}
         <div className="px-3.5 -mt-6 space-y-3">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-white py-3 px-3 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
-              <div className="text-[16px] font-bold text-[#E5A913] font-mono-num">
+            <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-3 px-3 text-center shadow-[0_6px_18px_rgba(4,9,30,0.45)]">
+              <div className="text-[16px] font-bold text-[#FFD13B] font-mono-num">
                 {currentExp} EXP
               </div>
-              <div className="text-[12px] text-slate-500 mt-0.5">My experience</div>
+              <div className="text-[12px] text-[#9BA8D6] mt-0.5">My experience</div>
             </div>
-            <div className="rounded-xl bg-white py-3 px-3 text-center shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
-              <div className="text-[16px] font-bold text-slate-900 font-mono-num">
-                16 <span className="text-[12px] font-normal text-slate-600">Days</span>
+            <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 py-3 px-3 text-center shadow-[0_6px_18px_rgba(4,9,30,0.45)]">
+              <div className="text-[16px] font-bold text-white font-mono-num">
+                16 <span className="text-[12px] font-normal text-[#9BA8D6]">Days</span>
               </div>
-              <div className="text-[12px] text-slate-500 mt-0.5">Payout time</div>
+              <div className="text-[12px] text-[#9BA8D6] mt-0.5">Payout time</div>
             </div>
           </div>
 
           {/* Monthly Settlement Notice */}
-          <div className="rounded-lg bg-white border border-slate-200/80 px-3 py-2 text-center text-[11.5px] text-slate-500">
+          <div className="rounded-lg bg-[#1A2154] border border-[#2B357A]/70 px-3 py-2 text-center text-[11.5px] text-[#9BA8D6]">
             VIP level rewards are settled at 2:00 am on the 1st of every month
           </div>
 
-          {/* Swipeable VIP1 - VIP4 Cards Carousel matching user's 4 VIP screenshots */}
+          {/* Swipeable VIP1 - VIP4 Cards Carousel */}
           <div
             ref={carouselRef}
             className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-1 no-scrollbar"
@@ -202,7 +202,7 @@ export const VipPage: React.FC = () => {
                   type="button"
                   onClick={() => handleSelectCard(card.level, idx)}
                   className={`snap-center shrink-0 w-[88%] sm:w-[340px] rounded-2xl bg-gradient-to-br ${card.gradient} p-3.5 text-white text-left shadow-md relative overflow-hidden transition-transform cursor-pointer ${
-                    isSelected ? 'ring-2 ring-[#E5A913]/70' : 'opacity-90'
+                    isSelected ? 'ring-2 ring-[#38BDF8]' : 'opacity-90'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -305,10 +305,10 @@ export const VipPage: React.FC = () => {
           </div>
 
           {/* VIP{N} Benefits Level Card */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.05)] space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-              <span className="text-[#F59E0B] text-lg">💎</span>
-              <h2 className="text-[15px] font-bold text-slate-900">
+          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 p-3.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-white/10">
+              <span className="text-[#38BDF8] text-lg">💎</span>
+              <h2 className="text-[15px] font-bold text-white">
                 {activeTier.name} Benefits level
               </h2>
             </div>
@@ -322,21 +322,21 @@ export const VipPage: React.FC = () => {
                     alt=""
                     aria-hidden="true"
                     draggable={false}
-                    className="w-11 h-11 rounded-xl object-cover shrink-0"
+                    className="w-11 h-11 rounded-xl border border-[#38BDF8]/30 object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <div className="text-[14px] font-medium text-slate-900">Level up rewards</div>
-                    <div className="text-[11.5px] text-slate-400 leading-tight">
+                    <div className="text-[14px] font-medium text-white">Level up rewards</div>
+                    <div className="text-[11.5px] text-[#8B97C6] leading-tight">
                       Each account can only receive 1 time
                     </div>
                   </div>
                 </div>
                 <div className="space-y-1 shrink-0">
-                  <div className="w-20 py-0.5 px-2 rounded border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold font-mono-num flex items-center justify-between">
+                  <div className="w-20 py-0.5 px-2 rounded bg-[#11163B] border border-[#38BDF8]/40 text-[#FFD13B] text-[12px] font-semibold font-mono-num flex items-center justify-between">
                     <span>👛</span>
                     <span>{activeTier.levelUpWallet}</span>
                   </div>
-                  <div className="w-20 py-0.5 px-2 rounded border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold font-mono-num flex items-center justify-between">
+                  <div className="w-20 py-0.5 px-2 rounded bg-[#11163B] border border-[#38BDF8]/40 text-[#FFD13B] text-[12px] font-semibold font-mono-num flex items-center justify-between">
                     <span>🪙</span>
                     <span>{activeTier.levelUpDiamond}</span>
                   </div>
@@ -351,21 +351,21 @@ export const VipPage: React.FC = () => {
                     alt=""
                     aria-hidden="true"
                     draggable={false}
-                    className="w-11 h-11 rounded-xl object-cover shrink-0"
+                    className="w-11 h-11 rounded-xl border border-[#38BDF8]/30 object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <div className="text-[14px] font-medium text-slate-900">Monthly reward</div>
-                    <div className="text-[11.5px] text-slate-400 leading-tight">
+                    <div className="text-[14px] font-medium text-white">Monthly reward</div>
+                    <div className="text-[11.5px] text-[#8B97C6] leading-tight">
                       Each account can only receive 1 time per month
                     </div>
                   </div>
                 </div>
                 <div className="space-y-1 shrink-0">
-                  <div className="w-20 py-0.5 px-2 rounded border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold font-mono-num flex items-center justify-between">
+                  <div className="w-20 py-0.5 px-2 rounded bg-[#11163B] border border-[#38BDF8]/40 text-[#FFD13B] text-[12px] font-semibold font-mono-num flex items-center justify-between">
                     <span>👛</span>
                     <span>{activeTier.monthlyWallet}</span>
                   </div>
-                  <div className="w-20 py-0.5 px-2 rounded border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold font-mono-num flex items-center justify-between">
+                  <div className="w-20 py-0.5 px-2 rounded bg-[#11163B] border border-[#38BDF8]/40 text-[#FFD13B] text-[12px] font-semibold font-mono-num flex items-center justify-between">
                     <span>🪙</span>
                     <span>{activeTier.monthlyDiamond}</span>
                   </div>
@@ -380,16 +380,16 @@ export const VipPage: React.FC = () => {
                     alt=""
                     aria-hidden="true"
                     draggable={false}
-                    className="w-11 h-11 rounded-xl object-cover shrink-0"
+                    className="w-11 h-11 rounded-xl border border-[#38BDF8]/30 object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <div className="text-[14px] font-medium text-slate-900">Safe</div>
-                    <div className="text-[11.5px] text-slate-400 leading-tight">
+                    <div className="text-[14px] font-medium text-white">Safe</div>
+                    <div className="text-[11.5px] text-[#8B97C6] leading-tight">
                       Increase the extra income of the safe
                     </div>
                   </div>
                 </div>
-                <div className="w-20 py-1 px-2 rounded border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold font-mono-num flex items-center justify-between shrink-0">
+                <div className="w-20 py-1 px-2 rounded bg-[#11163B] border border-[#38BDF8]/40 text-[#FFD13B] text-[12px] font-semibold font-mono-num flex items-center justify-between shrink-0">
                   <span>🔐</span>
                   <span>{activeTier.safePct}</span>
                 </div>
@@ -403,16 +403,16 @@ export const VipPage: React.FC = () => {
                     alt=""
                     aria-hidden="true"
                     draggable={false}
-                    className="w-11 h-11 rounded-xl object-cover shrink-0"
+                    className="w-11 h-11 rounded-xl border border-[#38BDF8]/30 object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <div className="text-[14px] font-medium text-slate-900">Rebate rate</div>
-                    <div className="text-[11.5px] text-slate-400 leading-tight">
+                    <div className="text-[14px] font-medium text-white">Rebate rate</div>
+                    <div className="text-[11.5px] text-[#8B97C6] leading-tight">
                       Increase income of rebate
                     </div>
                   </div>
                 </div>
-                <div className="w-20 py-1 px-2 rounded border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold font-mono-num flex items-center justify-between shrink-0">
+                <div className="w-20 py-1 px-2 rounded bg-[#11163B] border border-[#38BDF8]/40 text-[#FFD13B] text-[12px] font-semibold font-mono-num flex items-center justify-between shrink-0">
                   <span>🪙</span>
                   <span>{activeTier.rebatePct}</span>
                 </div>
@@ -420,17 +420,17 @@ export const VipPage: React.FC = () => {
             </div>
           </div>
 
-          {/* My benefits Grid matching Screenshot_20261216-185140_265c61f6.jpg */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.05)] space-y-3">
+          {/* My benefits Grid */}
+          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 p-3.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3">
             <div className="flex items-center gap-2">
-              <Crown className="w-5 h-5 text-[#F59E0B] fill-[#F59E0B]" />
-              <h2 className="text-[15px] font-bold text-slate-900">My benefits</h2>
+              <Crown className="w-5 h-5 text-[#FFD13B] fill-[#FFD13B]" />
+              <h2 className="text-[15px] font-bold text-white">My benefits</h2>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               {/* Benefit Card 1: Level up rewards */}
               <div className="space-y-2">
-                <div className="rounded-xl overflow-hidden bg-[#F8FAFC] border border-slate-100">
+                <div className="rounded-xl overflow-hidden bg-[#13183F] border border-[#2B357A]/70">
                   <img
                     src="/assets/icons/vip_benefit_levelup.png"
                     alt="Level up rewards"
@@ -438,8 +438,8 @@ export const VipPage: React.FC = () => {
                     className="w-full h-24 object-cover"
                   />
                   <div className="p-2.5 space-y-1">
-                    <div className="text-[13.5px] font-medium text-slate-900">Level up rewards</div>
-                    <div className="text-[11px] text-slate-500 leading-snug">
+                    <div className="text-[13.5px] font-medium text-white">Level up rewards</div>
+                    <div className="text-[11px] text-[#9BA8D6] leading-snug">
                       Each account can only receive 1 time
                     </div>
                   </div>
@@ -449,8 +449,8 @@ export const VipPage: React.FC = () => {
                   onClick={handleClaimLevelUp}
                   className={`w-full py-1.5 rounded-full text-[13px] font-semibold transition-all cursor-pointer ${
                     isReceived
-                      ? 'bg-[#D1D5DB] text-white'
-                      : 'bg-gradient-to-r from-[#F5C531] to-[#E5A913] text-white shadow-sm hover:opacity-95'
+                      ? 'bg-[#1E2761] border border-[#2B357A] text-[#9BA8D6]'
+                      : 'l7-cta-gradient text-white shadow-md hover:opacity-95'
                   }`}
                 >
                   {isReceived ? 'Received' : 'Receive'}
@@ -458,7 +458,7 @@ export const VipPage: React.FC = () => {
               </div>
 
               {/* Benefit Card 2: Safe */}
-              <div className="rounded-xl overflow-hidden bg-[#F8FAFC] border border-slate-100 self-start">
+              <div className="rounded-xl overflow-hidden bg-[#13183F] border border-[#2B357A]/70 self-start">
                 <img
                   src="/assets/icons/vip_benefit_safe.png"
                   alt="Safe"
@@ -466,15 +466,15 @@ export const VipPage: React.FC = () => {
                   className="w-full h-24 object-cover"
                 />
                 <div className="p-2.5 space-y-1">
-                  <div className="text-[13.5px] font-medium text-slate-900">Safe</div>
-                  <div className="text-[11px] text-slate-500 leading-snug">
+                  <div className="text-[13.5px] font-medium text-white">Safe</div>
+                  <div className="text-[11px] text-[#9BA8D6] leading-snug">
                     Increase the extra income of the safe
                   </div>
                 </div>
               </div>
 
               {/* Benefit Card 3: Rebate rate */}
-              <div className="rounded-xl overflow-hidden bg-[#F8FAFC] border border-slate-100">
+              <div className="rounded-xl overflow-hidden bg-[#13183F] border border-[#2B357A]/70">
                 <img
                   src="/assets/icons/vip_benefit_rebate.png"
                   alt="Rebate rate"
@@ -482,14 +482,14 @@ export const VipPage: React.FC = () => {
                   className="w-full h-24 object-cover"
                 />
                 <div className="p-2.5 space-y-2">
-                  <div className="text-[13.5px] font-medium text-slate-900">Rebate rate</div>
-                  <div className="text-[11px] text-slate-500 leading-snug">
+                  <div className="text-[13.5px] font-medium text-white">Rebate rate</div>
+                  <div className="text-[11px] text-[#9BA8D6] leading-snug">
                     Increase income of rebate
                   </div>
                   <button
                     type="button"
                     onClick={() => setRebateDetailsOpen(true)}
-                    className="w-full py-1.5 rounded-full border border-[#F3D17A] text-[#E5A913] text-[12px] font-semibold hover:bg-amber-50 cursor-pointer"
+                    className="w-full py-1.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] text-[12px] font-semibold hover:bg-white/10 cursor-pointer"
                   >
                     Check the details
                   </button>
@@ -499,82 +499,82 @@ export const VipPage: React.FC = () => {
           </div>
 
           {/* Bottom History / Rules Tabs */}
-          <div className="rounded-2xl bg-white shadow-[0_2px_10px_rgba(15,23,42,0.05)] overflow-hidden">
-            <div className="grid grid-cols-2 border-b border-slate-100">
+          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 shadow-[0_6px_18px_rgba(4,9,30,0.45)] overflow-hidden">
+            <div className="grid grid-cols-2 border-b border-white/10">
               <button
                 type="button"
                 onClick={() => setBottomTab('history')}
                 className={`py-3 text-[14px] font-semibold relative cursor-pointer ${
-                  bottomTab === 'history' ? 'text-[#E5A913]' : 'text-slate-500'
+                  bottomTab === 'history' ? 'text-[#38BDF8]' : 'text-[#9BA8D6]'
                 }`}
               >
                 History
                 {bottomTab === 'history' && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-[#E5A913] rounded-full" />
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-[#38BDF8] rounded-full" />
                 )}
               </button>
               <button
                 type="button"
                 onClick={() => setBottomTab('rules')}
                 className={`py-3 text-[14px] font-semibold relative cursor-pointer ${
-                  bottomTab === 'rules' ? 'text-[#E5A913]' : 'text-slate-500'
+                  bottomTab === 'rules' ? 'text-[#38BDF8]' : 'text-[#9BA8D6]'
                 }`}
               >
                 Rules
                 {bottomTab === 'rules' && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-[#E5A913] rounded-full" />
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-0.5 bg-[#38BDF8] rounded-full" />
                 )}
               </button>
             </div>
 
             {bottomTab === 'history' ? (
-              <div className="p-3.5 divide-y divide-slate-100 text-xs">
+              <div className="p-3.5 divide-y divide-white/10 text-xs">
                 {bets.length === 0 ? (
                   <div className="py-3 flex items-center justify-between">
                     <div>
-                      <div className="text-[13.5px] font-semibold text-[#3B82F6]">
+                      <div className="text-[13.5px] font-semibold text-[#38BDF8]">
                         Experience Bonus
                       </div>
-                      <div className="text-[11.5px] text-slate-500 mt-0.5">Betting EXP</div>
+                      <div className="text-[11.5px] text-[#8B97C6] mt-0.5">Betting EXP</div>
                     </div>
                     <div className="text-right font-mono-num">
-                      <div className="font-bold text-[#16A34A]">+{currentExp} EXP</div>
-                      <div className="text-[11px] text-slate-400">VIP{currentVipLevel}</div>
+                      <div className="font-bold text-[#25C16F]">+{currentExp} EXP</div>
+                      <div className="text-[11px] text-[#8B97C6]">VIP{currentVipLevel}</div>
                     </div>
                   </div>
                 ) : (
                   bets.slice(0, 6).map((b) => (
                     <div key={b.id} className="py-2.5 flex items-center justify-between">
                       <div>
-                        <div className="text-[13px] font-semibold text-[#3B82F6]">
+                        <div className="text-[13px] font-semibold text-[#38BDF8]">
                           Experience Bonus
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-[#8B97C6]">
                           Betting EXP · WinGo {b.mode}
                         </div>
                       </div>
                       <div className="text-right font-mono-num">
-                        <div className="font-bold text-[#16A34A]">
+                        <div className="font-bold text-[#25C16F]">
                           +{Math.round(b.amount * 10)} EXP
                         </div>
-                        <div className="text-[11px] text-slate-400">{b.timestamp || 'Today'}</div>
+                        <div className="text-[11px] text-[#8B97C6]">{b.timestamp || 'Today'}</div>
                       </div>
                     </div>
                   ))
                 )}
               </div>
             ) : (
-              <div className="p-4 space-y-2 text-xs text-slate-600 leading-relaxed">
+              <div className="p-4 space-y-2 text-xs text-[#CBD5F5] leading-relaxed">
                 <p>
-                  <strong className="text-slate-900">1. Promotion Standard:</strong> Bet ৳1 = 1 EXP.
+                  <strong className="text-white">1. Promotion Standard:</strong> Bet ৳1 = 1 EXP.
                   Higher EXP unlocks VIP1 through VIP4 rewards automatically.
                 </p>
                 <p>
-                  <strong className="text-slate-900">2. Monthly Settlement:</strong> VIP level rewards
+                  <strong className="text-white">2. Monthly Settlement:</strong> VIP level rewards
                   are settled at 2:00 am on the 1st of every month.
                 </p>
                 <p>
-                  <strong className="text-slate-900">3. Deposit Requirement:</strong> Make a deposit
+                  <strong className="text-white">3. Deposit Requirement:</strong> Make a deposit
                   first to unlock claiming VIP level rewards.
                 </p>
               </div>

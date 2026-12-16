@@ -81,25 +81,25 @@ export const NotificationPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 pb-8">
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-100">
+    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/70">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-slate-100 cursor-pointer"
+            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 text-slate-700" />
+            <ChevronLeft className="w-5 h-5 text-white" />
           </button>
-          <h1 className="text-[17px] font-medium text-slate-900">Notification</h1>
+          <h1 className="text-[17px] font-medium text-white">Notification</h1>
           <span className="w-9" aria-hidden="true" />
         </div>
       </header>
 
       <div className="max-w-4xl mx-auto px-3.5 pt-3 space-y-3">
-        {/* Top 2-Tab Bar matching Screenshot_20261216-190736_50d14b9b.jpg */}
-        <div className="rounded-lg bg-white p-1 grid grid-cols-2 shadow-2xs">
+        {/* Top 2-Tab Bar */}
+        <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/80 p-1 grid grid-cols-2 shadow-sm">
           {(['Notification', 'Information'] as const).map((t) => {
             const active = tab === t;
             return (
@@ -107,10 +107,10 @@ export const NotificationPage: React.FC = () => {
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={`py-2 rounded-md text-[14.5px] font-medium transition-all cursor-pointer ${
+                className={`py-2 rounded-lg text-[14.5px] font-medium transition-all cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#F5C531] to-[#E5B01B] text-white font-semibold'
-                    : 'text-slate-600'
+                    ? 'coral-gradient text-white font-semibold shadow-sm'
+                    : 'text-[#9BA8D6] hover:text-white'
                 }`}
               >
                 {t}
@@ -121,27 +121,27 @@ export const NotificationPage: React.FC = () => {
 
         {/* Message Cards */}
         {visibleItems.length === 0 ? (
-          <div className="rounded-xl bg-white p-10 text-center space-y-2">
+          <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-10 text-center space-y-2">
             <img
               src="/assets/icons/empty_scroll_grey.png"
               alt="No notifications"
-              className="w-44 mx-auto object-contain"
+              className="w-44 mx-auto object-contain opacity-75"
             />
-            <div className="text-xs text-slate-400">No messages</div>
+            <div className="text-xs text-[#9BA8D6]">No messages</div>
           </div>
         ) : (
           <div className="space-y-3">
             {visibleItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.04)] space-y-2"
+                className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-6 h-6 rounded-full bg-[#334155] text-white flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-[#1EA3EC] text-white flex items-center justify-center shrink-0 shadow-sm">
                       <Mail className="w-3.5 h-3.5" />
                     </span>
-                    <div className="text-[15.5px] font-bold text-slate-900 truncate">
+                    <div className="text-[15.5px] font-bold text-white truncate">
                       {item.title}
                     </div>
                   </div>
@@ -149,18 +149,18 @@ export const NotificationPage: React.FC = () => {
                     type="button"
                     onClick={() => handleDelete(item.id)}
                     aria-label="Delete notification"
-                    className="p-1 text-[#E5B01B] hover:bg-amber-50 rounded cursor-pointer shrink-0"
+                    className="p-1 text-[#38BDF8] hover:bg-white/10 rounded cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="text-[12.5px] text-slate-400 font-mono-num">{item.time}</div>
+                <div className="text-[12.5px] text-[#8B97C6] font-mono-num">{item.time}</div>
 
-                <p className="text-[13.5px] text-slate-500 leading-snug pt-0.5">
+                <p className="text-[13.5px] text-[#CBD5F5] leading-snug pt-0.5">
                   {item.body}
                   {item.amount && (
-                    <span className="font-mono-num font-semibold text-[#E5A913]">
+                    <span className="font-mono-num font-semibold text-[#FFD13B]">
                       {item.amount}
                     </span>
                   )}

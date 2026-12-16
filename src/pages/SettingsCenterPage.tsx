@@ -25,8 +25,8 @@ export const SettingsCenterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 pb-8">
-      <header className="sticky top-0 z-30 bg-[#E5BA32] text-white">
+    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#1EA3EC] text-white">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
@@ -42,21 +42,21 @@ export const SettingsCenterPage: React.FC = () => {
       </header>
 
       <div className="max-w-4xl mx-auto">
-        {/* Gold Header Arc matching Screenshot_20261216-190714_c94cef1a.jpg */}
-        <div className="h-24 bg-gradient-to-b from-[#E5BA32] to-[#E8C03C] rounded-b-[26px]" />
+        {/* Royal Blue Header Arc */}
+        <div className="h-24 coral-gradient rounded-b-[26px]" />
 
         <div className="px-3.5 -mt-20 space-y-4">
-          {/* White Profile Card */}
-          <div className="rounded-2xl bg-white px-4 py-4 shadow-[0_2px_12px_rgba(15,23,42,0.06)] divide-y divide-slate-100">
+          {/* Dark Navy Profile Card */}
+          <div className="rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-4 shadow-[0_8px_22px_rgba(4,9,30,0.5)] divide-y divide-white/10">
             <button
               type="button"
               onClick={() => showToast('Avatar updated (Demo)', 'info')}
               className="w-full pb-3.5 flex items-center justify-between cursor-pointer"
             >
               <AnimeAvatar size="lg" />
-              <div className="flex items-center gap-1.5 text-[14px] text-slate-500">
+              <div className="flex items-center gap-1.5 text-[14px] text-[#9BA8D6]">
                 <span>Change avatar</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                <ChevronRight className="w-4 h-4 text-[#8B97C6]" />
               </div>
             </button>
 
@@ -68,22 +68,22 @@ export const SettingsCenterPage: React.FC = () => {
               }}
               className="w-full py-4 flex items-center justify-between cursor-pointer"
             >
-              <span className="text-[15px] text-slate-500">Nickname</span>
-              <div className="flex items-center gap-1.5 text-[15px] font-medium text-slate-900">
+              <span className="text-[15px] text-[#9BA8D6]">Nickname</span>
+              <div className="flex items-center gap-1.5 text-[15px] font-medium text-white">
                 <span>{nickname}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                <ChevronRight className="w-4 h-4 text-[#8B97C6]" />
               </div>
             </button>
 
             <div className="w-full pt-4 pb-1 flex items-center justify-between">
-              <span className="text-[15px] text-slate-500">UID</span>
-              <div className="flex items-center gap-2 text-[15px] font-medium font-mono-num text-slate-900">
+              <span className="text-[15px] text-[#9BA8D6]">UID</span>
+              <div className="flex items-center gap-2 text-[15px] font-medium font-mono-num text-white">
                 <span>{uid}</span>
                 <button
                   type="button"
                   onClick={copyUid}
                   aria-label="Copy UID"
-                  className="p-1 text-[#E5B01B] hover:bg-amber-50 rounded cursor-pointer"
+                  className="p-1 text-[#38BDF8] hover:bg-white/10 rounded cursor-pointer"
                 >
                   <Copy className="w-4 h-4" />
                 </button>
@@ -94,8 +94,8 @@ export const SettingsCenterPage: React.FC = () => {
           {/* Security Information Section */}
           <div className="space-y-3 pt-1">
             <div className="flex items-center gap-2">
-              <span className="w-1 h-4 rounded-full bg-[#E5B01B]" aria-hidden="true" />
-              <h2 className="text-[16px] font-bold text-slate-900">Security information</h2>
+              <span className="w-1 h-4 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+              <h2 className="text-[16px] font-bold text-white">Security information</h2>
             </div>
 
             <button
@@ -104,21 +104,23 @@ export const SettingsCenterPage: React.FC = () => {
                 setPwdDraft('');
                 setModal('password');
               }}
-              className="w-full rounded-2xl bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex items-center justify-between cursor-pointer hover:bg-slate-50"
+              className="w-full rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-3.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] flex items-center justify-between cursor-pointer hover:bg-[#1E2761]"
             >
               <div className="flex items-center gap-3">
-                <img
-                  src="/assets/icons/set_lock_icon.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-9 h-9 rounded-lg object-cover shrink-0"
-                />
-                <span className="text-[15px] font-normal text-slate-900">Login password</span>
+                <div className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 p-1.5 flex items-center justify-center shrink-0">
+                  <img
+                    src="/assets/icons/set_lock_icon.png"
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="text-[15px] font-normal text-white">Login password</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[14px] text-slate-500">
+              <div className="flex items-center gap-1.5 text-[14px] text-[#9BA8D6]">
                 <span>Edit</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                <ChevronRight className="w-4 h-4 text-[#8B97C6]" />
               </div>
             </button>
 
@@ -128,21 +130,23 @@ export const SettingsCenterPage: React.FC = () => {
                 setEmailDraft(boundEmail);
                 setModal('email');
               }}
-              className="w-full rounded-2xl bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex items-center justify-between cursor-pointer hover:bg-slate-50"
+              className="w-full rounded-2xl bg-[#1A2154] border border-[#2B357A]/70 px-4 py-3.5 shadow-[0_6px_18px_rgba(4,9,30,0.45)] flex items-center justify-between cursor-pointer hover:bg-[#1E2761]"
             >
               <div className="flex items-center gap-3">
-                <img
-                  src="/assets/icons/set_mail_icon.png"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="w-9 h-9 rounded-lg object-cover shrink-0"
-                />
-                <span className="text-[15px] font-normal text-slate-900">Bind mailbox</span>
+                <div className="w-10 h-10 rounded-xl bg-[#131A45] border border-[#38BDF8]/30 p-1.5 flex items-center justify-center shrink-0">
+                  <img
+                    src="/assets/icons/set_mail_icon.png"
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="text-[15px] font-normal text-white">Bind mailbox</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[14px] text-slate-500">
+              <div className="flex items-center gap-1.5 text-[14px] text-[#9BA8D6]">
                 <span>{boundEmail || 'to bind'}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                <ChevronRight className="w-4 h-4 text-[#8B97C6]" />
               </div>
             </button>
           </div>

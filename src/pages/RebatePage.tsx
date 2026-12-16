@@ -65,18 +65,18 @@ export const RebatePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 pb-8">
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-100">
+    <div className="min-h-screen bg-[#0F132C] text-white pb-8">
+      <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/70">
         <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Go back"
-            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-slate-100 cursor-pointer"
+            className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 text-slate-700" />
+            <ChevronLeft className="w-5 h-5 text-white" />
           </button>
-          <h1 className="text-[17px] font-medium text-slate-900">Rebate</h1>
+          <h1 className="text-[17px] font-medium text-white">Rebate</h1>
           <span className="w-9" aria-hidden="true" />
         </div>
       </header>
@@ -99,8 +99,8 @@ export const RebatePage: React.FC = () => {
                 onClick={() => setCategory(tab.id)}
                 className={`rounded-xl py-2 px-2 flex flex-col items-center justify-center gap-1 text-[12px] transition-all cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#F5C531] to-[#E5B01B] text-white font-semibold shadow-2xs'
-                    : 'bg-white text-slate-500 hover:bg-slate-50'
+                    ? 'coral-gradient text-white font-semibold shadow-md'
+                    : 'bg-[#1A2154] border border-[#2B357A]/70 text-[#9BA8D6] hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -111,14 +111,14 @@ export const RebatePage: React.FC = () => {
         </div>
 
         {/* All-Total Betting Rebate Summary Card */}
-        <div className="rounded-xl bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.04)] space-y-3">
-          <div className="text-[15px] font-medium text-slate-900">
+        <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3">
+          <div className="text-[15px] font-medium text-white">
             {category}-Total betting rebate
           </div>
 
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E5B01B] px-2.5 py-1 text-[12px] font-medium text-[#E5A913]">
-              <span className="w-4 h-4 rounded-full bg-[#E5B01B] text-white flex items-center justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#38BDF8]/60 bg-[#11163B] px-2.5 py-1 text-[12px] font-medium text-[#60C5FF]">
+              <span className="w-4 h-4 rounded-full bg-[#1EA3EC] text-white flex items-center justify-center">
                 <Check className="w-2.5 h-2.5 stroke-[3]" />
               </span>
               <span>Real-time count</span>
@@ -133,7 +133,7 @@ export const RebatePage: React.FC = () => {
               draggable={false}
               className="w-7 h-7 object-contain"
             />
-            <span className="text-[22px] font-extrabold text-slate-900 font-mono-num">
+            <span className="text-[22px] font-extrabold text-[#FFD13B] font-mono-num">
               {claimable.toFixed(2)}
             </span>
           </div>
@@ -141,27 +141,27 @@ export const RebatePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/vip')}
-            className="w-full rounded-md bg-[#F4F5F7] px-3 py-2 text-left text-[12px] text-slate-500 hover:bg-slate-200/70 cursor-pointer"
+            className="w-full rounded-md bg-[#11163B] border border-[#2B357A]/60 px-3 py-2 text-left text-[12px] text-[#9BA8D6] hover:text-white cursor-pointer"
           >
             Upgrade VIP level to increase rebate rate
           </button>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-lg bg-[#F4F5F7] p-3 space-y-1">
-              <div className="text-[12px] text-slate-500">Today rebate</div>
-              <div className="text-[17px] font-bold text-[#F97316] font-mono-num">
+            <div className="rounded-lg bg-[#11163B] border border-[#2B357A]/60 p-3 space-y-1">
+              <div className="text-[12px] text-[#9BA8D6]">Today rebate</div>
+              <div className="text-[17px] font-bold text-[#FFD13B] font-mono-num">
                 {todayRebate}
               </div>
             </div>
-            <div className="rounded-lg bg-[#F4F5F7] p-3 space-y-1">
-              <div className="text-[12px] text-slate-500">Total rebate</div>
-              <div className="text-[17px] font-bold text-[#F97316] font-mono-num">
+            <div className="rounded-lg bg-[#11163B] border border-[#2B357A]/60 p-3 space-y-1">
+              <div className="text-[12px] text-[#9BA8D6]">Total rebate</div>
+              <div className="text-[17px] font-bold text-[#FFD13B] font-mono-num">
                 {claimedTotal.toFixed(2)}
               </div>
             </div>
           </div>
 
-          <div className="text-[12px] text-slate-500">
+          <div className="text-[12px] text-[#8B97C6]">
             Automatic code washing at 01:00:00 every morning
           </div>
 
@@ -170,8 +170,8 @@ export const RebatePage: React.FC = () => {
             onClick={handleOneClickRebate}
             className={`w-full py-3 rounded-full text-[15px] font-semibold transition-all cursor-pointer ${
               claimable > 0
-                ? 'bg-gradient-to-r from-[#F5C531] to-[#E5B01B] text-white shadow-sm'
-                : 'bg-[#CBD0DC] text-slate-800'
+                ? 'l7-cta-gradient text-white shadow-md hover:opacity-95'
+                : 'bg-[#1E2761] border border-[#2B357A] text-[#9BA8D6]'
             }`}
           >
             One-Click Rebate
@@ -181,51 +181,51 @@ export const RebatePage: React.FC = () => {
         {/* Rebate History */}
         <div className="space-y-2.5">
           <div className="flex items-center gap-2">
-            <span className="w-1 h-4 rounded-full bg-[#E5B01B]" aria-hidden="true" />
-            <h2 className="text-[16px] font-bold text-slate-900">Rebate history</h2>
+            <span className="w-1 h-4 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+            <h2 className="text-[16px] font-bold text-white">Rebate history</h2>
           </div>
 
           {history.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.04)] space-y-3"
+              className="rounded-xl bg-[#1A2154] border border-[#2B357A]/70 p-4 shadow-[0_6px_18px_rgba(4,9,30,0.45)] space-y-3"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <div>
-                  <div className="text-[15px] font-bold text-slate-900">{item.category}</div>
-                  <div className="text-[12px] text-slate-400 font-mono-num mt-0.5">{item.time}</div>
+                  <div className="text-[15px] font-bold text-white">{item.category}</div>
+                  <div className="text-[12px] text-[#8B97C6] font-mono-num mt-0.5">{item.time}</div>
                 </div>
-                <span className="text-[14px] font-medium text-[#16B964]">{item.status}</span>
+                <span className="text-[14px] font-medium text-[#25C16F]">{item.status}</span>
               </div>
 
               <div className="relative pl-6 space-y-2 text-[13.5px]">
                 <span
-                  className="pointer-events-none absolute left-[7px] top-2.5 bottom-2.5 border-l border-dashed border-[#FCA5A5]"
+                  className="pointer-events-none absolute left-[7px] top-2.5 bottom-2.5 border-l border-dashed border-[#38BDF8]/40"
                   aria-hidden="true"
                 />
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#F87171] bg-white flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#11163B] flex items-center justify-center">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   </span>
-                  <span className="text-slate-500">Betting rebate</span>
-                  <span className="font-mono-num text-slate-900">{item.bettingRebate}</span>
+                  <span className="text-[#9BA8D6]">Betting rebate</span>
+                  <span className="font-mono-num text-white">{item.bettingRebate}</span>
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#F87171] bg-white flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#38BDF8] bg-[#11163B] flex items-center justify-center">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                   </span>
-                  <span className="text-slate-500">Rebate rate</span>
-                  <span className="font-mono-num text-[#EF4444]">{item.rate}</span>
+                  <span className="text-[#9BA8D6]">Rebate rate</span>
+                  <span className="font-mono-num text-[#38BDF8]">{item.rate}</span>
                 </div>
 
                 <div className="relative flex items-center justify-between">
-                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#F87171] bg-white flex items-center justify-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                  <span className="absolute -left-6 w-3.5 h-3.5 rounded-full border border-[#FFD13B] bg-[#11163B] flex items-center justify-center">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFD13B]" />
                   </span>
-                  <span className="text-slate-500">Rebate amount</span>
-                  <span className="font-mono-num text-[#F97316]">{item.amount.toFixed(2)}</span>
+                  <span className="text-[#9BA8D6]">Rebate amount</span>
+                  <span className="font-mono-num text-[#FFD13B]">{item.amount.toFixed(2)}</span>
                 </div>
               </div>
             </div>
