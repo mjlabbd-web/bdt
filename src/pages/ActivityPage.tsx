@@ -87,7 +87,7 @@ export const ActivityPage: React.FC = () => {
           <div className="grid grid-cols-4 gap-2 text-center">
             <button
               type="button"
-              onClick={() => claimDemoBonus(25, 'Activity Award')}
+              onClick={() => navigate('/activity-award')}
               className="flex flex-col items-center gap-2 group cursor-pointer"
             >
               <img
@@ -119,7 +119,7 @@ export const ActivityPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => claimDemoBonus(15, 'Betting rebate')}
+              onClick={() => navigate('/rebate')}
               className="flex flex-col items-center gap-2 group cursor-pointer"
             >
               <img
@@ -135,7 +135,7 @@ export const ActivityPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => claimDemoBonus(50, 'Super Jackpot')}
+              onClick={() => navigate('/super-jackpot')}
               className="flex flex-col items-center gap-2 group cursor-pointer"
             >
               <img

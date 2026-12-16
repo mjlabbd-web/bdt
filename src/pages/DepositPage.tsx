@@ -1,13 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
+  AlertTriangle,
   ArrowLeft,
   Check,
+  Clock,
   Copy,
   Gift,
   History,
   RefreshCw,
+  ShieldCheck,
   X,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
 import { PaymentMethodBadge } from '../components/BrandIllustrations';
 import { usePlatform } from '../context/PlatformContext';
@@ -46,6 +51,7 @@ const PRESET_AMOUNTS: Record<DepositMethod, { label: string; value: number }[]> 
 };
 
 export const DepositPage: React.FC = () => {
+  const navigate = useNavigate();
   const { balance, transactions, simulateDeposit, refreshBalance, showToast } = usePlatform();
   const historyRef = useRef<HTMLDivElement | null>(null);
 
@@ -63,6 +69,7 @@ export const DepositPage: React.FC = () => {
   const [trxId, setTrxId] = useState('');
   const [howToTrxOpen, setHowToTrxOpen] = useState(false);
   const [expiryTime, setExpiryTime] = useState<string>('');
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(596);
 
   const activeChannel =
     channels.find((c) => c.id === selectedChannelId) || channels[0];
@@ -70,20 +77,24 @@ export const DepositPage: React.FC = () => {
   const numericAmount = Number(amountInput) || 0;
 
   useEffect(() => {
-    if (gatewayOpen) {
-      const exp = new Date(Date.now() + 10 * 60 * 1000);
-      setExpiryTime(
-        exp.toLocaleString('en-US', {
-          month: '2-digit',
-          day: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true,
-        })
-      );
-    }
+    if (!gatewayOpen) return;
+    const exp = new Date(Date.now() + 10 * 60 * 1000);
+    setExpiryTime(
+      exp.toLocaleString('en-US', {
+        month: '2-digit',
+        day: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      })
+    );
+    setRemainingSeconds(596);
+    const timer = window.setInterval(() => {
+      setRemainingSeconds((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
   }, [gatewayOpen]);
 
   const handleMethodSelect = (next: DepositMethod) => {
@@ -136,14 +147,17 @@ export const DepositPage: React.FC = () => {
 
   // Full Payment Gateway Checkout Screen matching user's Nagad / bKash / USDT screenshots
   if (gatewayOpen) {
-    // 1. NAGAD GATEWAY CHECKOUT (Screenshot_20261216-175944_a986f700.jpg)
+    // 1. NAGAD GATEWAY CHECKOUT (IMG-20261216-WA0012_fce60792.jpg)
     if (method === DepositMethod.NAGAD) {
       const isBn = gatewayLang === 'bn';
       const validTrx = trxId.trim().length >= 8;
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+
       return (
         <div className="min-h-screen bg-[#F5F7FA] text-slate-900 flex flex-col">
-          {/* Green Header */}
-          <div className="bg-gradient-to-b from-[#13B16E] to-[#1FA66D] text-white px-4 pt-3 pb-5 shadow-sm">
+          {/* Orange Rounded Header matching Nagad Checkout Screenshot */}
+          <div className="bg-gradient-to-b from-[#FA842F] via-[#F46D1D] to-[#EC5B13] text-white px-4 pt-3 pb-6 rounded-b-[20px] shadow-sm">
             <div className="max-w-md mx-auto">
               <div className="flex items-center justify-between mb-3">
                 <button
@@ -154,137 +168,207 @@ export const DepositPage: React.FC = () => {
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>{isBn ? 'ফিরে যান' : 'Back'}</span>
                 </button>
-                <div className="inline-flex rounded-full bg-[#0C8250] p-0.5 text-xs font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setGatewayLang('en')}
-                    className={`px-3 py-1 rounded-full cursor-pointer transition-colors ${
-                      !isBn ? 'bg-white text-[#0E925B]' : 'text-white/90'
-                    }`}
-                  >
-                    EN
-                  </button>
+
+                <div className="inline-flex rounded-full bg-white/25 p-0.5 text-xs font-bold">
                   <button
                     type="button"
                     onClick={() => setGatewayLang('bn')}
                     className={`px-3 py-1 rounded-full cursor-pointer transition-colors ${
-                      isBn ? 'bg-white text-[#0E925B]' : 'text-white/90'
+                      isBn ? 'bg-white text-[#EC5B13]' : 'text-white'
                     }`}
                   >
                     বাং
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setGatewayLang('en')}
+                    className={`px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                      !isBn ? 'bg-white text-[#EC5B13]' : 'text-white'
+                    }`}
+                  >
+                    EN
+                  </button>
                 </div>
               </div>
 
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-sm font-bold">BDT</span>
-                <span className="text-3xl font-extrabold font-mono-num">
-                  {numericAmount.toFixed(2)}
-                </span>
+              <div className="text-center space-y-1.5">
+                <div className="text-[13px] text-white/95 font-medium">
+                  {isBn ? 'পেমেন্টের পরিমাণ' : 'Payment Amount'}
+                </div>
+
+                <div className="flex items-center justify-center gap-2.5">
+                  <span className="text-[32px] font-extrabold font-mono-num tracking-tight leading-none">
+                    BDT {numericAmount.toFixed(2)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyWallet(numericAmount.toFixed(2))}
+                    aria-label="Copy payment amount"
+                    className="w-8 h-8 rounded-lg bg-white/25 hover:bg-white/35 flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                  >
+                    <Copy className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+
+                <div className="inline-flex items-center justify-center gap-1.5 text-[13px] text-white/95 font-medium pt-0.5 font-mono-num">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>
+                    {isBn ? `বাকি সময় 00:${mins}:${secs}` : `Remaining time 00:${mins}:${secs}`}
+                  </span>
+                </div>
               </div>
-              <p className="text-xs text-white/95 mt-1 font-medium">
-                {isBn ? 'কম বা বেশি সেন্ড মানি করবেন না' : 'Do not send more or less money'}
-              </p>
             </div>
           </div>
 
           <form
             onSubmit={handleConfirmGateway}
-            className="flex-1 max-w-md w-full mx-auto px-4 py-4 space-y-4"
+            className="flex-1 max-w-md w-full mx-auto px-3.5 py-4 space-y-4"
           >
-            {/* Soft Yellow Warning Box */}
-            <div className="rounded-xl bg-[#FDF7DF] border border-[#F5E6AD] px-4 py-3 text-[13px] font-medium text-[#7A5D12] leading-snug">
-              {isBn
-                ? `আপনি যদি টাকার পরিমাণ পরিবর্তন করেন (BDT ${numericAmount.toFixed(2)}), আপনি ক্রেডিট পেতে সক্ষম হবেন না।`
-                : `If you change the money amount (BDT ${numericAmount.toFixed(2)}), you will not be able to receive credit.`}
+            {/* Recipient Nagad Personal Box */}
+            <div className="rounded-xl bg-[#FFF6F2] border border-[#FFE1D4] px-3.5 py-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src="/assets/icons/nagad_inline_logo.png"
+                  alt="Nagad"
+                  draggable={false}
+                  className="w-10 h-10 object-contain rounded-lg shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="text-[12px] font-medium text-[#D95C22]">
+                    {isBn ? 'প্রাপক · Nagad পার্সোনাল' : 'Recipient · Nagad Personal'}
+                  </div>
+                  <div className="text-[20px] font-extrabold font-mono-num text-slate-900 tracking-wide leading-tight">
+                    {activeChannel.walletNo}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleCopyWallet(activeChannel.walletNo)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#F59E6C] px-3.5 py-1.5 text-[13px] font-bold text-[#E25A14] hover:bg-orange-50 active:scale-95 transition-transform shrink-0 cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>{isBn ? 'কপি' : 'Copy'}</span>
+              </button>
             </div>
 
-            {/* Red/Orange NAGAD Deposit Banner */}
-            <div className="rounded-xl bg-[#ED4436] px-4 py-3 flex items-center gap-3.5 shadow-sm">
-              <img
-                src="/assets/icons/pay_nagad_badge.png"
-                alt="Nagad"
-                draggable={false}
-                className="w-11 h-11 rounded-xl bg-white object-contain p-0.5 shrink-0"
-              />
-              <span className="text-white text-lg font-extrabold tracking-wide">
-                NAGAD Deposit
+            {/* Select Payment Method in Nagad (3 cropped tiles) */}
+            <div className="space-y-2.5">
+              <div className="text-[14px] font-bold text-slate-800">
+                {isBn ? 'Nagad-এ পেমেন্ট মেথড নির্বাচন করুন' : 'Select payment method in Nagad'}
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="flex flex-col items-center gap-1.5">
+                  <img
+                    src="/assets/icons/nagad_send_money.png"
+                    alt="Send Money"
+                    draggable={false}
+                    className="w-16 h-16 rounded-2xl object-cover shadow-sm"
+                  />
+                  <span className="text-[13px] font-bold text-slate-900">
+                    {isBn ? 'সেন্ড মানি' : 'Send Money'}
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center gap-1.5 opacity-80">
+                  <img
+                    src="/assets/icons/nagad_cash_out.png"
+                    alt="Cash Out"
+                    draggable={false}
+                    className="w-16 h-16 rounded-2xl object-cover"
+                  />
+                  <span className="text-[13px] font-medium text-slate-400">
+                    {isBn ? 'ক্যাশ আউট' : 'Cash Out'}
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center gap-1.5 opacity-80">
+                  <img
+                    src="/assets/icons/nagad_add_money.png"
+                    alt="Add Money"
+                    draggable={false}
+                    className="w-16 h-16 rounded-2xl object-cover"
+                  />
+                  <span className="text-[13px] font-medium text-slate-400">
+                    {isBn ? 'অ্যাড মানি' : 'Add Money'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Soft Peach Info Alert */}
+            <div className="rounded-xl bg-[#FFF1EA] border border-[#FFE0D0] px-3.5 py-2.5 flex items-center gap-2.5 text-[13px] text-[#C84B14]">
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#EC5B13]" />
+              <span>
+                {isBn ? (
+                  <>
+                    অনুগ্রহ করে <strong className="font-extrabold">সেন্ড মানি</strong> ব্যবহার করে টাকা পাঠান।
+                  </>
+                ) : (
+                  <>
+                    Please send money using <strong className="font-extrabold">Send Money</strong>.
+                  </>
+                )}
               </span>
             </div>
 
-            {/* Wallet No */}
-            <div className="space-y-1.5">
-              <div className="text-[14px] font-bold text-slate-900">
-                Wallet No <span className="text-red-500">*</span>
-              </div>
-              <p className="text-[12.5px] text-slate-500">
-                {isBn
-                  ? 'এই NAGAD নাম্বারে শুধুমাত্র সেন্ড মানি গ্রহণ করা হয়'
-                  : 'Only Send Money is accepted on this NAGAD number'}
-              </p>
-              <div className="rounded-xl bg-white border border-slate-200 px-4 py-3 flex items-center justify-between shadow-2xs">
-                <span className="text-[17px] font-extrabold font-mono-num text-slate-900 tracking-wide">
-                  {activeChannel.walletNo}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopyWallet(activeChannel.walletNo)}
-                  aria-label="Copy Nagad Wallet Number"
-                  className="p-2 rounded-lg border border-emerald-500/40 text-emerald-600 hover:bg-emerald-50 active:scale-95 transition-transform cursor-pointer"
-                >
-                  <Copy className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            {/* Transaction ID Card */}
+            <div className="rounded-2xl bg-white border border-slate-100 p-4 shadow-2xs space-y-3">
+              <label className="block text-[14px] font-bold text-slate-800">
+                {isBn ? 'লেনদেন আইডি' : 'Transaction ID'}
+              </label>
 
-            {/* TrxID Field */}
-            <div className="space-y-1.5">
-              <div className="text-[14px] font-bold text-slate-900">
-                {isBn ? 'সেন্ড মানি TrxID নাম্বারটি লিখুন' : 'Enter Send Money TrxID Number'}{' '}
-                <span className="text-red-500">{isBn ? '(প্রয়োজন)' : '(Required)'}</span>
-              </div>
-              <p className="text-[12.5px] font-semibold text-[#D93829] leading-snug">
-                {isBn
-                  ? 'লেনদেন আইডি সঠিকভাবে পূরণ করতে হবে, অন্যথায় ক্রেডিট পেতে ব্যর্থ হবেন।'
-                  : 'Transaction ID must be filled accurately, otherwise you will fail to receive credit.'}
-              </p>
               <input
                 type="text"
                 value={trxId}
                 onChange={(e) => setTrxId(e.target.value)}
                 placeholder={
-                  isBn
-                    ? 'NAGAD TrxID (৮-৯টি সংখ্যা/অক্ষর)'
-                    : 'NAGAD TrxID (8-9 characters)'
+                  isBn ? 'লেনদেন আইডি (যেমন 73V36DXK)' : 'Transaction ID (e.g. 73V36DXK)'
                 }
-                className="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-[15px] font-semibold font-mono-num text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#13B16E]"
+                className="w-full rounded-xl bg-white border border-slate-200 px-3.5 py-3 text-[15px] font-semibold font-mono-num text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#EC5B13]"
               />
+
+              <button
+                type="submit"
+                className={`w-full py-3.5 rounded-xl text-[15px] font-extrabold text-white shadow-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  validTrx
+                    ? 'bg-gradient-to-r from-[#FA7D2B] to-[#EC5B13] hover:opacity-95 active:scale-[0.99]'
+                    : 'bg-gradient-to-r from-[#FA7D2B] to-[#EC5B13] opacity-90'
+                }`}
+              >
+                <Check className="w-4 h-4 stroke-[3]" />
+                <span>{isBn ? 'জমা দিন' : 'Submit'}</span>
+              </button>
             </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className={`w-full py-3.5 rounded-full text-base font-extrabold text-white shadow-sm transition-all cursor-pointer ${
-                validTrx
-                  ? 'bg-[#13B16E] hover:bg-[#0F9B5F] active:scale-[0.99]'
-                  : 'bg-[#94DEC1] hover:bg-[#7ED5B3]'
-              }`}
-            >
-              {isBn ? 'নিশ্চিত' : 'Confirm'}
-            </button>
-
-            <div className="text-center text-[11px] text-slate-500 font-medium">
-              Channel: {activeChannel.name} (Demo Gateway)
+            {/* 100% Secure Payment */}
+            <div className="flex items-center justify-center gap-1.5 text-[13px] font-bold text-[#EC5B13]">
+              <ShieldCheck className="w-4 h-4 fill-[#EC5B13] text-white" />
+              <span>{isBn ? '১০০% নিরাপদ পেমেন্ট' : '100% Secure Payment'}</span>
             </div>
 
-            {/* Bottom Nagad Send Money Visual Guide */}
-            <div className="pt-2">
-              <img
-                src="/assets/icons/pay_nagad_guide.png"
-                alt="Nagad Send Money Guide"
-                draggable={false}
-                className="w-full h-auto rounded-lg"
-              />
+            {/* Bottom Important Notice */}
+            <div className="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 space-y-1.5 text-[13px] text-[#78350F]">
+              <div className="flex items-center gap-1.5 font-extrabold text-[#92400E]">
+                <AlertTriangle className="w-4 h-4 text-[#D97706]" />
+                <span>{isBn ? 'গুরুত্বপূর্ণ' : 'Important'}</span>
+              </div>
+              <p className="leading-relaxed">
+                {isBn ? (
+                  <>
+                    <strong className="font-bold">ভুল লেনদেন আইডি দেবেন না।</strong> Nagad-এ টাকা পাঠানো
+                    সম্পন্ন হলে একটি লেনদেন নম্বর তৈরি হয়। এটি হুবহু কপি করে দিন —
+                  </>
+                ) : (
+                  <>
+                    <strong className="font-bold">Do not enter an invalid Transaction ID.</strong> Once
+                    payment is completed in Nagad, a transaction number is generated. Copy and enter
+                    it exactly —
+                  </>
+                )}
+              </p>
             </div>
           </form>
         </div>
@@ -602,9 +686,7 @@ export const DepositPage: React.FC = () => {
             </div>
             <button
               type="button"
-              onClick={() =>
-                historyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }
+              onClick={() => navigate('/deposit-history')}
               className="text-xs font-semibold text-white/95 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full cursor-pointer"
             >
               Deposit history

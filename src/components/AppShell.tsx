@@ -95,6 +95,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
     { to: '/deposit', label: 'Deposit Funds', icon: ArrowDownCircle },
     { to: '/withdraw', label: 'Withdraw', icon: ArrowUpCircle },
     { to: '/vip', label: 'VIP Club', icon: Crown },
+    { to: '/customer-service', label: 'Customer Service', icon: Headphones },
   ];
 
   return (
@@ -252,7 +253,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
                 </button>
                 <button
                   type="button"
-                  onClick={() => setNotifOpen(true)}
+                  onClick={() => navigate('/notifications')}
                   aria-label="Notifications"
                   className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
                 >
@@ -260,7 +261,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, 
                 </button>
                 <button
                   type="button"
-                  onClick={() => showToast('24/7 Demo Customer Support online.', 'info')}
+                  onClick={() => navigate('/customer-service')}
                   aria-label="Customer Service"
                   className="min-h-[40px] min-w-[36px] flex items-center justify-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
                 >

@@ -6,13 +6,24 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PlatformProvider } from './context/PlatformContext';
 import { AccountPage } from './pages/AccountPage';
+import { ActivityAwardPage } from './pages/ActivityAwardPage';
 import { ActivityPage } from './pages/ActivityPage';
 import { AttendancePage } from './pages/AttendancePage';
 import { AuthPage } from './pages/AuthPage';
+import { CouponsPage } from './pages/CouponsPage';
+import { CustomerServicePage } from './pages/CustomerServicePage';
+import { DepositHistoryPage } from './pages/DepositHistoryPage';
 import { DepositPage } from './pages/DepositPage';
+import { GameStatisticsPage } from './pages/GameStatisticsPage';
 import { GiftPage } from './pages/GiftPage';
 import { HomePage } from './pages/HomePage';
+import { LanguagePage } from './pages/LanguagePage';
+import { LiveChatPage } from './pages/LiveChatPage';
+import { NotificationPage } from './pages/NotificationPage';
 import { PromotionPage } from './pages/PromotionPage';
+import { RebatePage } from './pages/RebatePage';
+import { SettingsCenterPage } from './pages/SettingsCenterPage';
+import { SuperJackpotPage } from './pages/SuperJackpotPage';
 import { VipPage } from './pages/VipPage';
 import { WalletPage } from './pages/WalletPage';
 import { WinGoPage } from './pages/WinGoPage';
@@ -34,6 +45,17 @@ export default function App() {
             <Route path="/deposit" element={<DepositPage />} />
             <Route path="/withdraw" element={<WithdrawPage />} />
             <Route path="/vip" element={<VipPage />} />
+            <Route path="/customer-service" element={<CustomerServicePage />} />
+            <Route path="/livechat" element={<LiveChatPage />} />
+            <Route path="/language" element={<LanguagePage />} />
+            <Route path="/game-statistics" element={<GameStatisticsPage />} />
+            <Route path="/coupons" element={<CouponsPage />} />
+            <Route path="/deposit-history" element={<DepositHistoryPage />} />
+            <Route path="/activity-award" element={<ActivityAwardPage />} />
+            <Route path="/super-jackpot" element={<SuperJackpotPage />} />
+            <Route path="/rebate" element={<RebatePage />} />
+            <Route path="/settings" element={<SettingsCenterPage />} />
+            <Route path="/notifications" element={<NotificationPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

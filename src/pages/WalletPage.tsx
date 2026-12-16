@@ -186,7 +186,7 @@ export const WalletPage: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => scrollToHistory('deposit')}
+                onClick={() => navigate('/deposit-history')}
                 className="flex flex-col items-center gap-2 active:scale-95 transition-transform cursor-pointer"
               >
                 <img

@@ -22,13 +22,13 @@ export interface DepositChannel {
 
 export const DEPOSIT_CHANNELS: DepositChannel[] = [
   // Nagad (7 channels matching screenshot)
-  { id: 'popopay-psna', name: 'PopoPay-PSNA', range: 'Balance:100 - 25K', min: 100, max: 25000, walletNo: '01616876603', method: DepositMethod.NAGAD },
-  { id: 'onepay-psna', name: 'ONEPAY-PSNA', range: 'Balance:100 - 30K', min: 100, max: 30000, walletNo: '01616876603', method: DepositMethod.NAGAD },
-  { id: 'rolezpayps-na', name: 'RolezPayPS-NA', range: 'Balance:1000 - 20K', min: 1000, max: 20000, walletNo: '01616876603', method: DepositMethod.NAGAD },
-  { id: 'oppay-na', name: 'OPPAY-NA', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
-  { id: 'gopay-na', name: 'GOPAY-NA', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
-  { id: 'gopayps-nagad', name: 'GoPayPS-NAGAD', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
-  { id: 'ttpay-nagad', name: 'TTPay-NAGAD', range: 'Balance:200 - 50K', min: 200, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'popopay-psna', name: 'PopoPay-PSNA', range: 'Balance:100 - 25K', min: 100, max: 25000, walletNo: '01603984471', method: DepositMethod.NAGAD },
+  { id: 'onepay-psna', name: 'ONEPAY-PSNA', range: 'Balance:100 - 30K', min: 100, max: 30000, walletNo: '01603984471', method: DepositMethod.NAGAD },
+  { id: 'rolezpayps-na', name: 'RolezPayPS-NA', range: 'Balance:1000 - 20K', min: 1000, max: 20000, walletNo: '01603984471', method: DepositMethod.NAGAD },
+  { id: 'oppay-na', name: 'OPPAY-NA', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01603984471', method: DepositMethod.NAGAD },
+  { id: 'gopay-na', name: 'GOPAY-NA', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01603984471', method: DepositMethod.NAGAD },
+  { id: 'gopayps-nagad', name: 'GoPayPS-NAGAD', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01603984471', method: DepositMethod.NAGAD },
+  { id: 'ttpay-nagad', name: 'TTPay-NAGAD', range: 'Balance:200 - 50K', min: 200, max: 50000, walletNo: '01603984471', method: DepositMethod.NAGAD },
 
   // bKash (7 channels matching screenshot)
   { id: 'oppay-bk', name: 'OPPAY-BK', range: 'Balance:300 - 30K', min: 300, max: 30000, walletNo: '01604209009', method: DepositMethod.BKASH },

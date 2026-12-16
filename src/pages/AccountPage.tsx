@@ -272,7 +272,7 @@ export const AccountPage: React.FC = () => {
             {/* 1. Game History */}
             <button
               type="button"
-              onClick={() => setSheet('statistics')}
+              onClick={() => navigate('/game-statistics')}
               className="rounded-xl bg-[#1A2153] border border-[#2B357A]/60 px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
             >
               <img
@@ -312,7 +312,7 @@ export const AccountPage: React.FC = () => {
             {/* 3. Deposit */}
             <button
               type="button"
-              onClick={() => setSheet('depositHistory')}
+              onClick={() => navigate('/deposit-history')}
               className="rounded-xl bg-[#1A2153] border border-[#2B357A]/60 px-3 py-3 flex items-center gap-2.5 text-left hover:bg-[#212A66] active:scale-[0.99] transition-all cursor-pointer"
             >
               <img
@@ -357,7 +357,7 @@ export const AccountPage: React.FC = () => {
             {/* 1. Notification */}
             <button
               type="button"
-              onClick={() => setSheet('notification')}
+              onClick={() => navigate('/notifications')}
               className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -402,7 +402,7 @@ export const AccountPage: React.FC = () => {
             {/* 3. My Top-Up Coupons */}
             <button
               type="button"
-              onClick={() => setSheet('coupons')}
+              onClick={() => navigate('/coupons')}
               className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -421,7 +421,7 @@ export const AccountPage: React.FC = () => {
             {/* 4. Game statistics */}
             <button
               type="button"
-              onClick={() => setSheet('statistics')}
+              onClick={() => navigate('/game-statistics')}
               className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -438,7 +438,7 @@ export const AccountPage: React.FC = () => {
             {/* 5. Language */}
             <button
               type="button"
-              onClick={() => setSheet('language')}
+              onClick={() => navigate('/language')}
               className="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
@@ -467,7 +467,7 @@ export const AccountPage: React.FC = () => {
             <div className="grid grid-cols-3 gap-y-5 gap-x-2 text-center">
               <button
                 type="button"
-                onClick={() => setSheet('settings')}
+                onClick={() => navigate('/settings')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
                 <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
@@ -511,7 +511,7 @@ export const AccountPage: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => setSheet('support')}
+                onClick={() => navigate('/customer-service')}
                 className="flex flex-col items-center gap-2 py-1 rounded-xl hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
               >
                 <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
