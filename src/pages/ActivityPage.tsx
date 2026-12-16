@@ -6,22 +6,28 @@ import { usePlatform } from '../context/PlatformContext';
 
 const ACTIVITY_BONUS_BANNERS = [
   {
-    id: 'fast-deposit' as const,
-    image: '/assets/banners/activity_fast_deposit.png',
-    alt: 'L7lotrry FAST DEPOSIT Bonus - Claim It Right Away',
-    caption: 'Tutorial AR Wallet How To Buy & Sell ARB Coins',
+    id: 'ads-fund' as const,
+    image: '/assets/aistudio/IMG-20261216-WA0023_3bc0c01b.jpg',
+    alt: 'L7 LOTTERY ADS FUND - Become BIG Agent in L7 LOTTERY!',
+    caption: 'L7 LOTTERY ADS FUND · Become BIG Agent',
   },
   {
-    id: 'salary-system' as const,
-    image: '/assets/banners/activity_salary_system.png',
-    alt: 'Best Salary System TG Win - Guaranteed Prize',
-    caption: 'ARBET 8,000.00 INR GUARANTEED PRIZE',
+    id: 'wingo-6wins' as const,
+    image: '/assets/aistudio/IMG-20261216-WA0019_a91650e8.jpg',
+    alt: 'WinGo Bonus Consecutive 6 Wins Get 250',
+    caption: 'WINGO BONUS · Consecutive 6 Wins Get ৳250',
   },
   {
-    id: 'referral-bonus' as const,
-    image: '/assets/banners/activity_referral_bonus.png',
-    alt: "L7lotrry Referral's First Deposit Bonus Maximum Reward ৳5,800",
-    caption: 'CROSS-THE-ROAD CHALLENGE',
+    id: 'loss-bonus' as const,
+    image: '/assets/aistudio/IMG-20261216-WA0022_e5ec0b1f.jpg',
+    alt: 'L7 LOTTERY 15% Loss Bonus',
+    caption: 'L7 LOTTERY · 15% Loss Bonus',
+  },
+  {
+    id: 'weekly-bonus' as const,
+    image: '/assets/aistudio/IMG-20261216-WA0020_121d264b.jpg',
+    alt: 'L7 LOTTERY Weekly Bonus',
+    caption: 'L7 LOTTERY · Weekly Bonus',
   },
 ];
 
@@ -33,7 +39,7 @@ export const ActivityPage: React.FC = () => {
   const [giftModalOpen, setGiftModalOpen] = useState(false);
   const [attendanceOpen, setAttendanceOpen] = useState(false);
   const [bannerSheet, setBannerSheet] = useState<
-    null | 'fast-deposit' | 'salary-system' | 'referral-bonus'
+    null | 'ads-fund' | 'wingo-6wins' | 'loss-bonus' | 'weekly-bonus'
   >(null);
   const [giftCode, setGiftCode] = useState('L7GIFT88');
   const [checkedInToday, setCheckedInToday] = useState(false);
@@ -302,53 +308,16 @@ export const ActivityPage: React.FC = () => {
         </div>
       </ModalSheet>
 
-      {/* Fast Deposit Bonus Sheet */}
+      {/* L7 ADS FUND Sheet */}
       <ModalSheet
-        open={bannerSheet === 'fast-deposit'}
+        open={bannerSheet === 'ads-fund'}
         onClose={() => setBannerSheet(null)}
-        title="Fast Deposit Bonus"
+        title="L7 LOTTERY ADS FUND"
       >
         <div className="space-y-3 text-xs text-slate-300">
           <p>
-            Complete a fast demo deposit or bind your E-Wallet details to collect instant Fast
-            Deposit rewards.
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setBannerSheet(null);
-                navigate('/deposit');
-              }}
-              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
-            >
-              Go to Deposit
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (claimDemoBonus(100, 'Fast Deposit Bonus')) {
-                  setBannerSheet(null);
-                }
-              }}
-              className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
-            >
-              Collect ৳100 Demo
-            </button>
-          </div>
-        </div>
-      </ModalSheet>
-
-      {/* Best Salary System TG Win Sheet */}
-      <ModalSheet
-        open={bannerSheet === 'salary-system'}
-        onClose={() => setBannerSheet(null)}
-        title="Best Salary System TG Win"
-      >
-        <div className="space-y-3 text-xs text-slate-300">
-          <p>
-            Daily and weekly agent salary payouts with guaranteed demo prize milestones up to
-            ৳8,000.00.
+            Become a BIG Agent in L7 LOTTERY and earn tiered invite rewards from 10 invites (৳1,000)
+            up to 200 invites (৳25,000).
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -364,7 +333,80 @@ export const ActivityPage: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                if (claimDemoBonus(150, 'Salary System Bonus')) {
+                if (claimDemoBonus(100, 'ADS Fund Agent Bonus')) {
+                  setBannerSheet(null);
+                }
+              }}
+              className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
+            >
+              Claim ৳100 Demo
+            </button>
+          </div>
+        </div>
+      </ModalSheet>
+
+      {/* WinGo Consecutive 6 Wins Bonus Sheet */}
+      <ModalSheet
+        open={bannerSheet === 'wingo-6wins'}
+        onClose={() => setBannerSheet(null)}
+        title="WinGo Bonus · Consecutive 6 Wins"
+      >
+        <div className="space-y-3 text-xs text-slate-300">
+          <p>
+            Minimum bet 20TK in WinGo Game. Win 6 consecutive rounds on the same day to claim ৳250
+            bonus.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setBannerSheet(null);
+                navigate('/wingo');
+              }}
+              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
+            >
+              Play WinGo
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (claimDemoBonus(250, 'WinGo 6 Consecutive Wins Bonus')) {
+                  setBannerSheet(null);
+                }
+              }}
+              className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
+            >
+              Claim ৳250 Demo
+            </button>
+          </div>
+        </div>
+      </ModalSheet>
+
+      {/* 15% Loss Bonus Sheet */}
+      <ModalSheet
+        open={bannerSheet === 'loss-bonus'}
+        onClose={() => setBannerSheet(null)}
+        title="L7 LOTTERY · 15% Loss Bonus"
+      >
+        <div className="space-y-3 text-xs text-slate-300">
+          <p>
+            Get 15% Loss Bonus recovery on qualifying gameplay rounds to keep playing with confidence.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setBannerSheet(null);
+                navigate('/deposit');
+              }}
+              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
+            >
+              Go to Deposit
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (claimDemoBonus(150, '15% Loss Bonus')) {
                   setBannerSheet(null);
                 }
               }}
@@ -376,38 +418,38 @@ export const ActivityPage: React.FC = () => {
         </div>
       </ModalSheet>
 
-      {/* Referral's First Deposit Bonus Sheet */}
+      {/* Weekly Bonus Sheet */}
       <ModalSheet
-        open={bannerSheet === 'referral-bonus'}
+        open={bannerSheet === 'weekly-bonus'}
         onClose={() => setBannerSheet(null)}
-        title="Referral's First Deposit Bonus"
+        title="L7 LOTTERY · Weekly Bonus"
       >
         <div className="space-y-3 text-xs text-slate-300">
           <p>
-            Invite friends to LOTTERY7 and unlock up to ৳5,800 maximum referral bonus on qualifying
-            first deposits.
+            Weekly Deposit Bonus claimed every Monday: ৳2,000–4,999 → ৳250, ৳5,000–10,999 → ৳750,
+            ৳11,000+ → ৳1,500.
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => {
                 setBannerSheet(null);
-                navigate('/promotion');
+                navigate('/deposit');
               }}
               className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
             >
-              Copy Invite Link
+              Go to Deposit
             </button>
             <button
               type="button"
               onClick={() => {
-                if (claimDemoBonus(200, 'Referral First Deposit Bonus')) {
+                if (claimDemoBonus(250, 'Weekly Bonus')) {
                   setBannerSheet(null);
                 }
               }}
               className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
             >
-              Claim ৳200 Demo
+              Claim ৳250 Demo
             </button>
           </div>
         </div>

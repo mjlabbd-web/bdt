@@ -12,7 +12,7 @@ import {
 import { usePlatform } from '../context/PlatformContext';
 import { WinGoMode } from '../types/platform';
 
-const PARTNER_BANNER_URL = '/assets/aistudio/IMG_20261208_231002_272_14b403ca.jpg';
+const HOME_BANNER_URL = '/assets/aistudio/IMG-20261216-WA0024_4a6a2808.jpg';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -28,10 +28,10 @@ export const HomePage: React.FC = () => {
           className="w-full rounded-2xl overflow-hidden shadow-md border border-[#2B357A]/80 bg-[#0F172A] block cursor-pointer active:scale-[0.99] transition-transform"
         >
           <img
-            src={PARTNER_BANNER_URL}
-            alt="LOTTERY7 Partner Rewards"
+            src={HOME_BANNER_URL}
+            alt="L7 LOTTERY Welcome Banner"
             referrerPolicy="no-referrer"
-            className="w-full h-40 sm:h-52 object-cover object-[center_82%] select-none"
+            className="w-full h-auto block select-none"
             draggable={false}
           />
         </button>
