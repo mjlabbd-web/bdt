@@ -1,12 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  ArrowDownCircle,
-  ArrowLeftRight,
-  ArrowUpCircle,
-  ChevronRight,
-  Wallet,
-} from 'lucide-react';
+import { ChevronRight, Wallet } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { PaymentMethodBadge } from '../components/BrandIllustrations';
 import { usePlatform } from '../context/PlatformContext';
@@ -14,8 +8,45 @@ import { TransactionType, WithdrawMethod } from '../types/platform';
 
 const PRESET_WITHDRAW = [100, 500, 2000, 5000, 10000, 15000, 20000, 25000];
 
+const WalletRing: React.FC<{ percent: number }> = ({ percent }) => {
+  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const offset = c - (clamped / 100) * c;
+
+  return (
+    <div className="relative w-22 h-22 mx-auto flex items-center justify-center">
+      <svg viewBox="0 0 84 84" className="w-22 h-22 -rotate-90" aria-hidden="true">
+        <circle
+          cx="42"
+          cy="42"
+          r={r}
+          fill="none"
+          stroke="#35408E"
+          strokeWidth="7.5"
+        />
+        {clamped > 0 && (
+          <circle
+            cx="42"
+            cy="42"
+            r={r}
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth="7.5"
+            strokeLinecap="round"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+          />
+        )}
+      </svg>
+      <span className="absolute text-[15px] font-bold text-white font-mono-num">{clamped}%</span>
+    </div>
+  );
+};
+
 export const WalletPage: React.FC = () => {
   const navigate = useNavigate();
+  const historyRef = useRef<HTMLDivElement | null>(null);
   const {
     balance,
     thirdPartyBalance,
@@ -35,6 +66,10 @@ export const WalletPage: React.FC = () => {
   const depositHistory = transactions.filter((t) => t.type === TransactionType.DEPOSIT);
   const withdrawHistory = transactions.filter((t) => t.type === TransactionType.WITHDRAW);
 
+  const totalCombined = balance + thirdPartyBalance;
+  const mainPct = totalCombined > 0 ? Math.round((balance / totalCombined) * 100) : 0;
+  const thirdPct = totalCombined > 0 ? Math.round((thirdPartyBalance / totalCombined) * 100) : 0;
+
   const handleQuickWithdraw = () => {
     const val = Number(quickAmount);
     const res = simulateWithdraw(val, WithdrawMethod.BKASH, boundBkash);
@@ -45,32 +80,44 @@ export const WalletPage: React.FC = () => {
     setQuickAmount('0');
   };
 
+  const scrollToHistory = (tab: 'deposit' | 'withdraw') => {
+    setHistoryTab(tab);
+    historyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const formattedBalance = balance.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
   return (
-    <AppShell>
-      <div className="pb-6">
-        {/* Coral-Red Wallet Header */}
-        <div className="coral-gradient px-4 pt-3 pb-6 text-white text-center space-y-3 rounded-b-3xl">
+    <AppShell showBack headerTitle="Wallet">
+      <div className="pb-8 bg-[#0F132C]">
+        {/* Blue Gradient Wallet Hero matching screenshot */}
+        <div className="bg-gradient-to-b from-[#1AA6E8] to-[#1A4FA8] px-4 pt-3 pb-5 text-white text-center space-y-3">
           <div className="flex items-center justify-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
-              <Wallet className="w-4 h-4" />
+            <span className="w-7 h-7 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center">
+              <Wallet className="w-4 h-4 text-white" />
             </span>
-            <span className="text-base font-bold">Wallet</span>
+            <span className="text-[15px] font-medium">Wallet</span>
           </div>
 
           <div>
-            <div className="text-3xl font-extrabold font-mono-num">৳{balance.toFixed(2)}</div>
-            <div className="text-xs text-white/85 mt-0.5">Total balance</div>
+            <div className="text-[28px] font-extrabold font-mono-num leading-tight">
+              ৳{formattedBalance}
+            </div>
+            <div className="text-[12px] text-white/90 mt-0.5">Total balance</div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 pt-1">
-            <div className="border-r border-white/20">
-              <div className="text-base font-extrabold font-mono-num">
+            <div className="border-r border-white/25 pr-2">
+              <div className="text-[15px] font-bold font-mono-num">
                 {totalWithdrawAmount.toLocaleString()}
               </div>
               <div className="text-[11px] text-white/85">Total Withdrawal Amount</div>
             </div>
-            <div>
-              <div className="text-base font-extrabold font-mono-num">
+            <div className="pl-2">
+              <div className="text-[15px] font-bold font-mono-num">
                 {totalDepositAmount.toLocaleString()}
               </div>
               <div className="text-[11px] text-white/85">Total deposit amount</div>
@@ -78,73 +125,146 @@ export const WalletPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-3 -mt-3 space-y-3">
-          {/* Main Wallet & Third Party Wallet Card */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3">
+        <div className="px-3 pt-3 space-y-3">
+          {/* Main Wallet & 3rd Party Wallet Dark Navy Card matching screenshot */}
+          <div className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 space-y-4">
             <div className="grid grid-cols-2 gap-3 text-center">
-              <div className="rounded-xl bg-[#F6F7FC] p-3">
-                <div className="text-base font-extrabold text-slate-900 font-mono-num">
+              <div className="space-y-1.5">
+                <WalletRing percent={mainPct} />
+                <div className="text-[14px] font-bold text-white font-mono-num">
                   ৳{balance.toFixed(2)}
                 </div>
-                <div className="text-[11px] font-semibold text-slate-500 mt-0.5">Main wallet</div>
+                <div className="text-[12px] text-[#B8C5EE]">Main wallet</div>
               </div>
-              <div className="rounded-xl bg-[#F6F7FC] p-3">
-                <div className="text-base font-extrabold text-slate-900 font-mono-num">
+              <div className="space-y-1.5">
+                <WalletRing percent={thirdPct} />
+                <div className="text-[14px] font-bold text-white font-mono-num">
                   ৳{thirdPartyBalance.toFixed(2)}
                 </div>
-                <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
-                  Third party wallet
-                </div>
+                <div className="text-[12px] text-[#B8C5EE]">3rd party wallet</div>
               </div>
             </div>
 
+            {/* Full-width Red-to-Blue CTA */}
             <button
               type="button"
               onClick={transferAllToMain}
-              className="w-full py-2.5 rounded-full coral-gradient text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.99] transition-transform cursor-pointer"
+              className="w-full py-2.5 rounded-full l7-cta-gradient text-white text-[14px] font-bold shadow-md active:scale-[0.99] transition-transform cursor-pointer"
             >
-              <ArrowLeftRight className="w-3.5 h-3.5" />
-              <span>Main wallet transfer</span>
+              Main wallet transfer
             </button>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            {/* 4 Rounded-Square Quick Action Icons matching user's exact screenshot */}
+            <div className="grid grid-cols-4 gap-2 text-center pt-1">
               <button
                 type="button"
                 onClick={() => navigate('/deposit')}
-                className="py-2 rounded-xl bg-emerald-50 text-[#16B964] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-100/80 cursor-pointer"
+                className="flex flex-col items-center gap-2 active:scale-95 transition-transform cursor-pointer"
               >
-                <ArrowDownCircle className="w-4 h-4" />
-                <span>Deposit</span>
+                <img
+                  src="/assets/icons/wallet_deposit.png"
+                  alt="Deposit"
+                  draggable={false}
+                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                />
+                <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">Deposit</span>
               </button>
+
               <button
                 type="button"
                 onClick={() => navigate('/withdraw')}
-                className="py-2 rounded-xl bg-sky-50 text-[#1E3A8A] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-sky-100/80 cursor-pointer"
+                className="flex flex-col items-center gap-2 active:scale-95 transition-transform cursor-pointer"
               >
-                <ArrowUpCircle className="w-4 h-4" />
-                <span>Withdraw</span>
+                <img
+                  src="/assets/icons/wallet_withdraw.png"
+                  alt="Withdraw"
+                  draggable={false}
+                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                />
+                <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">Withdraw</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToHistory('deposit')}
+                className="flex flex-col items-center gap-2 active:scale-95 transition-transform cursor-pointer"
+              >
+                <img
+                  src="/assets/icons/wallet_dep_hist.png"
+                  alt="Deposit history"
+                  draggable={false}
+                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                />
+                <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
+                  Deposit history
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToHistory('withdraw')}
+                className="flex flex-col items-center gap-2 active:scale-95 transition-transform cursor-pointer"
+              >
+                <img
+                  src="/assets/icons/wallet_wdr_hist.png"
+                  alt="Withdrawal history"
+                  draggable={false}
+                  className="w-12 h-12 rounded-2xl object-cover shadow-sm"
+                />
+                <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
+                  Withdrawal history
+                </span>
               </button>
             </div>
           </div>
 
-          {/* bKash Quick Withdraw Card (matching Screen 5) */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3">
+          {/* 2 Game Wallet Summary Tiles (ARGame + Lottery with 8-ball watermark) matching screenshot */}
+          <div className="grid grid-cols-3 gap-2.5">
+            <div className="rounded-xl bg-[#1A2154] border border-[#2B357A]/60 py-5 px-3 text-center">
+              <div className="text-[14px] font-bold text-white font-mono-num">
+                {thirdPartyBalance.toFixed(2)}
+              </div>
+              <div className="text-[12px] text-[#9BA8D6] mt-1">ARGame</div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => navigate('/wingo')}
+              className="relative overflow-hidden rounded-xl bg-[#1A2154] border border-[#2B357A]/60 py-5 px-3 text-center cursor-pointer hover:bg-[#212A66] transition-colors"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15"
+                aria-hidden="true"
+              >
+                <div className="w-16 h-16 rounded-full border-4 border-[#8B98C7] flex items-center justify-center text-2xl font-black text-[#8B98C7]">
+                  8
+                </div>
+              </div>
+              <div className="relative text-[14px] font-bold text-white font-mono-num">
+                {gameWallets.reduce((a, b) => a + b.balance, 0).toFixed(2)}
+              </div>
+              <div className="relative text-[12px] text-[#9BA8D6] mt-1">Lottery</div>
+            </button>
+          </div>
+
+          {/* bKash Quick Withdraw Card */}
+          <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/60 space-y-3">
             <button
               type="button"
               onClick={() => navigate('/withdraw')}
-              className="w-full flex items-center justify-between pb-2 border-b border-slate-100 cursor-pointer"
+              className="w-full flex items-center justify-between pb-2 border-b border-white/10 cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
                 <PaymentMethodBadge method="bKash" />
                 <div className="text-left">
-                  <div className="text-xs font-extrabold text-slate-900">BKASH</div>
-                  <div className="text-[11px] font-mono-num text-slate-500">{boundBkash}</div>
+                  <div className="text-xs font-extrabold text-white">BKASH</div>
+                  <div className="text-[11px] font-mono-num text-[#9BA8D6]">{boundBkash}</div>
                 </div>
               </div>
-              <ChevronRight className="w-4 h-4 text-slate-400" />
+              <ChevronRight className="w-4 h-4 text-[#9BA8D6]" />
             </button>
 
-            <div className="text-xs font-bold text-slate-800">Withdrawal Amount</div>
+            <div className="text-xs font-bold text-white">Withdrawal Amount</div>
             <div className="grid grid-cols-4 gap-2">
               {PRESET_WITHDRAW.map((amt) => (
                 <button
@@ -153,8 +273,8 @@ export const WalletPage: React.FC = () => {
                   onClick={() => setQuickAmount(String(amt))}
                   className={`py-1.5 rounded-lg text-xs font-bold font-mono-num border transition-colors cursor-pointer ${
                     Number(quickAmount) === amt
-                      ? 'border-[#0284C7] bg-sky-50 text-[#0284C7]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'border-[#38BDF8] bg-[#1E3A8A] text-[#60C5FF]'
+                      : 'border-[#2E3B88] bg-[#13183F] text-slate-200 hover:bg-[#1D255E]'
                   }`}
                 >
                   {amt >= 1000 ? `${amt / 1000}K` : amt}
@@ -162,59 +282,42 @@ export const WalletPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="rounded-xl bg-[#EEF4FB] px-3 py-2 flex items-center gap-2">
-              <span className="text-base font-extrabold text-[#0284C7]">৳</span>
+            <div className="rounded-xl bg-[#11163B] border border-[#2B357A] px-3 py-2 flex items-center gap-2">
+              <span className="text-base font-extrabold text-[#38BDF8]">৳</span>
               <input
                 type="number"
                 min="0"
                 value={quickAmount}
                 onChange={(e) => setQuickAmount(e.target.value)}
-                className="w-full bg-transparent text-base font-bold font-mono-num text-slate-900 focus:outline-none"
+                className="w-full bg-transparent text-base font-bold font-mono-num text-white focus:outline-none"
               />
             </div>
 
-            <div className="text-[11px] text-slate-500 font-medium">
+            <div className="text-[11px] text-[#9BA8D6] font-medium">
               Withdrawable balance{' '}
-              <span className="font-bold text-[#0284C7] font-mono-num">৳{balance.toFixed(2)}</span>
+              <span className="font-bold text-[#38BDF8] font-mono-num">৳{balance.toFixed(2)}</span>
             </div>
 
             <button
               type="button"
               onClick={handleQuickWithdraw}
-              className="w-full py-2.5 rounded-full bg-[#1E3A8A] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors cursor-pointer"
+              className="w-full py-2.5 rounded-full l7-cta-gradient text-white text-sm font-bold transition-opacity hover:opacity-95 cursor-pointer"
             >
               Withdraw
             </button>
           </div>
 
-          {/* Separate Lottery Game Wallet Cards */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-2.5">
-            <div className="text-xs font-extrabold text-slate-800">Lottery Wallets</div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {gameWallets.map((gw) => (
-                <div
-                  key={gw.id}
-                  className="rounded-xl bg-[#F6F7FC] p-2.5 text-center border border-slate-100"
-                >
-                  <div className="text-xs font-extrabold text-slate-900 font-mono-num">
-                    ৳{gw.balance.toFixed(2)}
-                  </div>
-                  <div className="text-[11px] font-medium text-slate-500 mt-0.5 truncate">
-                    {gw.name}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Deposit & Withdrawal History */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3">
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F6F7FC]">
+          <div
+            ref={historyRef}
+            className="rounded-2xl bg-[#1A2154] p-3.5 shadow-sm border border-[#2B357A]/60 space-y-3"
+          >
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#11163B]">
               <button
                 type="button"
                 onClick={() => setHistoryTab('deposit')}
                 className={`py-2 rounded-lg text-xs font-bold cursor-pointer ${
-                  historyTab === 'deposit' ? 'coral-gradient text-white' : 'text-slate-600'
+                  historyTab === 'deposit' ? 'coral-gradient text-white' : 'text-slate-300'
                 }`}
               >
                 Deposit History
@@ -223,31 +326,31 @@ export const WalletPage: React.FC = () => {
                 type="button"
                 onClick={() => setHistoryTab('withdraw')}
                 className={`py-2 rounded-lg text-xs font-bold cursor-pointer ${
-                  historyTab === 'withdraw' ? 'coral-gradient text-white' : 'text-slate-600'
+                  historyTab === 'withdraw' ? 'coral-gradient text-white' : 'text-slate-300'
                 }`}
               >
                 Withdrawal History
               </button>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/10">
               {(historyTab === 'deposit' ? depositHistory : withdrawHistory).map((tx) => (
                 <div key={tx.id} className="py-2.5 flex items-center justify-between text-xs">
                   <div>
-                    <div className="font-bold text-slate-800">
+                    <div className="font-bold text-white">
                       {tx.method} {tx.channel ? `· ${tx.channel}` : ''}
                     </div>
-                    <div className="text-[11px] text-slate-400">{tx.timestamp}</div>
+                    <div className="text-[11px] text-[#9BA8D6]">{tx.timestamp}</div>
                   </div>
                   <div className="text-right">
                     <div
                       className={`font-extrabold font-mono-num ${
-                        tx.type === TransactionType.DEPOSIT ? 'text-[#16B964]' : 'text-[#1E3A8A]'
+                        tx.type === TransactionType.DEPOSIT ? 'text-[#25C16F]' : 'text-[#60C5FF]'
                       }`}
                     >
                       {tx.type === TransactionType.DEPOSIT ? '+' : '-'}৳{tx.amount.toFixed(2)}
                     </div>
-                    <div className="text-[10px] text-slate-400">{tx.status}</div>
+                    <div className="text-[10px] text-[#9BA8D6]">{tx.status}</div>
                   </div>
                 </div>
               ))}

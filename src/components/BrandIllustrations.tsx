@@ -8,24 +8,24 @@ export const BrandLogo: React.FC<{
   size?: 'sm' | 'md' | 'lg';
 }> = ({ variant = 'white', size = 'md' }) => {
   const iconSize =
-    size === 'lg' ? 'w-11 h-11 rounded-xl' : size === 'sm' ? 'w-7 h-7 rounded-lg' : 'w-8 h-8 rounded-lg';
+    size === 'lg' ? 'w-11 h-11 rounded-xl' : size === 'sm' ? 'w-8 h-8 rounded-lg' : 'w-8 h-8 rounded-lg';
   const textSize =
-    size === 'lg' ? 'text-2xl' : size === 'sm' ? 'text-base' : 'text-lg';
+    size === 'lg' ? 'text-2xl' : size === 'sm' ? 'text-[17px]' : 'text-lg';
 
   const textColor =
     variant === 'red'
-      ? 'text-[#0F296B]'
+      ? 'text-[#188CE8]'
       : variant === 'gold'
       ? 'bg-gradient-to-b from-[#FFF3A1] via-[#FFD13B] to-[#F59E0B] bg-clip-text text-transparent drop-shadow-sm'
-      : 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]';
+      : 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]';
 
   return (
-    <span className="inline-flex items-center gap-2 select-none">
+    <span className="inline-flex items-center gap-2">
       <img
         src={L7_LOGO_URL}
         alt="L7 Lottery 7 Logo"
         referrerPolicy="no-referrer"
-        className={`${iconSize} object-cover shadow-sm border border-white/30 shrink-0`}
+        className={`${iconSize} object-cover shadow-sm border border-white/25 shrink-0`}
       />
       <span
         className={`font-display font-black italic tracking-tight leading-none ${textSize} ${textColor}`}
@@ -35,122 +35,6 @@ export const BrandLogo: React.FC<{
     </span>
   );
 };
-
-export const TrophyIllustration: React.FC = () => (
-  <svg viewBox="0 0 72 60" className="w-16 h-13 -mt-3 drop-shadow-md" aria-hidden="true">
-    <defs>
-      <linearGradient id="goldCup" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#FFF08A" />
-        <stop offset="50%" stopColor="#FFC125" />
-        <stop offset="100%" stopColor="#D97706" />
-      </linearGradient>
-    </defs>
-    {/* Floating coins */}
-    <circle cx="12" cy="30" r="5" fill="#FBBF24" stroke="#FDE68A" strokeWidth="1.2" />
-    <circle cx="59" cy="18" r="4.5" fill="#FBBF24" stroke="#FDE68A" strokeWidth="1.2" />
-    <circle cx="56" cy="40" r="5" fill="#F59E0B" stroke="#FDE68A" strokeWidth="1.2" />
-    {/* Cup */}
-    <path d="M21 10H51V24C51 34 44 41 36 41C28 41 21 34 21 24V10Z" fill="url(#goldCup)" />
-    <path d="M21 13H13C12 21 15 27 21 27" fill="none" stroke="#FFD65A" strokeWidth="4" strokeLinecap="round" />
-    <path d="M51 13H59C60 21 57 27 51 27" fill="none" stroke="#FFD65A" strokeWidth="4" strokeLinecap="round" />
-    <rect x="33" y="40" width="6" height="9" fill="#E59800" />
-    <rect x="24" y="48" width="24" height="5.5" rx="2.5" fill="#B45309" />
-    {/* Purple Diamond Gem */}
-    <polygon points="36,15 43,21 36,28 29,21" fill="#C026D3" stroke="#F5D0FE" strokeWidth="1.2" />
-  </svg>
-);
-
-export const LotteryBallsIllustration: React.FC = () => (
-  <svg viewBox="0 0 72 60" className="w-16 h-13 -mt-3 drop-shadow-md" aria-hidden="true">
-    {/* Bingo cards behind */}
-    <rect x="18" y="4" width="22" height="24" rx="3" transform="rotate(-12 29 16)" fill="#FFFFFF" stroke="#E2E8F0" />
-    <rect x="31" y="5" width="22" height="24" rx="3" transform="rotate(10 42 17)" fill="#F0FDF4" stroke="#BBF7D0" />
-    <text x="27" y="13" fontSize="5" fontWeight="800" fill="#16A34A">BINGO</text>
-    {/* Yellow ball 32 */}
-    <circle cx="17" cy="34" r="11" fill="#FACC15" />
-    <circle cx="17" cy="34" r="7.5" fill="#FEFCE8" />
-    <text x="17" y="37" textAnchor="middle" fontSize="8" fontWeight="800" fill="#CA8A04">32</text>
-    {/* Purple ball 3 */}
-    <circle cx="54" cy="36" r="10.5" fill="#9333EA" />
-    <circle cx="54" cy="36" r="7" fill="#FAF5FF" />
-    <text x="54" y="39" textAnchor="middle" fontSize="8" fontWeight="800" fill="#6B21A8">3</text>
-    {/* Front Red ball 10 */}
-    <circle cx="36" cy="34" r="15" fill="#EF4444" />
-    <circle cx="36" cy="34" r="10" fill="#FFF1F2" />
-    <text x="36" y="38" textAnchor="middle" fontSize="11" fontWeight="900" fill="#DC2626">10</text>
-  </svg>
-);
-
-export const SlotsIllustration: React.FC = () => (
-  <svg viewBox="0 0 72 60" className="w-16 h-13 -mt-3 drop-shadow-md" aria-hidden="true">
-    <circle cx="12" cy="18" r="4" fill="#FDE047" />
-    <circle cx="60" cy="14" r="4.5" fill="#FBBF24" />
-    <rect x="12" y="14" width="46" height="34" rx="8" fill="#F59E0B" stroke="#FEF08A" strokeWidth="2.5" />
-    <rect x="17" y="20" width="11" height="22" rx="3" fill="#FFFFFF" />
-    <rect x="30" y="20" width="11" height="22" rx="3" fill="#FFFFFF" />
-    <rect x="43" y="20" width="11" height="22" rx="3" fill="#FFFFFF" />
-    <text x="22.5" y="36" textAnchor="middle" fontSize="14" fontWeight="900" fill="#E11D48">7</text>
-    <text x="35.5" y="36" textAnchor="middle" fontSize="14" fontWeight="900" fill="#E11D48">7</text>
-    <text x="48.5" y="36" textAnchor="middle" fontSize="14" fontWeight="900" fill="#E11D48">7</text>
-    <path d="M58 28H64V16" fill="none" stroke="#FDE047" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="64" cy="15" r="3.5" fill="#EF4444" />
-  </svg>
-);
-
-export const SportsIllustration: React.FC = () => (
-  <svg viewBox="0 0 64 56" className="w-12 h-11 drop-shadow" aria-hidden="true">
-    <circle cx="32" cy="28" r="19" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="2" />
-    <polygon points="32,18 39,23 36,31 28,31 25,23" fill="#F43F5E" />
-    <path d="M32 9V18M49 23L39 23M43 43L36 31M21 43L28 31M15 23L25 23" stroke="#FB7185" strokeWidth="2" />
-  </svg>
-);
-
-export const CasinoIllustration: React.FC = () => (
-  <svg viewBox="0 0 64 56" className="w-12 h-11 drop-shadow" aria-hidden="true">
-    <circle cx="32" cy="22" r="11" fill="#FDE68A" />
-    <path d="M21 20C21 12 43 12 43 20C40 16 24 16 21 20Z" fill="#78350F" />
-    <path d="M18 48C18 38 46 38 46 48Z" fill="#FFFFFF" />
-    <rect x="44" y="16" width="11" height="11" rx="2" transform="rotate(14 49 21)" fill="#FFFFFF" stroke="#E2E8F0" />
-    <circle cx="49" cy="21" r="1.5" fill="#E11D48" />
-    <rect x="9" y="28" width="11" height="11" rx="2" transform="rotate(-14 14 33)" fill="#FFFFFF" stroke="#E2E8F0" />
-    <circle cx="14" cy="33" r="1.5" fill="#1E293B" />
-  </svg>
-);
-
-export const RummyIllustration: React.FC = () => (
-  <svg viewBox="0 0 64 56" className="w-12 h-11 drop-shadow" aria-hidden="true">
-    <ellipse cx="32" cy="44" rx="20" ry="6" fill="#D97706" />
-    <ellipse cx="32" cy="41" rx="18" ry="5" fill="#FBBF24" />
-    <rect x="14" y="14" width="18" height="26" rx="3" transform="rotate(-16 23 27)" fill="#FFFFFF" stroke="#E2E8F0" />
-    <rect x="23" y="10" width="18" height="26" rx="3" fill="#FFFFFF" stroke="#E2E8F0" />
-    <rect x="32" y="14" width="18" height="26" rx="3" transform="rotate(16 41 27)" fill="#FFF1F2" stroke="#FECDD3" />
-    <text x="32" y="27" textAnchor="middle" fontSize="13" fontWeight="900" fill="#E11D48">♥</text>
-  </svg>
-);
-
-export const FishingIllustration: React.FC = () => (
-  <svg viewBox="0 0 88 56" className="w-20 h-12 drop-shadow-md" aria-hidden="true">
-    <ellipse cx="46" cy="29" rx="24" ry="15" fill="#38BDF8" />
-    <ellipse cx="48" cy="34" rx="17" ry="9" fill="#E0F2FE" />
-    <polygon points="20,29 8,16 13,29 8,42" fill="#0284C7" />
-    <polygon points="38,14 48,4 54,15" fill="#0369A1" />
-    <circle cx="57" cy="22" r="4.5" fill="#FFFFFF" />
-    <circle cx="58" cy="22" r="2.2" fill="#0F172A" />
-    <path d="M51 33C56 36 63 35 66 31" stroke="#0F172A" strokeWidth="2" fill="none" strokeLinecap="round" />
-    <polygon points="44,39 48,44 52,39" fill="#1E293B" />
-  </svg>
-);
-
-export const OriginalIllustration: React.FC = () => (
-  <svg viewBox="0 0 88 56" className="w-20 h-12 drop-shadow-md" aria-hidden="true">
-    {/* Red Biplane matching screenshot */}
-    <path d="M22 30H58L66 24L58 36H22Z" fill="#EF4444" stroke="#FFFFFF" strokeWidth="1.5" />
-    <rect x="30" y="15" width="32" height="7" rx="3.5" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5" />
-    <rect x="28" y="34" width="28" height="6" rx="3" fill="#B91C1C" stroke="#FFFFFF" strokeWidth="1.5" />
-    <line x1="66" y1="20" x2="66" y2="38" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="42" cy="45" r="4" fill="#1E293B" stroke="#FFFFFF" strokeWidth="1.5" />
-  </svg>
-);
 
 export const WinGoBannerArt: React.FC = () => (
   <div className="relative flex items-center justify-end w-24 h-16 shrink-0" aria-hidden="true">
@@ -208,122 +92,101 @@ export const PaymentMethodBadge: React.FC<{ method: 'Nagad' | 'bKash' | 'USDT' |
 }) => {
   if (method === 'Nagad') {
     return (
-      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF6B2C] to-[#EA2828] flex items-center justify-center text-white font-black text-xs shadow-sm">
-        N
-      </div>
+      <img
+        src="/assets/icons/pay_nagad.png"
+        alt="Nagad"
+        draggable={false}
+        className="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shadow-sm shrink-0"
+      />
     );
   }
   if (method === 'bKash') {
     return (
-      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#F43F8E] to-[#C81362] flex items-center justify-center text-white font-black text-xs shadow-sm">
-        bK
-      </div>
+      <img
+        src="/assets/icons/pay_bkash.png"
+        alt="bKash"
+        draggable={false}
+        className="w-10 h-10 rounded-xl object-cover shadow-sm shrink-0"
+      />
     );
   }
   if (method === 'USDT') {
     return (
-      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#26A17B] to-[#12805C] flex items-center justify-center text-white font-black text-sm shadow-sm">
-        ₮
-      </div>
+      <img
+        src="/assets/icons/pay_usdt.png"
+        alt="USDT"
+        draggable={false}
+        className="w-10 h-10 rounded-full object-cover shadow-sm shrink-0"
+      />
     );
   }
   return (
-    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF7043] to-[#F43F5E] flex items-center justify-center text-white font-black text-xs shadow-sm">
+    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FF7043] to-[#F43F5E] flex items-center justify-center text-white font-black text-xs shadow-sm shrink-0">
       EW
     </div>
   );
 };
 
 export const AnimeAvatar: React.FC<{ size?: 'md' | 'lg' }> = ({ size = 'md' }) => {
-  const dim = size === 'lg' ? 'w-16 h-16' : 'w-14 h-14';
+  const dim = size === 'lg' ? 'w-[66px] h-[66px]' : 'w-14 h-14';
   return (
     <div
-      className={`${dim} rounded-full overflow-hidden border-2 border-white shadow-md bg-gradient-to-b from-[#BAE6FD] to-[#38BDF8] shrink-0 flex items-center justify-center`}
+      className={`${dim} rounded-full overflow-hidden border-2 border-white/85 shadow-md bg-[#1A2154] shrink-0`}
     >
-      <svg viewBox="0 0 80 80" className="w-full h-full" aria-hidden="true">
-        <defs>
-          <linearGradient id="animeHair" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#0F172A" />
-            <stop offset="100%" stopColor="#1E3A8A" />
-          </linearGradient>
-          <linearGradient id="animeJacket" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#1E3A8A" />
-          </linearGradient>
-        </defs>
-        {/* Background glow */}
-        <circle cx="40" cy="40" r="40" fill="#E0F2FE" />
-        {/* Back hair */}
-        <path d="M16 42C16 20 26 12 40 12C54 12 64 20 64 42L62 64H18Z" fill="url(#animeHair)" />
-        {/* Shoulders / Jacket */}
-        <path d="M12 80C14 63 25 57 40 57C55 57 66 63 68 80Z" fill="url(#animeJacket)" />
-        <path d="M32 57L40 69L48 57Z" fill="#FFFFFF" />
-        {/* Neck & Face */}
-        <rect x="35" y="48" width="10" height="11" rx="4" fill="#FFE0CC" />
-        <path d="M24 34C24 23 31 19 40 19C49 19 56 23 56 34C56 46 49 52 40 52C31 52 24 46 24 34Z" fill="#FFE8D9" />
-        {/* Anime Eyes */}
-        <ellipse cx="32.5" cy="36" rx="3.4" ry="4.2" fill="#2B1E4A" />
-        <circle cx="31.5" cy="34.5" r="1.3" fill="#FFFFFF" />
-        <circle cx="33.8" cy="37.5" r="0.7" fill="#FF9EBB" />
-        <ellipse cx="47.5" cy="36" rx="3.4" ry="4.2" fill="#2B1E4A" />
-        <circle cx="46.5" cy="34.5" r="1.3" fill="#FFFFFF" />
-        <circle cx="48.8" cy="37.5" r="0.7" fill="#FF9EBB" />
-        {/* Blush & Smile */}
-        <ellipse cx="28" cy="41" rx="3.2" ry="1.6" fill="#FF94A8" opacity="0.55" />
-        <ellipse cx="52" cy="41" rx="3.2" ry="1.6" fill="#FF94A8" opacity="0.55" />
-        <path d="M36.5 44.5C38.5 46.5 41.5 46.5 43.5 44.5" stroke="#D96B78" strokeWidth="1.7" fill="none" strokeLinecap="round" />
-        {/* Front Bangs & Hairpin */}
-        <path d="M22 33C23 20 31 15 40 15C49 15 57 20 58 33C53 26 48 25 44 29C41 24 36 24 32 30C29 26 25 27 22 33Z" fill="url(#animeHair)" />
-        <rect x="47" y="22" width="7" height="2.6" rx="1.3" transform="rotate(20 50 23)" fill="#FFD13B" />
-      </svg>
+      <img
+        src="/assets/icons/acc_avatar.png"
+        alt="Profile avatar"
+        referrerPolicy="no-referrer"
+        className="w-full h-full object-cover"
+        draggable={false}
+      />
     </div>
   );
 };
 
+/* Warm Coral/Red Envelopes Art matching Activity screenshot */
 export const GiftsEnvelopeIllustration: React.FC = () => (
   <svg viewBox="0 0 160 100" className="w-full h-28" aria-hidden="true">
     <defs>
       <linearGradient id="giftBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="100%" stopColor="#1E3A8A" />
+        <stop offset="0%" stopColor="#FF7C6E" />
+        <stop offset="55%" stopColor="#FFA793" />
+        <stop offset="100%" stopColor="#FFD2C4" />
       </linearGradient>
       <linearGradient id="envRed" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#0EA5E9" />
-        <stop offset="100%" stopColor="#1E40AF" />
+        <stop offset="0%" stopColor="#FA4854" />
+        <stop offset="100%" stopColor="#D71D34" />
       </linearGradient>
     </defs>
     <rect width="160" height="100" fill="url(#giftBg)" />
-    {/* Soft podium */}
-    <ellipse cx="82" cy="96" rx="54" ry="14" fill="#BAE6FD" opacity="0.5" />
-    {/* Back smaller envelope */}
+    <ellipse cx="82" cy="96" rx="54" ry="14" fill="#FFF0EC" opacity="0.55" />
     <g transform="translate(26 22) rotate(-14)">
-      <rect width="42" height="58" rx="7" fill="url(#envRed)" stroke="#7DD3FC" strokeWidth="1" />
+      <rect width="42" height="58" rx="7" fill="url(#envRed)" stroke="#FF9EA6" strokeWidth="1" />
       <path d="M0 14Q21 26 42 14" fill="none" stroke="#FFD166" strokeWidth="2" />
       <circle cx="21" cy="21" r="6" fill="#FBBF24" stroke="#FEF08A" strokeWidth="1" />
     </g>
-    {/* Front larger envelope */}
     <g transform="translate(66 8) rotate(12)">
-      <rect width="54" height="72" rx="9" fill="url(#envRed)" stroke="#BAE6FD" strokeWidth="1.2" />
+      <rect width="54" height="72" rx="9" fill="url(#envRed)" stroke="#FFB3BA" strokeWidth="1.2" />
       <path d="M0 18Q27 34 54 18" fill="none" stroke="#FFD166" strokeWidth="2.4" />
       <circle cx="27" cy="28" r="8.5" fill="#FBBF24" stroke="#FEF08A" strokeWidth="1.5" />
     </g>
-    {/* Floating gold coins */}
     <ellipse cx="42" cy="20" rx="7" ry="4.5" transform="rotate(-20 42 20)" fill="#FBBF24" stroke="#FEF08A" />
     <ellipse cx="36" cy="84" rx="8" ry="5" transform="rotate(15 36 84)" fill="#FBBF24" stroke="#FEF08A" />
     <ellipse cx="132" cy="74" rx="7" ry="4.5" transform="rotate(-25 132 74)" fill="#FBBF24" stroke="#FEF08A" />
   </svg>
 );
 
+/* Warm Coral/Peach Attendance Calendar + Yellow Pencil Art matching Activity screenshot */
 export const AttendanceCalendarIllustration: React.FC = () => (
   <svg viewBox="0 0 160 100" className="w-full h-28" aria-hidden="true">
     <defs>
       <linearGradient id="attBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="100%" stopColor="#1E3A8A" />
+        <stop offset="0%" stopColor="#FF9F7A" />
+        <stop offset="55%" stopColor="#FF7E75" />
+        <stop offset="100%" stopColor="#FFE1C2" />
       </linearGradient>
     </defs>
     <rect width="160" height="100" fill="url(#attBg)" />
-    {/* Gold vouchers */}
     <g transform="translate(14 14) rotate(-24)">
       <rect width="26" height="14" rx="2" fill="#FBBF24" stroke="#FEF08A" />
       <text x="13" y="10" textAnchor="middle" fontSize="7" fontWeight="900" fill="#B45309">50</text>
@@ -336,11 +199,8 @@ export const AttendanceCalendarIllustration: React.FC = () => (
       <rect width="26" height="14" rx="2" fill="#FBBF24" stroke="#FEF08A" />
       <text x="13" y="10" textAnchor="middle" fontSize="7" fontWeight="900" fill="#B45309">100</text>
     </g>
-    {/* Green leaves */}
-    <ellipse cx="44" cy="48" rx="14" ry="8" transform="rotate(-35 44 48)" fill="#34D399" />
-    {/* Navy box base */}
-    <rect x="34" y="66" width="92" height="34" rx="6" fill="#0F296B" />
-    {/* Spiral calendar pad */}
+    <ellipse cx="44" cy="48" rx="14" ry="8" transform="rotate(-35 44 48)" fill="#4ADE80" />
+    <rect x="34" y="66" width="92" height="34" rx="6" fill="#EE534F" />
     <g transform="translate(46 16) rotate(-10)">
       <rect width="58" height="58" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
       <rect width="58" height="14" rx="6" fill="#E0E7FF" />
@@ -353,15 +213,12 @@ export const AttendanceCalendarIllustration: React.FC = () => (
       <circle cx="29" cy="40" r="3" fill="#A5B4FC" />
       <circle cx="42" cy="40" r="3" fill="#CBD5E1" />
     </g>
-    {/* Yellow Pencil */}
     <g transform="translate(106 24) rotate(28)">
       <rect width="12" height="44" rx="2" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.8" />
       <polygon points="0,44 12,44 6,54" fill="#FDE68A" />
       <polygon points="4,50 8,50 6,54" fill="#1E293B" />
     </g>
-    {/* Coins */}
     <circle cx="144" cy="64" r="8" fill="#FBBF24" stroke="#FEF08A" strokeWidth="1.5" />
     <circle cx="130" cy="84" r="6" fill="#FBBF24" stroke="#FEF08A" strokeWidth="1.5" />
   </svg>
 );
-

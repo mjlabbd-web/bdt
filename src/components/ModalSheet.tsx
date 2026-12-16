@@ -13,11 +13,11 @@ export const ModalSheet: React.FC<ModalSheetProps> = ({ open, onClose, title, ch
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px] p-0 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-in fade-in duration-150"
+        className="w-full sm:max-w-md bg-[#161C45] text-slate-100 rounded-t-3xl sm:rounded-2xl shadow-2xl border border-[#2C3780]/70 overflow-hidden animate-in fade-in duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-3.5 coral-gradient text-white">

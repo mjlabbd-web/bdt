@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ChevronLeft,
   Crown,
@@ -22,23 +22,72 @@ import { ModalSheet } from './ModalSheet';
 interface AppShellProps {
   children: React.ReactNode;
   showBack?: boolean;
+  headerTitle?: string;
 }
 
-export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }) => {
+/* User's Exact Cropped 3D Glossy Bottom Nav Icons from screenshots */
+const DockHomeIcon: React.FC = () => (
+  <img
+    src="/assets/icons/nav_home.png"
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+    className="w-8 h-8 rounded-lg object-cover drop-shadow-[0_2px_6px_rgba(30,144,255,0.45)]"
+  />
+);
+
+const DockActivityIcon: React.FC = () => (
+  <img
+    src="/assets/icons/nav_activity.png"
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+    className="w-8 h-8 rounded-lg object-cover drop-shadow-[0_2px_6px_rgba(30,144,255,0.45)]"
+  />
+);
+
+const DockPromotionOrb: React.FC = () => (
+  <img
+    src="/assets/icons/nav_promotion.png"
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+    className="w-full h-full rounded-full object-cover"
+  />
+);
+
+const DockWalletIcon: React.FC = () => (
+  <img
+    src="/assets/icons/nav_wallet.png"
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+    className="w-8 h-8 rounded-lg object-cover drop-shadow-[0_2px_6px_rgba(30,144,255,0.45)]"
+  />
+);
+
+const DockAccountIcon: React.FC = () => (
+  <img
+    src="/assets/icons/nav_account.png"
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+    className="w-8 h-8 rounded-lg object-cover drop-shadow-[0_2px_6px_rgba(30,144,255,0.45)]"
+  />
+);
+
+export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false, headerTitle }) => {
   const navigate = useNavigate();
-  const location = useLocation();
   const { user, balance, showToast } = usePlatform();
   const [notifOpen, setNotifOpen] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
 
-  const isHome = location.pathname === '/';
-
   const navItems = [
-    { to: '/', label: 'Home', icon: Home },
-    { to: '/activity', label: 'Activity', icon: Gift },
+    { to: '/', label: 'Home', icon: Home, dockIcon: <DockHomeIcon /> },
+    { to: '/activity', label: 'Activity', icon: Gift, dockIcon: <DockActivityIcon /> },
     { to: '/promotion', label: 'Promotion', isCenter: true },
-    { to: '/wallet', label: 'Wallet', icon: Wallet },
-    { to: '/account', label: 'Account', icon: User },
+    { to: '/wallet', label: 'Wallet', icon: Wallet, dockIcon: <DockWalletIcon /> },
+    { to: '/account', label: 'Account', icon: User, dockIcon: <DockAccountIcon /> },
   ];
 
   const desktopExtraLinks = [
@@ -49,41 +98,41 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
   ];
 
   return (
-    <div className="min-h-screen bg-[#F2F6FC] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#0F132C] text-slate-100 flex flex-col lg:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200/80 z-30">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#141A42] border-r border-[#273170] z-30">
         <div className="coral-gradient px-5 py-5 flex items-center justify-between">
           <button type="button" onClick={() => navigate('/')} className="cursor-pointer">
             <BrandLogo variant="white" size="md" />
           </button>
-          <span className="text-[10px] font-bold text-white/90 bg-white/20 px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-bold text-white/95 bg-white/20 px-2 py-0.5 rounded-full">
             DEMO
           </span>
         </div>
 
         {/* User Wallet Summary */}
-        <div className="p-4 border-b border-slate-100">
+        <div className="p-4 border-b border-[#273170]">
           {user ? (
-            <div className="rounded-xl bg-[#EEF4FB] p-3.5 space-y-2">
+            <div className="rounded-xl bg-[#1D245A] p-3.5 space-y-2 border border-[#2F3B87]/60">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700 truncate">{user.username}</span>
-                <span className="text-[11px] font-bold text-[#0284C7]">VIP{user.vipLevel}</span>
+                <span className="text-xs font-semibold text-slate-200 truncate">{user.username}</span>
+                <span className="text-[11px] font-bold text-[#38BDF8]">VIP{user.vipLevel}</span>
               </div>
-              <div className="text-xl font-extrabold text-slate-900 font-mono-num">
+              <div className="text-xl font-extrabold text-white font-mono-num">
                 ৳{balance.toFixed(2)}
               </div>
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => navigate('/deposit')}
-                  className="py-1.5 rounded-lg bg-[#0EA5E9] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
+                  className="py-1.5 rounded-lg bg-[#1C8AE6] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
                 >
                   Deposit
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/withdraw')}
-                  className="py-1.5 rounded-lg bg-[#1E3A8A] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
+                  className="py-1.5 rounded-lg bg-[#2B3782] text-white text-xs font-semibold cursor-pointer hover:opacity-95"
                 >
                   Withdraw
                 </button>
@@ -93,7 +142,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
             <button
               type="button"
               onClick={() => navigate('/auth')}
-              className="w-full py-2.5 rounded-xl coral-gradient text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-xl l7-cta-gradient text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               Login / Register
@@ -109,11 +158,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === '/'}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-sky-50 text-[#0284C7]'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-[#1D78FF]/25 text-[#60C5FF]'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`
                 }
               >
@@ -133,8 +183,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-sky-50 text-[#0284C7]'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-[#1D78FF]/25 text-[#60C5FF]'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
                   }`
                 }
               >
@@ -145,45 +195,27 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-100 text-[11px] text-slate-400">
-          Simulated frontend demo · a9pay.com
+        <div className="p-4 border-t border-[#273170] text-[11px] text-slate-400">
+          Simulated frontend demo · LOTTERY7
         </div>
       </aside>
 
       {/* Main Content Shell */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-8">
-        {/* Top Header: Crisp white on Home with L7 Logo in top-left corner, coral-red on inner pages */}
-        {isHome ? (
-          <header className="sticky top-0 z-30 bg-white border-b border-slate-100 shadow-[0_1px_6px_rgba(0,0,0,0.03)]">
-            <div className="max-w-4xl mx-auto h-[54px] px-3.5 flex items-center justify-between">
+      <div className="flex-1 lg:pl-64 flex flex-col min-h-screen pb-24 lg:pb-8">
+        {/* Top Header */}
+        {headerTitle ? (
+          <header className="sticky top-0 z-30 bg-[#17215B] text-white border-b border-[#25327E]/60">
+            <div className="max-w-4xl mx-auto h-[50px] px-3 flex items-center justify-between">
               <button
                 type="button"
-                onClick={() => navigate('/')}
-                className="flex items-center cursor-pointer"
+                onClick={() => navigate(-1)}
+                aria-label="Go back"
+                className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/10 active:scale-95 transition-all cursor-pointer"
               >
-                <BrandLogo variant="red" size="md" />
+                <ChevronLeft className="w-5 h-5 text-white" />
               </button>
-
-              <button
-                type="button"
-                onClick={() => setDownloadOpen(true)}
-                aria-label="Download App"
-                className="w-9 h-9 rounded-lg text-[#0284C7] flex items-center justify-center hover:bg-sky-50 transition-colors cursor-pointer"
-              >
-                <svg viewBox="0 0 28 22" className="w-7 h-5" aria-hidden="true">
-                  <path
-                    d="M21.5 19H7.2C4.3 19 2 16.7 2 13.8C2 11.2 3.9 9 6.5 8.6C7.5 5.3 10.6 3 14.2 3C18.5 3 22 6.3 22.3 10.5C24.4 11 26 12.9 26 15.1C26 17.3 24 19 21.5 19Z"
-                    fill="#0EA5E9"
-                  />
-                  <path
-                    d="M14 8V14.5M14 14.5L11.2 11.8M14 14.5L16.8 11.8"
-                    stroke="#FFFFFF"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
+              <h1 className="text-[16px] font-semibold text-white tracking-wide">{headerTitle}</h1>
+              <span className="w-9" aria-hidden="true" />
             </div>
           </header>
         ) : (
@@ -195,7 +227,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                     type="button"
                     onClick={() => navigate(-1)}
                     aria-label="Go back"
-                    className="min-h-[40px] min-w-[36px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
+                    className="min-h-[40px] min-w-[32px] -ml-1 flex items-center justify-center rounded-full hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -209,14 +241,14 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
                 </button>
               </div>
 
-              <div className="flex items-center justify-end gap-0.5">
+              <div className="flex items-center justify-end gap-1">
                 <button
                   type="button"
                   onClick={() => navigate(user ? '/vip' : '/auth')}
-                  className="mr-1 px-2.5 py-1 flex items-center gap-1 rounded-full bg-white/15 text-[11px] font-bold hover:bg-white/25 transition-colors cursor-pointer"
+                  className="mr-1 px-2.5 py-1 flex items-center gap-1 rounded-full bg-white/18 border border-white/15 text-[11px] font-bold hover:bg-white/25 transition-colors cursor-pointer"
                 >
                   <Crown className="w-3.5 h-3.5 text-[#FFD13B]" />
-                  <span>{user ? `VIP${user.vipLevel}` : 'Join'}</span>
+                  <span>{user ? `VIP${user.vipLevel}` : 'VIP2'}</span>
                 </button>
                 <button
                   type="button"
@@ -243,42 +275,38 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
         <main className="flex-1 w-full max-w-4xl mx-auto">{children}</main>
       </div>
 
-      {/* Fixed Bottom Navigation Bar (Mobile / Tablet) */}
+      {/* Fixed Glowing Dark-Blue Bottom Navigation Bar (Mobile / Tablet) matching user's 4 screenshots */}
       <nav
         aria-label="Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-100 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] h-[60px]"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-[66px] bg-gradient-to-b from-[#0C1D63] via-[#07113E] to-[#040924] border-t border-[#2E8EFF]/75 shadow-[0_-4px_24px_rgba(24,119,255,0.42)]"
       >
-        <div className="max-w-md mx-auto h-full grid grid-cols-5 items-center px-1">
+        {/* Top subtle cyan horizon glow line */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#5BC8FF] to-transparent opacity-85"
+          aria-hidden="true"
+        />
+
+        <div className="max-w-md mx-auto h-full grid grid-cols-5 items-center px-1 relative">
           {navItems.map((item) => {
             if (item.isCenter) {
               return (
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  className="flex flex-col items-center justify-center -mt-4 cursor-pointer"
+                  className="flex flex-col items-center justify-center -mt-4 cursor-pointer relative"
                 >
                   {({ isActive }) => (
                     <>
                       <span
-                        className={`w-12 h-12 rounded-full coral-gradient flex items-center justify-center text-white border-[3px] border-white shadow-md shadow-[#0284C7]/35 transition-transform ${
+                        className={`w-[58px] h-[58px] rounded-full overflow-hidden bg-gradient-to-b from-[#2AAEFF] via-[#0E69FF] to-[#0436BA] flex items-center justify-center text-white border-[2px] border-[#6FD4FF]/90 shadow-[0_0_22px_rgba(33,150,255,0.75)] transition-transform ${
                           isActive ? 'scale-105' : ''
                         }`}
                       >
-                        {/* Diamond Promotion Emblem */}
-                        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" aria-hidden="true">
-                          <path
-                            d="M5 9L8.5 5H15.5L19 9L12 19L5 9Z"
-                            fill="#FFFFFF"
-                            stroke="#FFFFFF"
-                            strokeWidth="1.2"
-                            strokeLinejoin="round"
-                          />
-                          <path d="M8.5 9.5L12 14.5L15.5 9.5" stroke="#0284C7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <DockPromotionOrb />
                       </span>
                       <span
-                        className={`text-[10px] font-semibold mt-0.5 leading-tight ${
-                          isActive ? 'text-[#0284C7]' : 'text-slate-500'
+                        className={`text-[11px] font-semibold mt-0.5 leading-tight ${
+                          isActive ? 'text-white' : 'text-[#DCE7FF]'
                         }`}
                       >
                         {item.label}
@@ -289,7 +317,6 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
               );
             }
 
-            const Icon = item.icon!;
             return (
               <NavLink
                 key={item.to}
@@ -299,14 +326,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
               >
                 {({ isActive }) => (
                   <>
-                    <Icon
-                      className={`w-5 h-5 transition-colors ${
-                        isActive ? 'text-[#0284C7]' : 'text-slate-400'
-                      }`}
-                    />
+                    <span className={`transition-transform ${isActive ? 'scale-105' : 'opacity-90'}`}>
+                      {item.dockIcon}
+                    </span>
                     <span
-                      className={`text-[10px] font-semibold mt-0.5 leading-tight ${
-                        isActive ? 'text-[#0284C7]' : 'text-slate-500'
+                      className={`text-[11px] font-semibold mt-0.5 leading-tight ${
+                        isActive ? 'text-[#67CCFF]' : 'text-[#DCE7FF]'
                       }`}
                     >
                       {item.label}
@@ -322,15 +347,15 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
       {/* Notifications Sheet */}
       <ModalSheet open={notifOpen} onClose={() => setNotifOpen(false)} title="Notifications">
         <div className="space-y-3">
-          <div className="rounded-xl bg-sky-50 p-3.5 border border-sky-100">
-            <p className="text-xs font-bold text-[#0284C7]">Welcome Bonus Active</p>
-            <p className="text-xs text-slate-600 mt-1">
+          <div className="rounded-xl bg-[#1E2761] p-3.5 border border-[#344294]">
+            <p className="text-xs font-bold text-[#38BDF8]">Welcome Bonus Active</p>
+            <p className="text-xs text-slate-300 mt-1">
               Register with your phone number &amp; password to unlock ৳188.00 simulated demo credits.
             </p>
           </div>
-          <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
-            <p className="text-xs font-bold text-slate-800">VIP Monthly Settlement</p>
-            <p className="text-xs text-slate-600 mt-1">
+          <div className="rounded-xl bg-[#1E2761] p-3.5 border border-[#344294]">
+            <p className="text-xs font-bold text-white">VIP Monthly Settlement</p>
+            <p className="text-xs text-slate-300 mt-1">
               VIP level rewards are settled at 2:00 am on the 1st of every month in demo mode.
             </p>
           </div>
@@ -338,22 +363,22 @@ export const AppShell: React.FC<AppShellProps> = ({ children, showBack = false }
       </ModalSheet>
 
       {/* Download Sheet */}
-      <ModalSheet open={downloadOpen} onClose={() => setDownloadOpen(false)} title="a9pay.com Mobile Web App">
+      <ModalSheet open={downloadOpen} onClose={() => setDownloadOpen(false)} title="LOTTERY7 Mobile Web App">
         <div className="space-y-3 text-center">
           <div className="mx-auto w-14 h-14 rounded-2xl coral-gradient flex items-center justify-center text-white shadow-md">
             <Download className="w-7 h-7" />
           </div>
-          <p className="text-sm font-bold text-slate-900">Add a9pay.com to Desktop / Home</p>
-          <p className="text-xs text-slate-500">
-            Install a9pay.com for fast access to WinGo, Slots, Live Casino, and Demo Wallet.
+          <p className="text-sm font-bold text-white">Add LOTTERY7 to Desktop / Home</p>
+          <p className="text-xs text-slate-300">
+            Install LOTTERY7 for fast access to WinGo, K3, 5D Win, TRX Win, and Demo Wallet.
           </p>
           <button
             type="button"
             onClick={() => {
               setDownloadOpen(false);
-              showToast('a9pay.com shortcut ready! Use browser menu -> Add to Home Screen.', 'success');
+              showToast('LOTTERY7 shortcut ready! Use browser menu -> Add to Home Screen.', 'success');
             }}
-            className="w-full py-2.5 rounded-full coral-gradient text-white text-sm font-semibold cursor-pointer"
+            className="w-full py-2.5 rounded-full l7-cta-gradient text-white text-sm font-semibold cursor-pointer"
           >
             Add to Desktop
           </button>

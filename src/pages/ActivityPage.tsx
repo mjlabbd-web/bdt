@@ -1,32 +1,40 @@
 import React, { useState } from 'react';
-import { Award, Crown, Gift, Trophy, Wallet } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { AppShell } from '../components/AppShell';
-import {
-  AttendanceCalendarIllustration,
-  GiftsEnvelopeIllustration,
-  L7_LOGO_URL,
-} from '../components/BrandIllustrations';
 import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
 
-const INVITATION_TIERS = [
-  { recharge: '100-299', member: '0', agent: '30' },
-  { recharge: '300-499', member: '30', agent: '50' },
-  { recharge: '500-999', member: '50', agent: '100' },
-  { recharge: '1000-4999', member: '100', agent: '150' },
-  { recharge: '5000-9999', member: '300', agent: '350' },
-  { recharge: '10000-49999', member: '500', agent: '600' },
-  { recharge: '50000-99999', member: '2000', agent: '2500' },
-  { recharge: '100000++', member: '5000', agent: '5100' },
+const ACTIVITY_BONUS_BANNERS = [
+  {
+    id: 'fast-deposit' as const,
+    image: '/assets/banners/activity_fast_deposit.png',
+    alt: 'L7lotrry FAST DEPOSIT Bonus - Claim It Right Away',
+    caption: 'Tutorial AR Wallet How To Buy & Sell ARB Coins',
+  },
+  {
+    id: 'salary-system' as const,
+    image: '/assets/banners/activity_salary_system.png',
+    alt: 'Best Salary System TG Win - Guaranteed Prize',
+    caption: 'ARBET 8,000.00 INR GUARANTEED PRIZE',
+  },
+  {
+    id: 'referral-bonus' as const,
+    image: '/assets/banners/activity_referral_bonus.png',
+    alt: "L7lotrry Referral's First Deposit Bonus Maximum Reward ৳5,800",
+    caption: 'CROSS-THE-ROAD CHALLENGE',
+  },
 ];
 
 export const ActivityPage: React.FC = () => {
+  const navigate = useNavigate();
   const { todayBonus, totalBonus, claimDemoBonus, showToast } = usePlatform();
 
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [giftModalOpen, setGiftModalOpen] = useState(false);
   const [attendanceOpen, setAttendanceOpen] = useState(false);
-  const [mysteriousOpen, setMysteriousOpen] = useState(false);
+  const [bannerSheet, setBannerSheet] = useState<
+    null | 'fast-deposit' | 'salary-system' | 'referral-bonus'
+  >(null);
   const [giftCode, setGiftCode] = useState('L7GIFT88');
   const [checkedInToday, setCheckedInToday] = useState(false);
 
@@ -36,24 +44,26 @@ export const ActivityPage: React.FC = () => {
       showToast('Enter a demo gift code (try L7GIFT88).', 'error');
       return;
     }
-    claimDemoBonus(50, `Gift Code (${giftCode.toUpperCase()})`);
-    setGiftModalOpen(false);
+    const ok = claimDemoBonus(50, `Gift Code (${giftCode.toUpperCase()})`);
+    if (ok) {
+      setGiftModalOpen(false);
+    }
   };
 
   return (
     <AppShell showBack>
-      <div className="pb-6 bg-[#F2F6FC]">
-        {/* Top Sky-Blue to Navy-Blue Bonus Header matching screenshot */}
-        <div className="bg-gradient-to-b from-[#38BDF8] via-[#0284C7] to-[#1E3A8A] px-4 pt-5 pb-6 text-white text-center space-y-4">
+      <div className="pb-8 bg-[#0F132C]">
+        {/* Blue Gradient Bonus Header matching screenshot */}
+        <div className="bg-gradient-to-b from-[#1AA3E8] to-[#1A4DA8] px-4 pt-4 pb-5 text-white text-center space-y-4">
           <div className="grid grid-cols-2">
-            <div className="border-r border-white/30 pr-2">
-              <div className="text-xs text-white/95 font-medium">Today&apos;s bonus</div>
+            <div className="border-r border-white/25 pr-2">
+              <div className="text-[12px] text-white/90 font-medium">Today&apos;s bonus</div>
               <div className="text-[22px] font-extrabold font-mono-num mt-1">
                 ৳{todayBonus.toFixed(2)}
               </div>
             </div>
             <div className="pl-2">
-              <div className="text-xs text-white/95 font-medium">Total bonus</div>
+              <div className="text-[12px] text-white/90 font-medium">Total bonus</div>
               <div className="text-[22px] font-extrabold font-mono-num mt-1">
                 ৳{totalBonus.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
@@ -63,25 +73,47 @@ export const ActivityPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setDetailsOpen(true)}
-            className="mx-auto inline-flex items-center justify-center rounded-full bg-white text-[#0284C7] px-8 py-2 text-sm font-bold shadow-sm active:scale-95 transition-transform cursor-pointer"
+            className="mx-auto inline-flex items-center justify-center rounded-full bg-white text-[#1A5FB4] px-9 py-2 text-[14px] font-bold shadow-sm active:scale-95 transition-transform cursor-pointer"
           >
             Bonus details
           </button>
         </div>
 
-        <div className="px-3 pt-4 space-y-4">
-          {/* 4 Activity Icons Row matching screenshot */}
+        {/* Thin Crimson Accent Line separating header from dark navy body */}
+        <div className="h-[1.5px] w-full bg-[#C82333]/90" aria-hidden="true" />
+
+        <div className="px-3 pt-4 space-y-3.5">
+          {/* 4 Activity Quick Icons Row matching user's exact screenshot */}
           <div className="grid grid-cols-4 gap-2 text-center">
             <button
               type="button"
               onClick={() => claimDemoBonus(25, 'Activity Award')}
               className="flex flex-col items-center gap-2 group cursor-pointer"
             >
-              <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#0284C7] flex items-center justify-center text-white shadow-sm group-active:scale-95 transition-transform">
-                <Award className="w-6 h-6" />
-              </span>
-              <span className="text-xs font-medium text-slate-600 leading-tight px-1">
+              <img
+                src="/assets/icons/act_award.png"
+                alt="Activity Award"
+                draggable={false}
+                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+              />
+              <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Activity Award
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/promotion')}
+              className="flex flex-col items-center gap-2 group cursor-pointer"
+            >
+              <img
+                src="/assets/icons/act_invite.png"
+                alt="Invitation bonus"
+                draggable={false}
+                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+              />
+              <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
+                Invitation bonus
               </span>
             </button>
 
@@ -90,10 +122,13 @@ export const ActivityPage: React.FC = () => {
               onClick={() => claimDemoBonus(15, 'Betting rebate')}
               className="flex flex-col items-center gap-2 group cursor-pointer"
             >
-              <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#1E3A8A] flex items-center justify-center text-white shadow-sm group-active:scale-95 transition-transform">
-                <Wallet className="w-6 h-6" />
-              </span>
-              <span className="text-xs font-medium text-slate-600 leading-tight px-1">
+              <img
+                src="/assets/icons/act_rebate.png"
+                alt="Betting rebate"
+                draggable={false}
+                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+              />
+              <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Betting rebate
               </span>
             </button>
@@ -103,48 +138,34 @@ export const ActivityPage: React.FC = () => {
               onClick={() => claimDemoBonus(50, 'Super Jackpot')}
               className="flex flex-col items-center gap-2 group cursor-pointer"
             >
-              <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2DD4BF] to-[#0284C7] flex items-center justify-center text-white shadow-sm group-active:scale-95 transition-transform">
-                <Trophy className="w-6 h-6" />
-              </span>
-              <span className="text-xs font-medium text-slate-600 leading-tight px-1">
+              <img
+                src="/assets/icons/act_jackpot.png"
+                alt="Super Jackpot"
+                draggable={false}
+                className="w-12 h-12 rounded-xl object-cover shadow-md group-active:scale-95 transition-transform"
+              />
+              <span className="text-[11px] font-medium text-[#D5DFF8] leading-tight">
                 Super Jackpot
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => claimDemoBonus(30, 'Invite Wheel')}
-              className="flex flex-col items-center gap-2 group cursor-pointer"
-            >
-              <span className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#1D4ED8] flex items-center justify-center text-white shadow-sm group-active:scale-95 transition-transform">
-                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#38BDF8] border-2 border-white" />
-                <svg viewBox="0 0 28 28" className="w-7 h-7" fill="none" aria-hidden="true">
-                  <circle cx="14" cy="14" r="9.5" stroke="#FFFFFF" strokeWidth="1.8" />
-                  <circle cx="14" cy="14" r="3" fill="#FFFFFF" />
-                  <path
-                    d="M14 4.5V11M14 17V23.5M4.5 14H11M17 14H23.5M7.3 7.3L11.8 11.8M16.2 16.2L20.7 20.7M20.7 7.3L16.2 11.8M11.8 16.2L7.3 20.7"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.3"
-                  />
-                </svg>
-              </span>
-              <span className="text-xs font-medium text-slate-600 leading-tight px-1">
-                Invite Wheel
               </span>
             </button>
           </div>
 
-          {/* 2 Illustrated Cards: Gifts & Attendance bonus matching screenshot */}
+          {/* 2 Illustrated Cards: Gifts & Attendance bonus matching user's exact artwork */}
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => setGiftModalOpen(true)}
-              className="rounded-xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
+              onClick={() => navigate('/gift')}
+              className="rounded-xl bg-[#1E2457] overflow-hidden shadow-md border border-[#2C367C]/70 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
             >
-              <GiftsEnvelopeIllustration />
+              <img
+                src="/assets/icons/act_gifts_art.png"
+                alt="Gifts"
+                draggable={false}
+                className="w-full h-28 object-cover block"
+              />
               <div className="p-3 flex-1">
-                <div className="text-[15px] font-extrabold text-slate-900">Gifts</div>
-                <div className="text-xs text-slate-500 mt-1 leading-snug">
+                <div className="text-[15px] font-bold text-white">Gifts</div>
+                <div className="text-[11px] text-[#A8B4DC] mt-1 leading-snug">
                   Enter the redemption code to receive gift rewards
                 </div>
               </div>
@@ -152,116 +173,65 @@ export const ActivityPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => setAttendanceOpen(true)}
-              className="rounded-xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
+              onClick={() => navigate('/attendance')}
+              className="rounded-xl bg-[#1E2457] overflow-hidden shadow-md border border-[#2C367C]/70 text-left flex flex-col active:scale-[0.99] transition-transform cursor-pointer"
             >
-              <AttendanceCalendarIllustration />
+              <img
+                src="/assets/icons/act_attendance_art.png"
+                alt="Attendance bonus"
+                draggable={false}
+                className="w-full h-28 object-cover block"
+              />
               <div className="p-3 flex-1">
-                <div className="text-[15px] font-extrabold text-slate-900">Attendance bonus</div>
-                <div className="text-xs text-slate-500 mt-1 leading-snug">
+                <div className="text-[15px] font-bold text-white">Attendance bonus</div>
+                <div className="text-[11px] text-[#A8B4DC] mt-1 leading-snug">
                   The more consecutive days you sign in, the higher the reward will be.
                 </div>
               </div>
             </button>
           </div>
 
-          {/* Featured Bottom Card: L7 LOTTERY INVITATION BONUS + Mysterious Gift */}
-          <button
-            type="button"
-            onClick={() => setMysteriousOpen(true)}
-            className="w-full rounded-2xl bg-white overflow-hidden shadow-sm border border-slate-100 text-left active:scale-[0.99] transition-transform cursor-pointer block"
-          >
-            {/* L7 Lottery Invitation Bonus Navy & Gold Banner matching screenshot */}
-            <div className="relative bg-gradient-to-br from-[#020B3B] via-[#0B2575] to-[#1D4ED8] p-3 text-white overflow-hidden">
-              <div
-                className="pointer-events-none -right-8 -top-8 absolute w-36 h-36 rounded-full bg-sky-400/20 blur-xl"
-                aria-hidden="true"
-              />
-
-              {/* Top Banner Title */}
-              <div className="flex flex-col items-center text-center mb-2.5">
-                <div className="inline-flex items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#1E3A8A] border border-amber-300 px-2.5 py-0.5 text-[11px] font-black italic tracking-tight text-amber-300 shadow">
-                    <Crown className="w-3 h-3 text-amber-300" />
-                    <span>L7 LOTTERY</span>
-                  </span>
-                </div>
-                <div className="mt-1 text-sm sm:text-base font-black tracking-wide uppercase bg-gradient-to-b from-[#FEF08A] via-[#FACC15] to-[#D97706] bg-clip-text text-transparent drop-shadow">
-                  INVITATION BONUS
-                </div>
-              </div>
-
-              {/* Invitation Bonus Matrix + Right Side Promo Badge */}
-              <div className="grid grid-cols-12 gap-2 items-stretch">
-                <div className="col-span-8 rounded-lg border border-amber-300/90 overflow-hidden bg-[#081A5C]/90">
-                  <div className="grid grid-cols-3 bg-gradient-to-r from-[#FDE047] via-[#FACC15] to-[#F59E0B] text-[#0F172A] text-[8.5px] font-black text-center py-1">
-                    <div>Recharge Amount</div>
-                    <div>Member Bonus</div>
-                    <div>Agent Bonus</div>
-                  </div>
-                  <div className="divide-y divide-amber-300/35 text-[8.5px] font-bold font-mono-num text-center">
-                    {INVITATION_TIERS.map((tier) => (
-                      <div key={tier.recharge} className="grid grid-cols-3 py-0.5 text-amber-100">
-                        <div className="text-white">{tier.recharge}</div>
-                        <div className="text-amber-300">{tier.member}</div>
-                        <div className="text-sky-200">{tier.agent}</div>
-                      </div>
-                    ))}
+          {/* Scrollable Stacked Bonus Banners matching user's screenshot */}
+          <div className="space-y-3 pt-0.5">
+            {ACTIVITY_BONUS_BANNERS.map((banner) => (
+              <button
+                key={banner.id}
+                type="button"
+                onClick={() => setBannerSheet(banner.id)}
+                className="w-full rounded-2xl bg-white overflow-hidden shadow-md border border-slate-200/80 text-left active:scale-[0.99] transition-transform cursor-pointer block"
+              >
+                <img
+                  src={banner.image}
+                  alt={banner.alt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block select-none"
+                  draggable={false}
+                />
+                <div className="px-3.5 py-2.5 bg-white">
+                  <div className="text-[13.5px] font-bold text-[#0F2454] leading-snug">
+                    {banner.caption}
                   </div>
                 </div>
-
-                {/* Right Featured L7 VIP Visual Card */}
-                <div className="col-span-4 rounded-lg bg-gradient-to-b from-sky-400/20 to-amber-400/15 border border-amber-300/50 p-2 flex flex-col items-center justify-between text-center">
-                  <img
-                    src={L7_LOGO_URL}
-                    alt="L7 Lottery"
-                    referrerPolicy="no-referrer"
-                    className="w-11 h-11 rounded-xl object-cover border border-amber-300 shadow-md"
-                  />
-                  <div>
-                    <div className="text-[10px] font-black text-amber-300 italic leading-tight">
-                      L7 LOTTERY
-                    </div>
-                    <div className="text-[8px] text-sky-100 mt-0.5 leading-tight">
-                      Up to ৳5,100 Agent Bonus
-                    </div>
-                  </div>
-                  <span className="w-full py-0.5 rounded-full bg-gradient-to-r from-[#FDE047] to-[#F59E0B] text-[#0F172A] text-[8px] font-black">
-                    CLAIM NOW
-                  </span>
-                </div>
-              </div>
-
-              {/* Terms footer */}
-              <div className="mt-2 rounded bg-black/35 border border-amber-300/30 px-2 py-1 text-[7.5px] text-slate-200 leading-tight">
-                <span className="font-bold text-amber-300">Terms And Conditions: </span>
-                Each member participates with a single verified account. Rewards credit on qualifying
-                invitation deposits.
-              </div>
-            </div>
-
-            {/* Bottom Caption matching screenshot */}
-            <div className="px-4 py-3 bg-white">
-              <div className="text-[16px] font-bold text-slate-900">Mysterious Gift</div>
-            </div>
-          </button>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Bonus Details Sheet */}
       <ModalSheet open={detailsOpen} onClose={() => setDetailsOpen(false)} title="Bonus Details (Demo)">
-        <div className="space-y-3 text-xs text-slate-600">
-          <div className="flex justify-between py-2 border-b border-slate-100">
+        <div className="space-y-3 text-xs text-slate-300">
+          <div className="flex justify-between py-2 border-b border-white/10">
             <span>Today&apos;s Demo Bonus</span>
-            <span className="font-bold text-slate-900 font-mono-num">৳{todayBonus.toFixed(2)}</span>
+            <span className="font-bold text-white font-mono-num">৳{todayBonus.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between py-2 border-b border-slate-100">
+          <div className="flex justify-between py-2 border-b border-white/10">
             <span>Cumulative Bonus</span>
-            <span className="font-bold text-[#0284C7] font-mono-num">৳{totalBonus.toFixed(2)}</span>
+            <span className="font-bold text-[#38BDF8] font-mono-num">৳{totalBonus.toFixed(2)}</span>
           </div>
-          <p className="text-[11px] text-slate-500">
-            Tap any of the 4 Activity icons, Attendance Bonus, or Mysterious Gift to claim simulated
-            rewards.
+          <p className="text-[11px] text-slate-400">
+            Tap any of the 4 Activity icons, Attendance Bonus, First Deposit Bonus, or Mysterious Gift
+            to claim simulated rewards.
           </p>
         </div>
       </ModalSheet>
@@ -269,7 +239,7 @@ export const ActivityPage: React.FC = () => {
       {/* Gift Redeem Sheet */}
       <ModalSheet open={giftModalOpen} onClose={() => setGiftModalOpen(false)} title="Redeem Demo Gift">
         <form onSubmit={handleGiftRedeem} className="space-y-3">
-          <label className="block text-xs font-semibold text-slate-600">
+          <label className="block text-xs font-semibold text-slate-300">
             Enter Gift Code (Demo code: L7GIFT88)
           </label>
           <input
@@ -277,11 +247,11 @@ export const ActivityPage: React.FC = () => {
             value={giftCode}
             onChange={(e) => setGiftCode(e.target.value)}
             placeholder="Enter gift code"
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#0284C7]"
+            className="w-full rounded-xl bg-[#0F132C] border border-[#344294] px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-[#38BDF8]"
           />
           <button
             type="submit"
-            className="w-full py-2.5 rounded-full coral-gradient text-white text-sm font-bold cursor-pointer"
+            className="w-full py-2.5 rounded-full l7-cta-gradient text-white text-sm font-bold cursor-pointer"
           >
             Receive ৳50.00 Demo Gift
           </button>
@@ -301,12 +271,12 @@ export const ActivityPage: React.FC = () => {
                 key={amt}
                 className={`rounded-xl p-2 text-center border ${
                   i === 0 && checkedInToday
-                    ? 'border-[#16B964] bg-emerald-50'
-                    : 'border-slate-100 bg-[#EEF4FB]'
+                    ? 'border-[#16B964] bg-emerald-950/50'
+                    : 'border-[#344294] bg-[#1E2761]'
                 }`}
               >
-                <div className="text-[10px] font-semibold text-slate-500">Day {i + 1}</div>
-                <div className="text-xs font-extrabold text-[#0284C7] font-mono-num mt-0.5">
+                <div className="text-[10px] font-semibold text-slate-300">Day {i + 1}</div>
+                <div className="text-xs font-extrabold text-[#38BDF8] font-mono-num mt-0.5">
                   ৳{amt}
                 </div>
               </div>
@@ -316,14 +286,15 @@ export const ActivityPage: React.FC = () => {
             type="button"
             disabled={checkedInToday}
             onClick={() => {
-              setCheckedInToday(true);
-              claimDemoBonus(10, 'Attendance Day 1');
-              setAttendanceOpen(false);
+              if (claimDemoBonus(10, 'Attendance Day 1')) {
+                setCheckedInToday(true);
+                setAttendanceOpen(false);
+              }
             }}
             className={`w-full py-2.5 rounded-full text-sm font-bold cursor-pointer ${
               checkedInToday
-                ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                : 'coral-gradient text-white'
+                ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
+                : 'l7-cta-gradient text-white'
             }`}
           >
             {checkedInToday ? 'Checked in Today' : 'Claim Day 1 (৳10.00)'}
@@ -331,34 +302,114 @@ export const ActivityPage: React.FC = () => {
         </div>
       </ModalSheet>
 
-      {/* Mysterious Gift / Invitation Bonus Sheet */}
+      {/* Fast Deposit Bonus Sheet */}
       <ModalSheet
-        open={mysteriousOpen}
-        onClose={() => setMysteriousOpen(false)}
-        title="Mysterious Gift · Invitation Bonus"
+        open={bannerSheet === 'fast-deposit'}
+        onClose={() => setBannerSheet(null)}
+        title="Fast Deposit Bonus"
       >
-        <div className="space-y-3 text-xs text-slate-600">
-          <div className="rounded-xl bg-sky-50 border border-sky-100 p-3 flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl coral-gradient text-white flex items-center justify-center shrink-0">
-              <Gift className="w-5 h-5" />
-            </span>
-            <div>
-              <div className="font-extrabold text-slate-900">L7 Lottery Invitation Reward</div>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Earn up to ৳5,000 member bonus &amp; ৳5,100 agent bonus on qualifying deposits.
-              </p>
-            </div>
+        <div className="space-y-3 text-xs text-slate-300">
+          <p>
+            Complete a fast demo deposit or bind your E-Wallet details to collect instant Fast
+            Deposit rewards.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setBannerSheet(null);
+                navigate('/deposit');
+              }}
+              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
+            >
+              Go to Deposit
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (claimDemoBonus(100, 'Fast Deposit Bonus')) {
+                  setBannerSheet(null);
+                }
+              }}
+              className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
+            >
+              Collect ৳100 Demo
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              claimDemoBonus(100, 'Mysterious Gift');
-              setMysteriousOpen(false);
-            }}
-            className="w-full py-2.5 rounded-full coral-gradient text-white text-sm font-bold cursor-pointer"
-          >
-            Claim ৳100.00 Demo Mysterious Gift
-          </button>
+        </div>
+      </ModalSheet>
+
+      {/* Best Salary System TG Win Sheet */}
+      <ModalSheet
+        open={bannerSheet === 'salary-system'}
+        onClose={() => setBannerSheet(null)}
+        title="Best Salary System TG Win"
+      >
+        <div className="space-y-3 text-xs text-slate-300">
+          <p>
+            Daily and weekly agent salary payouts with guaranteed demo prize milestones up to
+            ৳8,000.00.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setBannerSheet(null);
+                navigate('/promotion');
+              }}
+              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
+            >
+              View Promotion
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (claimDemoBonus(150, 'Salary System Bonus')) {
+                  setBannerSheet(null);
+                }
+              }}
+              className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
+            >
+              Claim ৳150 Demo
+            </button>
+          </div>
+        </div>
+      </ModalSheet>
+
+      {/* Referral's First Deposit Bonus Sheet */}
+      <ModalSheet
+        open={bannerSheet === 'referral-bonus'}
+        onClose={() => setBannerSheet(null)}
+        title="Referral's First Deposit Bonus"
+      >
+        <div className="space-y-3 text-xs text-slate-300">
+          <p>
+            Invite friends to LOTTERY7 and unlock up to ৳5,800 maximum referral bonus on qualifying
+            first deposits.
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setBannerSheet(null);
+                navigate('/promotion');
+              }}
+              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
+            >
+              Copy Invite Link
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (claimDemoBonus(200, 'Referral First Deposit Bonus')) {
+                  setBannerSheet(null);
+                }
+              }}
+              className="py-2.5 rounded-full border border-[#38BDF8]/60 text-[#60C5FF] font-bold cursor-pointer"
+            >
+              Claim ৳200 Demo
+            </button>
+          </div>
         </div>
       </ModalSheet>
     </AppShell>

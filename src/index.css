@@ -2,23 +2,24 @@
 
 @layer base {
   :root {
-    --coral-start: #38bdf8;
-    --coral-mid: #0284c7;
-    --coral-end: #1e3a8a;
-    --surface-bg: #f2f6fc;
-    --card-bg: #ffffff;
-    --lavender-soft: #eef4fb;
+    --coral-start: #1ea3ec;
+    --coral-mid: #1668d4;
+    --coral-end: #14368c;
+    --surface-bg: #0f132c;
+    --card-bg: #1a2050;
+    --lavender-soft: #222963;
   }
 
   html,
   body {
     font-family: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f2f6fc;
+    background-color: #0f132c;
+    color: #f8fafc;
     overflow-x: hidden;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
   }
 
   input,
@@ -38,16 +39,30 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Primary LOTTERY7 Blue Header & Accent Gradient */
 .coral-gradient {
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 46%, #1e3a8a 100%);
+  background: linear-gradient(180deg, #1ea3ec 0%, #1659be 100%);
 }
 
 .coral-gradient-soft {
-  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 52%, #1d4ed8 100%);
+  background: linear-gradient(90deg, #1ea3ec 0%, #1566d0 100%);
 }
 
 .coral-banner-gradient {
-  background: linear-gradient(110deg, #0ea5e9 0%, #1d4ed8 58%, #0f172a 100%);
+  background: linear-gradient(115deg, #1c8ae6 0%, #1749a6 58%, #10205c 100%);
+}
+
+/* Signature Red-to-Blue Diagonal Wave Hero (Account & Promotion) */
+.l7-hero-wave {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(235, 42, 37, 0.96) 0%, rgba(220, 48, 56, 0.86) 24%, transparent 56%),
+    radial-gradient(circle at 46% 35%, rgba(164, 83, 152, 0.55) 0%, transparent 55%),
+    linear-gradient(112deg, #e52d27 0%, #cc3d57 26%, #5663bf 62%, #188ae8 100%);
+}
+
+/* Signature Red-to-Blue Pill CTA (Invitation Link, Main Wallet Transfer) */
+.l7-cta-gradient {
+  background: linear-gradient(90deg, #ef392b 0%, #9b4f90 48%, #137ee8 100%);
 }
 
 /* Marquee animation for announcement ticker */
@@ -88,8 +103,8 @@
   color: #ffffff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   box-shadow:
-    0 5px 10px rgba(0, 0, 0, 0.22),
-    0 2px 3px rgba(0, 0, 0, 0.14),
+    0 5px 10px rgba(0, 0, 0, 0.28),
+    0 2px 3px rgba(0, 0, 0, 0.18),
     inset 3px 4px 6px rgba(255, 255, 255, 0.55),
     inset -4px -5px 8px rgba(0, 0, 0, 0.32);
   overflow: hidden;

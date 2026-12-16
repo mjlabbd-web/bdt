@@ -35,6 +35,7 @@ interface PlatformContextValue {
   gameWallets: GameWalletItem[];
   bets: DemoBet[];
   boundBkash: string;
+  hasDeposited: boolean;
   language: 'en' | 'bn';
   setLanguage: (lang: 'en' | 'bn') => void;
   showToast: (text: string, tone?: 'success' | 'error' | 'info') => void;
@@ -55,7 +56,7 @@ interface PlatformContextValue {
     payoutCalculator: (bet: DemoBet) => number
   ) => { hadBets: boolean; won: boolean; totalPayout: number; totalStaked: number };
   transferAllToMain: () => void;
-  claimDemoBonus: (amount: number, label: string) => void;
+  claimDemoBonus: (amount: number, label: string) => boolean;
   refreshBalance: () => void;
   setBoundBkash: (num: string) => void;
 }
@@ -80,12 +81,19 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     betsRef.current = bets;
   }, [bets]);
   const [boundBkash, setBoundBkash] = useState<string>('019****150');
+  const [hasDeposited, setHasDeposited] = useState<boolean>(() => {
+    return localStorage.getItem('l7_demo_has_deposited') === 'true';
+  });
   const [language, setLanguage] = useState<'en' | 'bn'>('en');
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   useEffect(() => {
     localStorage.setItem('a9pay_demo_balance', balance.toFixed(2));
   }, [balance]);
+
+  useEffect(() => {
+    localStorage.setItem('l7_demo_has_deposited', hasDeposited ? 'true' : 'false');
+  }, [hasDeposited]);
 
   const showToast = useCallback((text: string, tone: 'success' | 'error' | 'info' = 'info') => {
     const id = Date.now() + Math.random();
@@ -100,22 +108,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const res = registerWithPhone(params);
       if (res.ok && res.user) {
         setUser(res.user);
-        setBalance(188.0);
-        setTodayBonus((prev) => prev + 188);
-        setTotalBonus((prev) => prev + 188);
-        setTransactions((prev) => [
-          {
-            id: `TXN-${Math.floor(100000 + Math.random() * 899999)}`,
-            type: TransactionType.BONUS,
-            method: 'Welcome Demo Bonus',
-            amount: 188,
-            status: TransactionStatus.COMPLETED,
-            timestamp: 'Just now',
-            note: 'Simulated registration welcome bonus',
-          },
-          ...prev,
-        ]);
-        showToast('Registration successful! ৳188.00 demo bonus credited.', 'success');
+        setBalance(0);
+        setHasDeposited(false);
+        showToast('Registration successful! Make a deposit first to unlock bonuses & betting.', 'success');
       }
       return { ok: res.ok, error: res.error };
     },
@@ -148,6 +143,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const simulateDeposit = useCallback(
     (amount: number, method: string, channel: string) => {
+      setHasDeposited(true);
       setBalance((prev) => Number((prev + amount).toFixed(2)));
       setTotalDepositAmount((prev) => prev + amount);
       setTransactions((prev) => [
@@ -163,7 +159,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         },
         ...prev,
       ]);
-      showToast(`Demo deposit ৳${amount.toFixed(2)} added to wallet.`, 'success');
+      showToast(`Demo deposit ৳${amount.toFixed(2)} added to wallet. Bonuses & betting unlocked!`, 'success');
     },
     [showToast]
   );
@@ -199,6 +195,12 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const placeDemoBet = useCallback(
     (bet: Omit<DemoBet, 'id' | 'status' | 'payout'>) => {
+      if (!hasDeposited) {
+        return {
+          ok: false,
+          error: 'Please make a deposit first before placing any bet.',
+        };
+      }
       if (bet.amount > balance) {
         return { ok: false, error: 'Insufficient demo wallet balance. Use Deposit to add demo funds.' };
       }
@@ -235,7 +237,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       ]);
       return { ok: true };
     },
-    [balance, user]
+    [balance, hasDeposited, user]
   );
 
   const settleBetsForPeriod = useCallback(
@@ -306,7 +308,11 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, [gameWallets, showToast]);
 
   const claimDemoBonus = useCallback(
-    (amount: number, label: string) => {
+    (amount: number, label: string): boolean => {
+      if (!hasDeposited) {
+        showToast('Please deposit first! Bonuses cannot be claimed before making a deposit.', 'error');
+        return false;
+      }
       setBalance((prev) => Number((prev + amount).toFixed(2)));
       setTodayBonus((prev) => Number((prev + amount).toFixed(2)));
       setTotalBonus((prev) => Number((prev + amount).toFixed(2)));
@@ -323,8 +329,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         ...prev,
       ]);
       showToast(`Claimed ৳${amount.toFixed(2)} ${label}!`, 'success');
+      return true;
     },
-    [showToast]
+    [hasDeposited, showToast]
   );
 
   const refreshBalance = useCallback(() => {
@@ -347,6 +354,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         gameWallets,
         bets,
         boundBkash,
+        hasDeposited,
         language,
         setLanguage,
         showToast,

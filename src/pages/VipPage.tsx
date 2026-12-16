@@ -13,9 +13,9 @@ export const VipPage: React.FC = () => {
 
   return (
     <AppShell showBack>
-      <div className="pb-6">
-        {/* Coral VIP Hero Banner */}
-        <div className="coral-gradient px-4 pt-3 pb-10 text-white">
+      <div className="pb-8 bg-[#0F132C]">
+        {/* VIP Hero Banner */}
+        <div className="l7-hero-wave px-4 pt-4 pb-10 text-white rounded-b-[24px]">
           <div className="flex items-center gap-3.5">
             <AnimeAvatar size="md" />
             <div className="space-y-1">
@@ -24,7 +24,7 @@ export const VipPage: React.FC = () => {
                 <span>VIP{user?.vipLevel || 2}</span>
               </div>
               <div className="text-base font-extrabold tracking-tight">
-                {user?.username || 'MemberA9PAY'}
+                {user?.username || 'MEMBERNNGYLK4S'}
               </div>
             </div>
           </div>
@@ -32,29 +32,29 @@ export const VipPage: React.FC = () => {
 
         <div className="px-3 -mt-6 space-y-3">
           {/* Experience & Payout Time Card */}
-          <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 space-y-3">
-            <div className="grid grid-cols-2 divide-x divide-slate-100 text-center">
+          <div className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 space-y-3">
+            <div className="grid grid-cols-2 divide-x divide-white/10 text-center">
               <div>
-                <div className="text-base font-extrabold text-[#0284C7] font-mono-num">
+                <div className="text-base font-extrabold text-[#38BDF8] font-mono-num">
                   {(user?.exp || 119387).toLocaleString()} EXP
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">My experience</div>
+                <div className="text-[11px] font-medium text-[#9BA8D6] mt-0.5">My experience</div>
               </div>
               <div>
-                <div className="text-base font-extrabold text-slate-900 font-mono-num">25 Days</div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">Payout time</div>
+                <div className="text-base font-extrabold text-white font-mono-num">25 Days</div>
+                <div className="text-[11px] font-medium text-[#9BA8D6] mt-0.5">Payout time</div>
               </div>
             </div>
-            <div className="rounded-lg bg-[#F6F7FC] px-3 py-1.5 text-center text-[11px] text-slate-500">
+            <div className="rounded-lg bg-[#11163B] px-3 py-1.5 text-center text-[11px] text-[#9BA8D6]">
               VIP level rewards are settled at 2:00 am on the 1st of every month
             </div>
           </div>
 
           {/* VIP Benefits Level Selector */}
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3">
+          <div className="rounded-2xl bg-[#1A2154] p-3.5 shadow-md border border-[#2B357A]/70 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="w-1 h-4 rounded-full bg-[#0284C7]" aria-hidden="true" />
-              <h2 className="text-sm font-extrabold text-slate-900">VIP Benefits level</h2>
+              <span className="w-1 h-4 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+              <h2 className="text-sm font-extrabold text-white">VIP Benefits level</h2>
             </div>
 
             <div className="grid grid-cols-5 gap-2">
@@ -66,7 +66,9 @@ export const VipPage: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedLevel(tier.level)}
                     className={`rounded-xl py-2 px-1 flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                      active ? 'bg-sky-50 ring-2 ring-[#0284C7]' : 'bg-[#EEF4FB] hover:bg-slate-100'
+                      active
+                        ? 'bg-[#222D75] ring-2 ring-[#38BDF8]'
+                        : 'bg-[#13183F] hover:bg-[#1E2761]'
                     }`}
                   >
                     <span
@@ -77,7 +79,7 @@ export const VipPage: React.FC = () => {
                     </span>
                     <span
                       className={`text-[11px] font-extrabold ${
-                        active ? 'text-[#0284C7]' : 'text-slate-600'
+                        active ? 'text-[#60C5FF]' : 'text-slate-300'
                       }`}
                     >
                       {tier.name}
@@ -88,18 +90,18 @@ export const VipPage: React.FC = () => {
             </div>
 
             {/* Progress bar for selected tier */}
-            <div className="rounded-xl bg-[#EEF4FB] p-3 space-y-1.5">
+            <div className="rounded-xl bg-[#11163B] p-3 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-slate-600">
+                <span className="font-semibold text-[#9BA8D6]">
                   {activeTier.name} Requirement
                 </span>
-                <span className="font-bold font-mono-num text-[#0284C7]">
+                <span className="font-bold font-mono-num text-[#38BDF8]">
                   {activeTier.requiredExp.toLocaleString()} EXP
                 </span>
               </div>
-              <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div className="h-2 rounded-full bg-[#263175] overflow-hidden">
                 <div
-                  className="h-full coral-gradient rounded-full transition-all"
+                  className="h-full l7-cta-gradient rounded-full transition-all"
                   style={{
                     width: `${Math.min(100, Math.round(((user?.exp || 119387) / activeTier.requiredExp) * 100))}%`,
                   }}
@@ -108,23 +110,23 @@ export const VipPage: React.FC = () => {
             </div>
 
             {/* VIP Benefit Rows */}
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/10">
               <button
                 type="button"
                 onClick={() =>
                   claimDemoBonus(activeTier.levelUpReward, `${activeTier.name} Level Up Reward`)
                 }
-                className="w-full py-3 flex items-center justify-between hover:bg-slate-50 rounded-lg px-1 cursor-pointer"
+                className="w-full py-3 flex items-center justify-between hover:bg-white/5 rounded-lg px-1 cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
                     <Crown className="w-4 h-4" />
                   </span>
-                  <span className="text-xs font-bold text-slate-800">Level up rewards</span>
+                  <span className="text-xs font-bold text-white">Level up rewards</span>
                 </div>
                 <div className="flex items-center gap-1 text-xs font-extrabold text-[#FFA11B] font-mono-num">
                   <span>{activeTier.levelUpReward}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-[#9BA8D6]" />
                 </div>
               </button>
 
@@ -136,17 +138,17 @@ export const VipPage: React.FC = () => {
                     `${activeTier.name} Monthly Reward`
                   )
                 }
-                className="w-full py-3 flex items-center justify-between hover:bg-slate-50 rounded-lg px-1 cursor-pointer"
+                className="w-full py-3 flex items-center justify-between hover:bg-white/5 rounded-lg px-1 cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center">
                     <Gift className="w-4 h-4" />
                   </span>
-                  <span className="text-xs font-bold text-slate-800">Monthly reward</span>
+                  <span className="text-xs font-bold text-white">Monthly reward</span>
                 </div>
                 <div className="flex items-center gap-1 text-xs font-extrabold text-[#FFA11B] font-mono-num">
                   <span>{activeTier.monthlyReward}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-[#9BA8D6]" />
                 </div>
               </button>
 
@@ -155,30 +157,30 @@ export const VipPage: React.FC = () => {
                 onClick={() =>
                   claimDemoBonus(Math.max(10, activeTier.safeReward), `${activeTier.name} Safe Bonus`)
                 }
-                className="w-full py-3 flex items-center justify-between hover:bg-slate-50 rounded-lg px-1 cursor-pointer"
+                className="w-full py-3 flex items-center justify-between hover:bg-white/5 rounded-lg px-1 cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-sky-50 text-[#0284C7] flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-lg bg-sky-500/20 text-[#38BDF8] flex items-center justify-center">
                     <Shield className="w-4 h-4" />
                   </span>
-                  <span className="text-xs font-bold text-slate-800">Safe</span>
+                  <span className="text-xs font-bold text-white">Safe</span>
                 </div>
                 <div className="flex items-center gap-1 text-xs font-extrabold text-[#FFA11B] font-mono-num">
                   <span>{activeTier.safeReward}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-[#9BA8D6]" />
                 </div>
               </button>
 
               <div className="w-full py-3 flex items-center justify-between px-1">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-indigo-50 text-[#1E3A8A] flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-lg bg-indigo-500/20 text-[#93C5FD] flex items-center justify-center">
                     <Percent className="w-4 h-4" />
                   </span>
-                  <span className="text-xs font-bold text-slate-800">Rebate rate</span>
+                  <span className="text-xs font-bold text-white">Rebate rate</span>
                 </div>
-                <div className="flex items-center gap-1 text-xs font-extrabold text-[#0284C7] font-mono-num">
+                <div className="flex items-center gap-1 text-xs font-extrabold text-[#38BDF8] font-mono-num">
                   <span>{activeTier.rebateRate}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-[#9BA8D6]" />
                 </div>
               </div>
             </div>

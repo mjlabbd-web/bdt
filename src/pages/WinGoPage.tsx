@@ -36,6 +36,7 @@ export const WinGoPage: React.FC = () => {
   const {
     balance,
     bets,
+    hasDeposited,
     placeDemoBet,
     settleBetsForPeriod,
     refreshBalance,
@@ -59,8 +60,8 @@ export const WinGoPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'history' | 'chart' | 'myhistory'>('history');
   const [highlightedNum, setHighlightedNum] = useState<number | null>(null);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
+  const [depositRequiredOpen, setDepositRequiredOpen] = useState(false);
 
-  // Betting slip state
   const [slipSelection, setSlipSelection] = useState<string | null>(null);
   const [baseAmount, setBaseAmount] = useState<number>(10);
   const [slipMultiplier, setSlipMultiplier] = useState<number>(1);
@@ -125,6 +126,11 @@ export const WinGoPage: React.FC = () => {
   const isLocked = remaining <= 5;
 
   const openSlip = (selection: string) => {
+    if (!hasDeposited) {
+      showToast('Please deposit first before placing any bet.', 'error');
+      setDepositRequiredOpen(true);
+      return;
+    }
     if (isLocked) {
       showToast('Period closing in 5 seconds. Wait for next draw.', 'info');
       return;
@@ -134,6 +140,11 @@ export const WinGoPage: React.FC = () => {
   };
 
   const handleRandomPick = () => {
+    if (!hasDeposited) {
+      showToast('Please deposit first before placing any bet.', 'error');
+      setDepositRequiredOpen(true);
+      return;
+    }
     const rand = Math.floor(Math.random() * 10);
     setHighlightedNum(rand);
     setTimeout(() => {
@@ -168,29 +179,29 @@ export const WinGoPage: React.FC = () => {
 
   return (
     <AppShell showBack>
-      <div className="relative pb-6">
-        {/* Coral Top Curve Backdrop */}
+      <div className="relative pb-8 bg-[#0F132C]">
+        {/* Blue Top Curve Backdrop */}
         <div className="coral-gradient h-28 rounded-b-[28px] px-3 pt-2" />
 
         <div className="px-3 -mt-24 space-y-3">
           {/* Wallet Summary Card */}
-          <div className="rounded-2xl bg-white p-4 shadow-sm border border-slate-100 text-center space-y-3">
+          <div className="rounded-2xl bg-[#1A2154] p-4 shadow-md border border-[#2B357A]/70 text-center space-y-3">
             <div>
               <div className="flex items-center justify-center gap-2">
-                <span className="text-2xl font-extrabold text-slate-900 font-mono-num">
+                <span className="text-2xl font-extrabold text-white font-mono-num">
                   ৳{balance.toFixed(2)}
                 </span>
                 <button
                   type="button"
                   onClick={refreshBalance}
                   aria-label="Refresh balance"
-                  className="p-1 text-slate-400 hover:text-[#0284C7] cursor-pointer"
+                  className="p-1 text-[#9BA8D6] hover:text-white cursor-pointer"
                 >
                   <RefreshCw className="w-4 h-4" />
                 </button>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 mt-0.5">
-                <Wallet className="w-3.5 h-3.5 text-[#0284C7]" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9BA8D6] mt-0.5">
+                <Wallet className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>Wallet balance</span>
               </div>
             </div>
@@ -199,14 +210,14 @@ export const WinGoPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/withdraw')}
-                className="py-2 rounded-full bg-[#1E3A8A] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
+                className="py-2 rounded-full bg-[#2B3782] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
               >
                 Withdraw
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/deposit')}
-                className="py-2 rounded-full bg-[#0EA5E9] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
+                className="py-2 rounded-full bg-[#1C8AE6] text-white text-sm font-bold shadow-sm active:scale-[0.98] transition-transform cursor-pointer"
               >
                 Deposit
               </button>
@@ -217,13 +228,13 @@ export const WinGoPage: React.FC = () => {
           <AnnouncementTicker compact />
 
           {gameTitleParam && (
-            <div className="text-center text-xs font-semibold text-[#0284C7]">
+            <div className="text-center text-xs font-semibold text-[#38BDF8]">
               {gameTitleParam} Arena · Demo Mode Simulation
             </div>
           )}
 
           {/* 4 Game Mode Selector Cards */}
-          <div className="grid grid-cols-4 gap-2 bg-white rounded-2xl p-1.5 shadow-sm border border-slate-100">
+          <div className="grid grid-cols-4 gap-2 bg-[#1A2154] rounded-2xl p-1.5 shadow-sm border border-[#2B357A]/70">
             {modeTabs.map((item) => {
               const active = mode === item.key;
               return (
@@ -234,10 +245,10 @@ export const WinGoPage: React.FC = () => {
                   className={`rounded-xl py-2 px-1 flex flex-col items-center justify-center transition-all cursor-pointer ${
                     active
                       ? 'coral-gradient text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-50'
+                      : 'text-[#9BA8D6] hover:bg-white/5'
                   }`}
                 >
-                  <Clock className={`w-5 h-5 mb-1 ${active ? 'text-white' : 'text-slate-400'}`} />
+                  <Clock className={`w-5 h-5 mb-1 ${active ? 'text-white' : 'text-[#7988BA]'}`} />
                   <span className="text-[11px] font-bold leading-tight">{item.line1}</span>
                   <span className="text-[11px] font-bold leading-tight">{item.line2}</span>
                 </button>
@@ -245,10 +256,9 @@ export const WinGoPage: React.FC = () => {
             })}
           </div>
 
-          {/* Coral Countdown & Period Card */}
+          {/* Countdown & Period Card */}
           <div className="coral-gradient rounded-2xl p-3.5 text-white shadow-md relative overflow-hidden">
             <div className="grid grid-cols-2 gap-3 items-center">
-              {/* Left side: How to play + Mode + Last 5 results */}
               <div className="space-y-2 border-r border-white/25 pr-2">
                 <button
                   type="button"
@@ -271,7 +281,6 @@ export const WinGoPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right side: Time remaining + digit boxes + Period ID */}
               <div className="text-right space-y-1.5 pl-1">
                 <div className="text-xs font-semibold text-white/95">Time remaining</div>
                 <div className="flex items-center justify-end gap-1 font-mono-num">
@@ -297,17 +306,18 @@ export const WinGoPage: React.FC = () => {
           </div>
 
           {/* Betting Controls Card with 5-second big countdown overlay */}
-          <div className="relative rounded-2xl bg-white p-3.5 shadow-sm border border-slate-100 space-y-3 overflow-hidden">
+          <div className="relative rounded-2xl bg-[#1A2154] p-3.5 shadow-md border border-[#2B357A]/70 space-y-3 overflow-hidden">
             {isLocked && (
-              <div className="absolute inset-0 z-30 bg-black/55 backdrop-blur-[1.5px] flex items-center justify-center gap-4">
-                <div className="w-28 h-36 rounded-2xl bg-white shadow-xl flex items-center justify-center text-[84px] font-black text-[#0284C7] font-mono-num leading-none">
+              <div className="absolute inset-0 z-30 bg-black/65 backdrop-blur-[1.5px] flex items-center justify-center gap-4">
+                <div className="w-28 h-36 rounded-2xl bg-[#13183F] border border-[#38BDF8]/50 shadow-xl flex items-center justify-center text-[84px] font-black text-[#38BDF8] font-mono-num leading-none">
                   0
                 </div>
-                <div className="w-28 h-36 rounded-2xl bg-white shadow-xl flex items-center justify-center text-[84px] font-black text-[#1E3A8A] font-mono-num leading-none">
+                <div className="w-28 h-36 rounded-2xl bg-[#13183F] border border-[#38BDF8]/50 shadow-xl flex items-center justify-center text-[84px] font-black text-white font-mono-num leading-none">
                   {remaining}
                 </div>
               </div>
             )}
+
             {/* Green / Violet / Red */}
             <div className="grid grid-cols-3 gap-2.5">
               <button
@@ -334,14 +344,14 @@ export const WinGoPage: React.FC = () => {
             </div>
 
             {/* 0 - 9 Number Balls Grid */}
-            <div className="rounded-2xl bg-[#F4F5FA] p-3 grid grid-cols-5 gap-y-3 gap-x-2 justify-items-center">
+            <div className="rounded-2xl bg-[#11163B] border border-[#2A3373] p-3 grid grid-cols-5 gap-y-3 gap-x-2 justify-items-center">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <button
                   key={num}
                   type="button"
                   onClick={() => openSlip(String(num))}
                   className={`wingo-ball ${getBallClass(num)} w-12 h-12 text-lg transition-transform active:scale-90 cursor-pointer ${
-                    highlightedNum === num ? 'ring-4 ring-[#0284C7]/50 scale-110' : 'hover:scale-105'
+                    highlightedNum === num ? 'ring-4 ring-[#38BDF8]/60 scale-110' : 'hover:scale-105'
                   }`}
                 >
                   {num}
@@ -354,7 +364,7 @@ export const WinGoPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleRandomPick}
-                className="px-2.5 py-1.5 rounded-lg border border-[#0284C7] text-[#0284C7] text-xs font-bold shrink-0 inline-flex items-center gap-1 hover:bg-sky-50 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg border border-[#38BDF8] text-[#38BDF8] text-xs font-bold shrink-0 inline-flex items-center gap-1 hover:bg-white/5 cursor-pointer"
               >
                 <Shuffle className="w-3 h-3" />
                 <span>Random</span>
@@ -367,7 +377,7 @@ export const WinGoPage: React.FC = () => {
                   className={`px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-colors cursor-pointer ${
                     multiplier === m
                       ? 'bg-[#16B964] text-white'
-                      : 'bg-[#F4F5FA] text-slate-600 hover:bg-slate-200/70'
+                      : 'bg-[#11163B] text-slate-300 hover:bg-[#232C6D]'
                   }`}
                 >
                   X{m}
@@ -410,7 +420,7 @@ export const WinGoPage: React.FC = () => {
                   className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     active
                       ? 'coral-gradient text-white shadow-sm'
-                      : 'bg-white text-slate-600 border border-slate-100'
+                      : 'bg-[#1A2154] text-slate-300 border border-[#2B357A]/70'
                   }`}
                 >
                   {tab.label}
@@ -420,11 +430,7 @@ export const WinGoPage: React.FC = () => {
           </div>
 
           {/* Tab Panel Content */}
-          <WinGoBottomTabs
-            activeTab={activeTab}
-            history={currentHistory}
-            bets={bets}
-          />
+          <WinGoBottomTabs activeTab={activeTab} history={currentHistory} bets={bets} />
         </div>
       </div>
 
@@ -436,7 +442,7 @@ export const WinGoPage: React.FC = () => {
       >
         <div className="space-y-4">
           <div>
-            <div className="text-xs font-semibold text-slate-500 mb-2">Balance Unit (Demo)</div>
+            <div className="text-xs font-semibold text-slate-300 mb-2">Balance Unit (Demo)</div>
             <div className="grid grid-cols-4 gap-2">
               {BASE_AMOUNTS.map((amt) => (
                 <button
@@ -446,7 +452,7 @@ export const WinGoPage: React.FC = () => {
                   className={`py-2 rounded-lg text-xs font-bold font-mono-num cursor-pointer ${
                     baseAmount === amt
                       ? 'coral-gradient text-white'
-                      : 'bg-slate-100 text-slate-700'
+                      : 'bg-[#1E2761] text-slate-200'
                   }`}
                 >
                   ৳{amt}
@@ -456,7 +462,7 @@ export const WinGoPage: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-xs font-semibold text-slate-500 mb-2">Multiplier</div>
+            <div className="text-xs font-semibold text-slate-300 mb-2">Multiplier</div>
             <div className="grid grid-cols-6 gap-1.5">
               {MULTIPLIERS.map((m) => (
                 <button
@@ -466,7 +472,7 @@ export const WinGoPage: React.FC = () => {
                   className={`py-2 rounded-lg text-xs font-bold font-mono-num cursor-pointer ${
                     slipMultiplier === m
                       ? 'bg-[#16B964] text-white'
-                      : 'bg-slate-100 text-slate-700'
+                      : 'bg-[#1E2761] text-slate-200'
                   }`}
                 >
                   X{m}
@@ -475,9 +481,9 @@ export const WinGoPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#EEF4FB] p-3 flex items-center justify-between text-xs">
-            <span className="text-slate-600">Simulated Entry Total</span>
-            <span className="text-base font-extrabold text-[#0284C7] font-mono-num">
+          <div className="rounded-xl bg-[#1E2761] p-3 flex items-center justify-between text-xs">
+            <span className="text-slate-300">Simulated Entry Total</span>
+            <span className="text-base font-extrabold text-[#38BDF8] font-mono-num">
               ৳{(baseAmount * slipMultiplier).toFixed(2)}
             </span>
           </div>
@@ -486,14 +492,14 @@ export const WinGoPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSlipSelection(null)}
-              className="py-2.5 rounded-full bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer"
+              className="py-2.5 rounded-full bg-[#242F73] text-slate-200 text-sm font-bold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={confirmDemoBet}
-              className="py-2.5 rounded-full coral-gradient text-white text-sm font-bold cursor-pointer"
+              className="py-2.5 rounded-full l7-cta-gradient text-white text-sm font-bold cursor-pointer"
             >
               Confirm Demo
             </button>
@@ -507,13 +513,45 @@ export const WinGoPage: React.FC = () => {
         onClose={() => setHowToPlayOpen(false)}
         title="How to Play WinGo (Demo)"
       >
-        <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+        <div className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
           <p>1. Choose a countdown interval: 30sec, 1Min, 3Min, or 5Min.</p>
           <p>2. Pick Green, Red, Violet, an exact number (0–9), or Big (5–9) / Small (0–4).</p>
           <p>3. When the countdown timer reaches 00:00, a simulated result is drawn for the period.</p>
-          <p className="text-[#0284C7] font-semibold">
+          <p className="text-[#38BDF8] font-semibold">
             Note: All draws and balances in this UI are simulated demo credits.
           </p>
+        </div>
+      </ModalSheet>
+
+      {/* Deposit Required Modal */}
+      <ModalSheet
+        open={depositRequiredOpen}
+        onClose={() => setDepositRequiredOpen(false)}
+        title="Deposit Required"
+      >
+        <div className="space-y-4 text-xs text-slate-300">
+          <p className="leading-relaxed">
+            You must make a deposit first before placing bets or claiming bonuses.
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setDepositRequiredOpen(false)}
+              className="py-2.5 rounded-full bg-[#242F73] text-slate-200 font-bold cursor-pointer"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDepositRequiredOpen(false);
+                navigate('/deposit');
+              }}
+              className="py-2.5 rounded-full l7-cta-gradient text-white font-bold cursor-pointer"
+            >
+              Go to Deposit
+            </button>
+          </div>
         </div>
       </ModalSheet>
 

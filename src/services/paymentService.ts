@@ -12,17 +12,36 @@ export interface DepositChannel {
   id: string;
   name: string;
   range: string;
-  bonus: string;
+  min: number;
+  max: number;
+  bonus?: string;
+  bonusPct?: number;
+  walletNo: string;
   method: DepositMethod;
 }
 
 export const DEPOSIT_CHANNELS: DepositChannel[] = [
-  { id: 'tronpay', name: 'TRONPAY', range: 'Balance: 10 - 50K', bonus: 'Bonus: 2%', method: DepositMethod.USDT },
-  { id: '66wallet', name: '66wallet-USDT', range: 'Balance: 10 - 50K', bonus: 'Bonus: 2%', method: DepositMethod.USDT },
-  { id: 'bkash-vip', name: 'bKash-VIP1', range: 'Balance: 100 - 25K', bonus: 'Bonus: 1.5%', method: DepositMethod.BKASH },
-  { id: 'bkash-fast', name: 'bKash-FastPay', range: 'Balance: 200 - 30K', bonus: 'Bonus: 1%', method: DepositMethod.BKASH },
-  { id: 'nagad-vip', name: 'Nagad-Express', range: 'Balance: 100 - 25K', bonus: 'Bonus: 1.5%', method: DepositMethod.NAGAD },
-  { id: 'nagad-auto', name: 'Nagad-AutoPay', range: 'Balance: 300 - 50K', bonus: 'Bonus: 2%', method: DepositMethod.NAGAD },
+  // Nagad (7 channels matching screenshot)
+  { id: 'popopay-psna', name: 'PopoPay-PSNA', range: 'Balance:100 - 25K', min: 100, max: 25000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'onepay-psna', name: 'ONEPAY-PSNA', range: 'Balance:100 - 30K', min: 100, max: 30000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'rolezpayps-na', name: 'RolezPayPS-NA', range: 'Balance:1000 - 20K', min: 1000, max: 20000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'oppay-na', name: 'OPPAY-NA', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'gopay-na', name: 'GOPAY-NA', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'gopayps-nagad', name: 'GoPayPS-NAGAD', range: 'Balance:100 - 50K', min: 100, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+  { id: 'ttpay-nagad', name: 'TTPay-NAGAD', range: 'Balance:200 - 50K', min: 200, max: 50000, walletNo: '01616876603', method: DepositMethod.NAGAD },
+
+  // bKash (7 channels matching screenshot)
+  { id: 'oppay-bk', name: 'OPPAY-BK', range: 'Balance:300 - 30K', min: 300, max: 30000, walletNo: '01604209009', method: DepositMethod.BKASH },
+  { id: 'gopay-bk', name: 'GOPAY-BK', range: 'Balance:500 - 50K', min: 500, max: 50000, walletNo: '01604209009', method: DepositMethod.BKASH },
+  { id: 'rolezpayps-bk', name: 'RolezPayPS-BK', range: 'Balance:1000 - 20K', min: 1000, max: 20000, walletNo: '01604209009', method: DepositMethod.BKASH },
+  { id: 'onepay-psbk', name: 'ONEPAY-PSBK', range: 'Balance:300 - 30K', min: 300, max: 30000, walletNo: '01604209009', method: DepositMethod.BKASH },
+  { id: 'gopayps-bkash', name: 'GoPayPS-BKASH', range: 'Balance:500 - 50K', min: 500, max: 50000, walletNo: '01604209009', method: DepositMethod.BKASH },
+  { id: 'popopay-psbk', name: 'PopoPay-PSBK', range: 'Balance:300 - 25K', min: 300, max: 25000, walletNo: '01604209009', method: DepositMethod.BKASH },
+  { id: 'soarpay-psbk', name: 'SoarPay-PSBK', range: 'Balance:1000 - 10K', min: 1000, max: 10000, walletNo: '01604209009', method: DepositMethod.BKASH },
+
+  // USDT (2 channels matching screenshot)
+  { id: 'tronpay-usdt', name: 'TRONPAY-USDT', range: 'Balance:10 - 50K', min: 10, max: 50000, bonus: 'Bonus: 2%', bonusPct: 2, walletNo: 'TX9qK7mR2vP8wL4xN6zJ3cB5dF1yH9aS2e', method: DepositMethod.USDT },
+  { id: '66wallet-usdt', name: '66wallet-USDT', range: 'Balance:10 - 50K', min: 10, max: 50000, bonus: 'Bonus: 2%', bonusPct: 2, walletNo: 'TR8uW4nM9pQ2vX7kL5cB1zN6yF3jH8dE4a', method: DepositMethod.USDT },
 ];
 
 export const INITIAL_GAME_WALLETS: GameWalletItem[] = [
