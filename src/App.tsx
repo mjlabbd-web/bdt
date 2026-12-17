@@ -17,6 +17,7 @@ import { DepositPage } from './pages/DepositPage';
 import { GameStatisticsPage } from './pages/GameStatisticsPage';
 import { GiftPage } from './pages/GiftPage';
 import { HomePage } from './pages/HomePage';
+import { L7CrashPage } from './pages/L7CrashPage';
 import { LanguagePage } from './pages/LanguagePage';
 import { LiveChatPage } from './pages/LiveChatPage';
 import { NotificationPage } from './pages/NotificationPage';
@@ -38,6 +39,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/wingo" element={<WinGoPage />} />
+            <Route path="/l7crash" element={<L7CrashPage />} />
             <Route path="/activity" element={<ActivityPage />} />
             <Route path="/gift" element={<GiftPage />} />
             <Route path="/attendance" element={<AttendancePage />} />

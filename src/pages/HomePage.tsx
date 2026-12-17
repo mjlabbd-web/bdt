@@ -14,7 +14,7 @@ import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
 import { WinGoMode } from '../types/platform';
 
-type HomeCategory = 'all' | 'slots' | 'lottery' | 'sports' | 'casino' | 'pvc';
+type HomeCategory = 'all' | 'slots' | 'lottery' | 'sports' | 'casino' | 'crash';
 
 const HOME_BANNERS = [
   {
@@ -29,13 +29,15 @@ const HOME_BANNERS = [
   },
 ];
 
+const L7_CRASH_ICON_URL = '/assets/aistudio/file_0000000081cc8208969eed376b703239_b36c89b1.png';
+
 const CATEGORY_TABS: { id: HomeCategory; label: string; icon: string }[] = [
   { id: 'all', label: 'All', icon: '/assets/icons/cat_all.png' },
   { id: 'slots', label: 'Slots', icon: '/assets/icons/cat_slots.png' },
   { id: 'lottery', label: 'Lottery', icon: '/assets/icons/cat_lottery.png' },
   { id: 'sports', label: 'Sports', icon: '/assets/icons/cat_sports.png' },
   { id: 'casino', label: 'Casino', icon: '/assets/icons/cat_casino.png' },
-  { id: 'pvc', label: 'PVC', icon: '/assets/icons/cat_pvc.png' },
+  { id: 'crash', label: 'Crash', icon: L7_CRASH_ICON_URL },
 ];
 
 interface ExtraGameItem {
@@ -44,7 +46,7 @@ interface ExtraGameItem {
   provider: string;
   subtitle: string;
   image: string;
-  category: Exclude<HomeCategory, 'all' | 'lottery'>;
+  category: Exclude<HomeCategory, 'all' | 'lottery' | 'crash'>;
 }
 
 const SLOTS_GAMES: ExtraGameItem[] = [
@@ -70,13 +72,6 @@ const CASINO_GAMES: ExtraGameItem[] = [
   { id: 'dg-baccarat', title: 'BLOCKCHAIN BACCARAT', provider: 'DGCasino', subtitle: 'Provably Fair Live Baccarat', image: '/assets/games/casino_baccarat.png', category: 'casino' },
   { id: 'dg-three-face', title: 'BLOCKCHAIN THREE FACE', provider: 'DGCasino', subtitle: 'High-Card Three Face Duel', image: '/assets/games/casino_three_face.png', category: 'casino' },
   { id: 'dg-bull-fight', title: 'BLOCKCHIN BULL FIGHT', provider: 'DGCasino', subtitle: 'Fast Live Niu Niu Table', image: '/assets/games/casino_bull_fight.png', category: 'casino' },
-];
-
-const PVC_GAMES: ExtraGameItem[] = [
-  { id: 'pvc-7up7down', title: '7UP 7DOWN', provider: 'JILI', subtitle: 'Fast PvP Dice & Table', image: '/assets/games/slots_7up7down.png', category: 'pvc' },
-  { id: 'pvc-baccarat', title: 'BLOCKCHAIN BACCARAT', provider: 'PVC', subtitle: 'Card Table & Banker Duel', image: '/assets/games/casino_baccarat.png', category: 'pvc' },
-  { id: 'pvc-three-face', title: 'BLOCKCHAIN THREE FACE', provider: 'PVC', subtitle: '3-Card PvP Table Action', image: '/assets/games/casino_three_face.png', category: 'pvc' },
-  { id: 'pvc-bull-fight', title: 'BLOCKCHIN BULL FIGHT', provider: 'PVC', subtitle: 'Classic Bull Fight Table', image: '/assets/games/casino_bull_fight.png', category: 'pvc' },
 ];
 
 export const HomePage: React.FC = () => {
@@ -189,7 +184,7 @@ export const HomePage: React.FC = () => {
                     src={cat.icon}
                     alt={cat.label}
                     draggable={false}
-                    className={`w-8 h-8 object-contain rounded-lg transition-transform ${
+                    className={`w-8 h-8 object-cover rounded-lg transition-transform ${
                       active ? 'scale-105' : ''
                     }`}
                   />
@@ -291,9 +286,36 @@ export const HomePage: React.FC = () => {
         {(activeCategory === 'all' || activeCategory === 'casino') &&
           renderExtraCategory('DGCasino', CASINO_GAMES, `ALL ${CASINO_GAMES.length}`)}
 
-        {/* | PVC Section */}
-        {(activeCategory === 'all' || activeCategory === 'pvc') &&
-          renderExtraCategory('PVC', PVC_GAMES, `ALL ${PVC_GAMES.length}`)}
+        {/* | Crash (L7 Crash Aviator) Section */}
+        {(activeCategory === 'all' || activeCategory === 'crash') && (
+          <section className="pt-1 space-y-2.5">
+            <div className="flex items-center justify-between px-0.5">
+              <div className="flex items-center gap-2">
+                <span className="w-1 h-4 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                <h2 className="text-base font-extrabold text-white">Crash</h2>
+              </div>
+              <span className="rounded-md bg-[#0C1338] border border-[#1D2C73] px-2 py-0.5 text-[11px] font-bold text-slate-300">
+                ALL 1
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5">
+              <button
+                type="button"
+                onClick={() => navigate('/l7crash')}
+                aria-label="L7 Crash"
+                className="w-full rounded-xl overflow-hidden shadow-md active:scale-[0.97] transition-transform cursor-pointer bg-[#080D29] border border-[#22C55E]/35"
+              >
+                <img
+                  src={L7_CRASH_ICON_URL}
+                  alt="L7crash"
+                  draggable={false}
+                  className="w-full h-auto block select-none"
+                />
+              </button>
+            </div>
+          </section>
+        )}
 
         {/* Add to Desktop Pill */}
         <div className="pt-1 flex justify-center">
