@@ -419,11 +419,18 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
     })();
 
+    const userPoll = window.setInterval(() => {
+      if (userRef.current && document.visibilityState === 'visible') {
+        void refreshSessionUser();
+      }
+    }, 5000);
+
     return () => {
       if (es) es.close();
       if (supaCleanup) supaCleanup();
+      window.clearInterval(userPoll);
     };
-  }, [applyPublicPayload, applyServerUserSnapshot, showToast]);
+  }, [applyPublicPayload, applyServerUserSnapshot, refreshSessionUser, showToast]);
 
   const registerUser = useCallback(
     async (params: { phone: string; password: string; confirmPassword: string; inviteCode?: string }) => {

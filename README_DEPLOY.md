@@ -17,7 +17,12 @@ Set these in **AI Studio → Settings → Secrets** (or your host / Cloudflare W
 ## 3. Push to GitHub & Deploy to Workers.dev
 1. Click the **GitHub** button in AI Studio to push this repo to your GitHub account.
 2. In Cloudflare Dashboard → **Workers & Pages** → Connect your GitHub repository.
-   - Build command: `npm run build`
-   - Output directory: `dist`
-3. Add the secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSCODE`) under your Worker/Pages Environment Variables & Secrets.
-4. For the full-stack Express real-time backend (`server.ts`), deploy via any Node.js host (Cloud Run, Railway, Render, Fly.io) running `npm start`, or run Cloudflare Workers with a D1/Supabase-backed API adapter.
+   - `wrangler.toml` automatically runs `npx vite build`, bundles `worker.ts` for `/api/*`, and serves `./dist`!
+   - If your Worker name on Cloudflare is different from `bdt`, update `name = "..."` on line 1 of `wrangler.toml` to match.
+3. Add these under your Worker **Settings → Variables & Secrets**:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `ADMIN_PASSCODE`
+   - `SESSION_SECRET`
+4. Run `supabase_schema.sql` once in Supabase SQL Editor — User Panel and Admin Panel (`/#/admin`) will sync in real time immediately!

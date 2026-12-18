@@ -154,7 +154,7 @@ export const AdminPage: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
-  // Real-time SSE listener for admin refresh events
+  // Real-time SSE listener + lightweight live polling (ensures instant updates on both Node & Cloudflare Workers)
   useEffect(() => {
     if (!authenticated) return;
     const es = new EventSource('/api/stream');
@@ -164,7 +164,15 @@ export const AdminPage: React.FC = () => {
     es.addEventListener('user_updated', () => {
       void fetchOverview();
     });
-    return () => es.close();
+    const poll = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchOverview();
+      }
+    }, 5000);
+    return () => {
+      es.close();
+      window.clearInterval(poll);
+    };
   }, [authenticated, fetchOverview]);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
