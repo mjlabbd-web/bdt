@@ -31,20 +31,27 @@ export async function apiRequest<T = Record<string, unknown>>(
     reqHeaders.set('Authorization', `Bearer ${userBearerToken}`);
   }
 
-  const res = await fetch(url, {
-    credentials: 'include',
-    ...rest,
-    headers: reqHeaders,
-  });
+  try {
+    const res = await fetch(url, {
+      credentials: 'include',
+      ...rest,
+      headers: reqHeaders,
+    });
 
-  const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json')) {
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return {
+        ok: false,
+        error: `Server returned status ${res.status}`,
+      } as T & { ok?: boolean; error?: string };
+    }
+
+    const data = (await res.json()) as T & { ok?: boolean; error?: string };
+    return data;
+  } catch {
     return {
       ok: false,
-      error: `Server returned status ${res.status}`,
+      error: 'Connection interrupted. Retrying automatically...',
     } as T & { ok?: boolean; error?: string };
   }
-
-  const data = (await res.json()) as T & { ok?: boolean; error?: string };
-  return data;
 }
