@@ -59,8 +59,7 @@ export const AccountPage: React.FC = () => {
   const lastLogin = useMemo(() => formatLoginTimestamp(), []);
 
   const handleLogout = () => {
-    logoutUser();
-    navigate('/auth');
+    void logoutUser().then(() => navigate('/auth?tab=register', { replace: true }));
   };
 
   const copyId = () => {
@@ -84,14 +83,14 @@ export const AccountPage: React.FC = () => {
           </div>
           <h2 className="text-lg font-extrabold text-white">Sign in to your account</h2>
           <p className="text-xs text-slate-300 max-w-xs mx-auto">
-            Register with your phone number and password or enter the demo account.
+            Register with your phone number and password to access your account.
           </p>
           <button
             type="button"
-            onClick={() => navigate('/auth')}
+            onClick={() => navigate('/auth?tab=register')}
             className="px-8 py-3 rounded-full l7-cta-gradient text-white text-sm font-bold cursor-pointer"
           >
-            Login / Register
+            Register / Login
           </button>
         </div>
       </AppShell>

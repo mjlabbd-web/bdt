@@ -1,0 +1,15 @@
+name = "l7-lottery-app"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Configure these as Cloudflare Secrets (do NOT hardcode keys here):
+#   wrangler secret put SUPABASE_URL
+#   wrangler secret put SUPABASE_ANON_KEY
+#   wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   wrangler secret put ADMIN_PASSCODE
+#   wrangler secret put SESSION_SECRET

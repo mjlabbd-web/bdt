@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart2,
   ChevronDown,
@@ -22,6 +22,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
+import { crashAudio } from '../services/crashAudioService';
 import {
   CrashBetPanelState,
   CrashBetTabMode,
@@ -89,65 +90,44 @@ export const L7CrashPage: React.FC = () => {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const betsSectionRef = useRef<HTMLDivElement | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const soundRef = useRef(crashSoundEnabled);
   const prevMultRef = useRef<number>(1.0);
   const prevWaitRef = useRef<number>(100);
   const prevPhaseRef = useRef(crashPhase);
 
   useEffect(() => {
-    soundRef.current = crashSoundEnabled;
+    crashAudio.setEnabled(crashSoundEnabled);
   }, [crashSoundEnabled]);
 
-  // Mark page mounted/unmounted so background timer runs only while away
+  // Mark page mounted/unmounted so background timer runs only while away & music plays inside game
   useEffect(() => {
     setCrashPageMounted(true);
-    return () => setCrashPageMounted(false);
+    crashAudio.setMounted(true);
+
+    const handleUnlock = () => {
+      crashAudio.unlock();
+    };
+    window.addEventListener('pointerdown', handleUnlock, { passive: true });
+    window.addEventListener('keydown', handleUnlock, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', handleUnlock);
+      window.removeEventListener('keydown', handleUnlock);
+      crashAudio.setMounted(false);
+      setCrashPageMounted(false);
+    };
   }, [setCrashPageMounted]);
 
-  const playTone = useCallback(
-    (freq: number, duration: number, type: OscillatorType = 'sine', gainVal = 0.06) => {
-      if (!soundRef.current) return;
-      try {
-        const Ctx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtxRef.current) {
-          audioCtxRef.current = new Ctx();
-        }
-        const ctx = audioCtxRef.current;
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(gainVal, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      } catch {
-        // Ignore audio errors on restricted environments
-      }
-    },
-    []
-  );
-
-  // Play phase-change sound cues cleanly
+  // Play Spribe-style takeoff and crash sound cues on phase transitions
   useEffect(() => {
     if (prevPhaseRef.current !== crashPhase) {
       if (crashPhase === 'flying') {
-        playTone(340, 0.14, 'triangle', 0.05);
+        crashAudio.playTakeoff();
       } else if (crashPhase === 'crashed') {
-        playTone(170, 0.28, 'sawtooth', 0.06);
+        crashAudio.playCrash();
       }
       prevPhaseRef.current = crashPhase;
     }
-  }, [crashPhase, playTone]);
+  }, [crashPhase]);
 
   // 60fps Canvas Renderer synchronized directly with global persistent L7 Crash engine
   useEffect(() => {
@@ -374,6 +354,7 @@ export const L7CrashPage: React.FC = () => {
   }, [stepCrashEngine]);
 
   const handlePanelBetAction = (panelIdx: 1 | 2) => {
+    crashAudio.unlock();
     const res = placeCrashPanelBet(panelIdx);
     if (!res.ok) {
       if (res.needsDeposit) {
@@ -385,10 +366,9 @@ export const L7CrashPage: React.FC = () => {
     }
 
     if (res.action === 'cashout') {
-      playTone(660, 0.14, 'triangle', 0.08);
-      setTimeout(() => playTone(880, 0.18, 'triangle', 0.07), 80);
+      crashAudio.playCashout();
     } else if (res.action === 'bet') {
-      playTone(520, 0.1, 'sine', 0.05);
+      crashAudio.playBetPlace();
     }
   };
 

@@ -1,10 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createClient } from '@supabase/supabase-js';
 import {
-  continueAsDemoUser,
-  getInitialSessionUser,
-  loginWithPhone,
+  apiRequest,
+  setUserBearerToken,
+} from '../services/apiClient';
+import {
   logoutDemoSession,
-  registerWithPhone,
   updateDemoUserProfile,
 } from '../services/authService';
 import {
@@ -19,7 +20,11 @@ import {
   generateCrashPoint,
   generateRoundSimPlayers,
 } from '../services/crashService';
-import { INITIAL_GAME_WALLETS, INITIAL_TRANSACTIONS } from '../services/paymentService';
+import { INITIAL_GAME_WALLETS } from '../services/paymentService';
+import {
+  PublicSitePayload,
+  SiteSettings,
+} from '../types/admin';
 import {
   DemoBet,
   DemoUser,
@@ -27,7 +32,46 @@ import {
   TransactionRecord,
   TransactionStatus,
   TransactionType,
+  WinGoMode,
+  WinGoResult,
 } from '../types/platform';
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  siteName: 'LOTTERY7',
+  announcementText:
+    "Dear Valued Member, To make depositing easier and faster, we've upgraded our deposit channels · WinGo, K3, 5D Win, L7 Crash & L7 Super Ace are live.",
+  announcementTitle: 'Platform Announcement',
+  announcementDetail:
+    'Welcome to LOTTERY7! Enjoy live WinGo 30s/1m/3m/5m, L7 Crash, L7 Super Ace, and fast bKash/Nagad/USDT deposits & withdrawals.',
+  maintenanceMode: false,
+  maintenanceMessage: 'Platform is under scheduled maintenance. Please check back shortly.',
+  registrationEnabled: true,
+  depositsEnabled: true,
+  withdrawalsEnabled: true,
+  wingoEnabled: true,
+  crashEnabled: true,
+  superAceEnabled: true,
+  defaultInviteCode: '97971872597',
+  minDeposit: 100,
+  minWithdraw: 200,
+  banners: [
+    {
+      id: 'banner-1',
+      src: '/assets/banners/home_video_banner.png',
+      alt: 'L7 LOTTERY Make A Video Content And Get Exciting Rewards',
+      to: '/activity',
+      active: true,
+    },
+    {
+      id: 'banner-2',
+      src: '/assets/aistudio/IMG-20261216-WA0024_4a6a2808.jpg',
+      alt: 'L7 LOTTERY Welcome Banner',
+      to: '/promotion',
+      active: true,
+    },
+  ],
+  updatedAt: new Date().toISOString(),
+};
 
 interface ToastMessage {
   id: number;
@@ -49,6 +93,12 @@ export interface CrashEngineSnapshot {
 
 interface PlatformContextValue {
   user: DemoUser | null;
+  authReady: boolean;
+  impersonatedByAdmin: boolean;
+  siteSettings: SiteSettings;
+  recentServerWingoResults: Record<WinGoMode, WinGoResult[]>;
+  wingoOverridesActive: Record<WinGoMode, boolean>;
+  supabaseLiveConnected: boolean;
   balance: number;
   thirdPartyBalance: number;
   totalDepositAmount: number;
@@ -70,16 +120,29 @@ interface PlatformContextValue {
     password: string;
     confirmPassword: string;
     inviteCode?: string;
-  }) => { ok: boolean; error?: string };
-  loginUser: (params: { phone: string; password: string }) => { ok: boolean; error?: string };
-  enterAsDemo: () => void;
-  logoutUser: () => void;
+  }) => Promise<{ ok: boolean; error?: string }>;
+  loginUser: (params: { phone: string; password: string }) => Promise<{ ok: boolean; error?: string }>;
+  logoutUser: () => Promise<void>;
+  applyImpersonatedUser: (payload: {
+    user: DemoUser;
+    token: string;
+    transactions?: TransactionRecord[];
+    bets?: DemoBet[];
+  }) => void;
+  exitImpersonation: () => Promise<void>;
+  refreshSessionUser: () => Promise<void>;
   simulateDeposit: (amount: number, method: string, channel: string) => void;
   simulateWithdraw: (amount: number, method: string, account: string) => { ok: boolean; error?: string };
   placeDemoBet: (bet: Omit<DemoBet, 'id' | 'status' | 'payout'>) => { ok: boolean; error?: string };
   placeCrashBet: (amount: number, roundLabel: string) => { ok: boolean; error?: string };
   refundCrashBet: (amount: number, roundLabel: string) => void;
   settleCrashCashout: (payout: number, multiplier: number, roundLabel: string) => void;
+  placeSlotBet: (
+    amount: number,
+    gameName: string,
+    detail: string
+  ) => { ok: boolean; needsDeposit?: boolean; error?: string };
+  settleSlotWin: (payout: number, gameName: string, detail: string) => void;
   crashRoundNumber: number;
   crashPhase: CrashFlightPhase;
   crashHistory: number[];
@@ -117,16 +180,30 @@ interface PlatformContextValue {
 const PlatformContext = createContext<PlatformContextValue | null>(null);
 
 export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<DemoUser | null>(() => getInitialSessionUser());
-  const [balance, setBalance] = useState<number>(() => {
-    const saved = localStorage.getItem('a9pay_demo_balance');
-    return saved !== null ? Number(saved) : 0.58;
+  const [user, setUser] = useState<DemoUser | null>(null);
+  const [authReady, setAuthReady] = useState<boolean>(false);
+  const [impersonatedByAdmin, setImpersonatedByAdmin] = useState<boolean>(false);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
+  const [wingoOverridesActive, setWingoOverridesActive] = useState<Record<WinGoMode, boolean>>({
+    [WinGoMode.SEC_30]: false,
+    [WinGoMode.MIN_1]: false,
+    [WinGoMode.MIN_3]: false,
+    [WinGoMode.MIN_5]: false,
   });
-  const [totalDepositAmount, setTotalDepositAmount] = useState<number>(72516);
-  const [totalWithdrawAmount, setTotalWithdrawAmount] = useState<number>(57894);
+  const [recentServerWingoResults, setRecentServerWingoResults] = useState<Record<WinGoMode, WinGoResult[]>>({
+    [WinGoMode.SEC_30]: [],
+    [WinGoMode.MIN_1]: [],
+    [WinGoMode.MIN_3]: [],
+    [WinGoMode.MIN_5]: [],
+  });
+  const [supabaseLiveConnected, setSupabaseLiveConnected] = useState<boolean>(false);
+
+  const [balance, setBalance] = useState<number>(0);
+  const [totalDepositAmount, setTotalDepositAmount] = useState<number>(0);
+  const [totalWithdrawAmount, setTotalWithdrawAmount] = useState<number>(0);
   const [todayBonus, setTodayBonus] = useState<number>(0);
-  const [totalBonus, setTotalBonus] = useState<number>(14246.68);
-  const [transactions, setTransactions] = useState<TransactionRecord[]>(INITIAL_TRANSACTIONS);
+  const [totalBonus, setTotalBonus] = useState<number>(0);
+  const [transactions, setTransactions] = useState<TransactionRecord[]>([]);
   const [gameWallets, setGameWallets] = useState<GameWalletItem[]>(INITIAL_GAME_WALLETS);
   const [bets, setBets] = useState<DemoBet[]>([]);
   const betsRef = React.useRef<DemoBet[]>([]);
@@ -136,9 +213,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [boundBkash, setBoundBkash] = useState<string>('019****150');
   const [boundNagad, setBoundNagad] = useState<string>('013****589');
   const [boundUsdt, setBoundUsdt] = useState<string>('TQn9****8xLp');
-  const [hasDeposited, setHasDeposited] = useState<boolean>(() => {
-    return localStorage.getItem('l7_demo_has_deposited') === 'true';
-  });
+  const [hasDeposited, setHasDeposited] = useState<boolean>(false);
   const [language, setLanguage] = useState<'en' | 'bn'>('en');
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -146,20 +221,25 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const balanceRef = React.useRef<number>(balance);
   const hasDepositedRef = React.useRef<boolean>(hasDeposited);
   const userRef = React.useRef<DemoUser | null>(user);
+  const crashForcedTargetRef = React.useRef<number | null>(null);
+  const crashHardModeRef = React.useRef<boolean>(true);
+  const siteSettingsRef = React.useRef<SiteSettings>(siteSettings);
 
   useEffect(() => {
     balanceRef.current = balance;
-    localStorage.setItem('a9pay_demo_balance', balance.toFixed(2));
   }, [balance]);
 
   useEffect(() => {
     hasDepositedRef.current = hasDeposited;
-    localStorage.setItem('l7_demo_has_deposited', hasDeposited ? 'true' : 'false');
   }, [hasDeposited]);
 
   useEffect(() => {
     userRef.current = user;
   }, [user]);
+
+  useEffect(() => {
+    siteSettingsRef.current = siteSettings;
+  }, [siteSettings]);
 
   const showToast = useCallback((text: string, tone: 'success' | 'error' | 'info' = 'info') => {
     const id = Date.now() + Math.random();
@@ -169,43 +249,269 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }, 2600);
   }, []);
 
-  const registerUser = useCallback(
-    (params: { phone: string; password: string; confirmPassword: string; inviteCode?: string }) => {
-      const res = registerWithPhone(params);
+  const applyServerUserSnapshot = useCallback((u: DemoUser) => {
+    setUser(u);
+    userRef.current = u;
+    if (typeof u.balance === 'number') {
+      setBalance(Number(u.balance.toFixed(2)));
+      balanceRef.current = Number(u.balance.toFixed(2));
+    }
+    if (typeof u.totalDeposit === 'number') setTotalDepositAmount(u.totalDeposit);
+    if (typeof u.totalWithdraw === 'number') setTotalWithdrawAmount(u.totalWithdraw);
+    if (typeof u.hasDeposited === 'boolean') {
+      setHasDeposited(u.hasDeposited);
+      hasDepositedRef.current = u.hasDeposited;
+    }
+  }, []);
+
+  const applyPublicPayload = useCallback((payload: Partial<PublicSitePayload>) => {
+    if (payload.site) {
+      setSiteSettings(payload.site);
+      siteSettingsRef.current = payload.site;
+    }
+    if (payload.wingoOverridesActive) {
+      setWingoOverridesActive(payload.wingoOverridesActive);
+    }
+    if (payload.crashControl && typeof payload.crashControl.hardMode === 'boolean') {
+      crashHardModeRef.current = payload.crashControl.hardMode;
+    }
+    if (payload.recentResults) {
+      setRecentServerWingoResults(payload.recentResults);
+    }
+    if (typeof payload.supabaseEnabled === 'boolean') {
+      setSupabaseLiveConnected(payload.supabaseEnabled);
+    }
+  }, []);
+
+  const refreshSessionUser = useCallback(async () => {
+    try {
+      const res = await apiRequest<{
+        user: DemoUser | null;
+        impersonatedByAdmin?: boolean;
+        transactions?: TransactionRecord[];
+        bets?: DemoBet[];
+      }>('/api/auth/me', { authScope: 'user' });
       if (res.ok && res.user) {
-        setUser(res.user);
+        applyServerUserSnapshot(res.user);
+        setImpersonatedByAdmin(Boolean(res.impersonatedByAdmin));
+        if (Array.isArray(res.transactions)) setTransactions(res.transactions);
+        if (Array.isArray(res.bets)) {
+          setBets(res.bets);
+          betsRef.current = res.bets;
+        }
+      } else {
+        setUser(null);
+        userRef.current = null;
+        setImpersonatedByAdmin(false);
         setBalance(0);
         setHasDeposited(false);
-        showToast('Registration successful! Make a deposit first to unlock bonuses & betting.', 'success');
+        setTransactions([]);
+        setBets([]);
       }
-      return { ok: res.ok, error: res.error };
+    } catch {
+      // ignore transient network error
+    } finally {
+      setAuthReady(true);
+    }
+  }, [applyServerUserSnapshot]);
+
+  // Initial load: public site settings + active user session
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const siteRes = await apiRequest<PublicSitePayload>('/api/site', { authScope: 'none' });
+        if (active && siteRes.ok) applyPublicPayload(siteRes);
+      } catch {
+        // ignore
+      }
+      if (active) await refreshSessionUser();
+    })();
+    return () => {
+      active = false;
+    };
+  }, [applyPublicPayload, refreshSessionUser]);
+
+  // Real-time Server-Sent Events stream + optional direct Supabase Realtime
+  useEffect(() => {
+    let es: EventSource | null = null;
+    try {
+      es = new EventSource('/api/stream');
+      es.addEventListener('site', (ev) => {
+        try {
+          applyPublicPayload(JSON.parse((ev as MessageEvent).data));
+        } catch {
+          // ignore
+        }
+      });
+      es.addEventListener('user_updated', (ev) => {
+        try {
+          const data = JSON.parse((ev as MessageEvent).data) as { user?: DemoUser };
+          if (data.user && userRef.current?.id === data.user.id) {
+            applyServerUserSnapshot(data.user);
+            if (data.user.isBanned) {
+              showToast('Your account has been banned by admin.', 'error');
+            }
+          }
+        } catch {
+          // ignore
+        }
+      });
+      es.addEventListener('wingo_result', (ev) => {
+        try {
+          const data = JSON.parse((ev as MessageEvent).data) as {
+            mode: WinGoMode;
+            result: WinGoResult;
+          };
+          if (data.mode && data.result) {
+            setRecentServerWingoResults((prev) => ({
+              ...prev,
+              [data.mode]: [
+                data.result,
+                ...(prev[data.mode] || []).filter((r) => r.period !== data.result.period),
+              ].slice(0, 50),
+            }));
+          }
+        } catch {
+          // ignore
+        }
+      });
+    } catch {
+      // ignore SSE setup errors
+    }
+
+    let supaCleanup: (() => void) | null = null;
+    (async () => {
+      try {
+        const cfg = await apiRequest<{
+          supabaseUrl: string;
+          supabaseAnonKey: string;
+          realtimeMode: string;
+        }>('/api/config/public', { authScope: 'none' });
+        if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+          setSupabaseLiveConnected(true);
+          const supa = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+          const ch = supa
+            .channel('l7-public-realtime')
+            .on(
+              'postgres_changes',
+              { event: '*', schema: 'public', table: 'l7_platform_state' },
+              async () => {
+                const fresh = await apiRequest<PublicSitePayload>('/api/site', { authScope: 'none' });
+                if (fresh.ok) applyPublicPayload(fresh);
+              }
+            )
+            .on(
+              'postgres_changes',
+              { event: '*', schema: 'public', table: 'l7_wingo_results' },
+              async () => {
+                const fresh = await apiRequest<PublicSitePayload>('/api/site', { authScope: 'none' });
+                if (fresh.ok) applyPublicPayload(fresh);
+              }
+            )
+            .subscribe();
+          supaCleanup = () => {
+            supa.removeChannel(ch);
+          };
+        }
+      } catch {
+        // ignore if not configured
+      }
+    })();
+
+    return () => {
+      if (es) es.close();
+      if (supaCleanup) supaCleanup();
+    };
+  }, [applyPublicPayload, applyServerUserSnapshot, showToast]);
+
+  const registerUser = useCallback(
+    async (params: { phone: string; password: string; confirmPassword: string; inviteCode?: string }) => {
+      const res = await apiRequest<{ user?: DemoUser; token?: string }>('/api/auth/register', {
+        method: 'POST',
+        authScope: 'none',
+        body: JSON.stringify(params),
+      });
+      if (res.ok && res.user) {
+        if (res.token) setUserBearerToken(res.token);
+        applyServerUserSnapshot(res.user);
+        setTransactions([]);
+        setBets([]);
+        setImpersonatedByAdmin(false);
+        showToast('Registration successful! Make a deposit to start playing.', 'success');
+        return { ok: true };
+      }
+      return { ok: false, error: res.error || 'Registration failed' };
     },
-    [showToast]
+    [applyServerUserSnapshot, showToast]
   );
 
   const loginUser = useCallback(
-    (params: { phone: string; password: string }) => {
-      const res = loginWithPhone(params);
+    async (params: { phone: string; password: string }) => {
+      const res = await apiRequest<{
+        user?: DemoUser;
+        token?: string;
+        transactions?: TransactionRecord[];
+        bets?: DemoBet[];
+      }>('/api/auth/login', {
+        method: 'POST',
+        authScope: 'none',
+        body: JSON.stringify(params),
+      });
       if (res.ok && res.user) {
-        setUser(res.user);
+        if (res.token) setUserBearerToken(res.token);
+        applyServerUserSnapshot(res.user);
+        setTransactions(res.transactions || []);
+        setBets(res.bets || []);
+        betsRef.current = res.bets || [];
+        setImpersonatedByAdmin(false);
         showToast('Signed in successfully.', 'success');
+        return { ok: true };
       }
-      return { ok: res.ok, error: res.error };
+      return { ok: false, error: res.error || 'Login failed' };
     },
-    [showToast]
+    [applyServerUserSnapshot, showToast]
   );
 
-  const enterAsDemo = useCallback(() => {
-    const demo = continueAsDemoUser();
-    setUser(demo);
-    showToast('Entered A9Pay Demo Account.', 'info');
-  }, [showToast]);
-
-  const logoutUser = useCallback(() => {
+  const logoutUser = useCallback(async () => {
+    try {
+      await apiRequest('/api/auth/logout', { method: 'POST', authScope: 'user' });
+    } catch {
+      // ignore
+    }
+    setUserBearerToken(null);
     logoutDemoSession();
     setUser(null);
-    showToast('Logged out of demo session.', 'info');
+    userRef.current = null;
+    setImpersonatedByAdmin(false);
+    setBalance(0);
+    setHasDeposited(false);
+    setTransactions([]);
+    setBets([]);
+    showToast('Logged out.', 'info');
   }, [showToast]);
+
+  const applyImpersonatedUser = useCallback(
+    (payload: {
+      user: DemoUser;
+      token: string;
+      transactions?: TransactionRecord[];
+      bets?: DemoBet[];
+    }) => {
+      setUserBearerToken(payload.token);
+      applyServerUserSnapshot(payload.user);
+      setTransactions(payload.transactions || []);
+      setBets(payload.bets || []);
+      betsRef.current = payload.bets || [];
+      setImpersonatedByAdmin(true);
+      showToast(`Logged into ${payload.user.username} (ID: ${payload.user.id})`, 'info');
+    },
+    [applyServerUserSnapshot, showToast]
+  );
+
+  const exitImpersonation = useCallback(async () => {
+    await logoutUser();
+  }, [logoutUser]);
 
   const formatTxTimestamp = () => {
     const now = new Date();
@@ -227,10 +533,15 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const simulateDeposit = useCallback(
     (amount: number, method: string, channel: string) => {
+      if (!siteSettingsRef.current.depositsEnabled) {
+        showToast('Deposits are temporarily paused by admin.', 'error');
+        return;
+      }
       const received =
         method.toLowerCase().includes('usdt') ? Number((amount * 1.02).toFixed(2)) : undefined;
       const credited = received ?? amount;
       setHasDeposited(true);
+      hasDepositedRef.current = true;
       setBalance((prev) => Number((prev + credited).toFixed(2)));
       setTotalDepositAmount((prev) => prev + credited);
       setTransactions((prev) => [
@@ -243,22 +554,31 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           receivedAmount: received,
           status: TransactionStatus.COMPLETED,
           timestamp: formatTxTimestamp(),
-          note: `Simulated ${method} (${channel}) demo deposit`,
+          note: `${method} (${channel}) deposit`,
         },
         ...prev,
       ]);
-      showToast(`Demo deposit ৳${credited.toFixed(2)} added to wallet. Bonuses & betting unlocked!`, 'success');
+      showToast(`Deposit ৳${credited.toFixed(2)} added to wallet!`, 'success');
+      void apiRequest<{ user?: DemoUser }>('/api/wallet/deposit', {
+        method: 'POST',
+        body: JSON.stringify({ amount, method, channel }),
+      }).then((res) => {
+        if (res.ok && res.user) applyServerUserSnapshot(res.user);
+      });
     },
-    [showToast]
+    [applyServerUserSnapshot, showToast]
   );
 
   const simulateWithdraw = useCallback(
     (amount: number, method: string, account: string) => {
+      if (!siteSettingsRef.current.withdrawalsEnabled) {
+        return { ok: false, error: 'Withdrawals are temporarily paused by admin.' };
+      }
       if (amount <= 0 || Number.isNaN(amount)) {
         return { ok: false, error: 'Enter a valid withdrawal amount.' };
       }
       if (amount > balance) {
-        return { ok: false, error: 'Insufficient withdrawable demo balance. Add funds via Deposit first.' };
+        return { ok: false, error: 'Insufficient withdrawable balance. Add funds via Deposit first.' };
       }
       setBalance((prev) => Number((prev - amount).toFixed(2)));
       setTotalWithdrawAmount((prev) => prev + amount);
@@ -269,21 +589,33 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           method,
           channel: account,
           amount,
-          status: TransactionStatus.COMPLETED,
+          status: TransactionStatus.PENDING,
           timestamp: formatTxTimestamp(),
-          note: `Simulated ${method} withdrawal to ${account}`,
+          note: `${method} withdrawal to ${account}`,
           remark: '',
         },
         ...prev,
       ]);
-      showToast(`Simulated withdrawal ৳${amount.toFixed(2)} submitted.`, 'success');
+      showToast(`Withdrawal ৳${amount.toFixed(2)} submitted for approval.`, 'success');
+      void apiRequest<{ user?: DemoUser }>('/api/wallet/withdraw', {
+        method: 'POST',
+        body: JSON.stringify({ amount, method, account }),
+      }).then((res) => {
+        if (res.ok && res.user) applyServerUserSnapshot(res.user);
+      });
       return { ok: true };
     },
-    [balance, showToast]
+    [applyServerUserSnapshot, balance, showToast]
   );
 
   const placeDemoBet = useCallback(
     (bet: Omit<DemoBet, 'id' | 'status' | 'payout'>) => {
+      if (!siteSettingsRef.current.wingoEnabled) {
+        return { ok: false, error: 'WinGo is temporarily paused by admin.' };
+      }
+      if (user?.isBanned) {
+        return { ok: false, error: 'Your account is banned.' };
+      }
       if (!hasDeposited) {
         return {
           ok: false,
@@ -291,7 +623,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         };
       }
       if (bet.amount > balance) {
-        return { ok: false, error: 'Insufficient demo wallet balance. Use Deposit to add demo funds.' };
+        return { ok: false, error: 'Insufficient wallet balance. Use Deposit to add funds.' };
       }
       setBalance((prev) => Number((prev - bet.amount).toFixed(2)));
       if (user) {
@@ -323,14 +655,20 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           method: `WinGo ${bet.mode}`,
           amount: bet.amount,
           status: TransactionStatus.COMPLETED,
-          timestamp: 'Just now',
-          note: `Demo entry on ${bet.selection} (x${bet.multiplier})`,
+          timestamp: formattedTs,
+          note: `Entry on ${bet.selection} (x${bet.multiplier})`,
         },
         ...prev,
       ]);
+      void apiRequest<{ user?: DemoUser }>('/api/bets/wingo', {
+        method: 'POST',
+        body: JSON.stringify(bet),
+      }).then((res) => {
+        if (res.ok && res.user) applyServerUserSnapshot(res.user);
+      });
       return { ok: true };
     },
-    [balance, hasDeposited, user]
+    [applyServerUserSnapshot, balance, hasDeposited, user]
   );
 
   const placeCrashBet = useCallback(
@@ -368,6 +706,10 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         },
         ...prev,
       ]);
+      void apiRequest('/api/bets/sync-tx', {
+        method: 'POST',
+        body: JSON.stringify({ kind: 'bet', amount, method: 'L7 Crash', note: `L7 Crash bet on ${roundLabel}` }),
+      });
       return { ok: true };
     },
     []
@@ -390,6 +732,10 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       },
       ...prev,
     ]);
+    void apiRequest('/api/bets/sync-tx', {
+      method: 'POST',
+      body: JSON.stringify({ kind: 'refund', amount, method: 'L7 Crash Refund', note: `Cancelled (${roundLabel})` }),
+    });
   }, []);
 
   const settleCrashCashout = useCallback((payout: number, multiplier: number, roundLabel: string) => {
@@ -410,6 +756,91 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       },
       ...prev,
     ]);
+    void apiRequest('/api/bets/sync-tx', {
+      method: 'POST',
+      body: JSON.stringify({
+        kind: 'win',
+        amount: rounded,
+        method: 'L7 Crash',
+        note: `Cashout at ${multiplier.toFixed(2)}x (${roundLabel})`,
+      }),
+    });
+  }, []);
+
+  const placeSlotBet = useCallback((amount: number, gameName: string, detail: string) => {
+    if (!siteSettingsRef.current.superAceEnabled) {
+      return { ok: false, error: 'L7 Super Ace is temporarily paused by admin.' };
+    }
+    if (userRef.current?.isBanned) {
+      return { ok: false, error: 'Your account is banned.' };
+    }
+    if (!hasDepositedRef.current) {
+      return {
+        ok: false,
+        needsDeposit: true,
+        error: 'Please make a deposit first before playing.',
+      };
+    }
+    if (amount <= 0 || Number.isNaN(amount)) {
+      return { ok: false, error: 'Invalid bet amount.' };
+    }
+    if (amount > balanceRef.current) {
+      return {
+        ok: false,
+        needsDeposit: true,
+        error: 'Insufficient balance. Deposit funds first.',
+      };
+    }
+    const nextBal = Number((balanceRef.current - amount).toFixed(2));
+    balanceRef.current = nextBal;
+    setBalance(nextBal);
+    if (userRef.current) {
+      const nextUser = { ...userRef.current, exp: userRef.current.exp + Math.max(1, Math.round(amount * 10)) };
+      userRef.current = nextUser;
+      setUser(nextUser);
+      updateDemoUserProfile(nextUser);
+    }
+    setTransactions((prev) => [
+      {
+        id: `SLT-${Math.floor(100000 + Math.random() * 899999)}`,
+        type: TransactionType.BET,
+        method: gameName,
+        amount: Number(amount.toFixed(2)),
+        status: TransactionStatus.COMPLETED,
+        timestamp: formatTxTimestamp(),
+        note: detail,
+      },
+      ...prev,
+    ]);
+    void apiRequest('/api/bets/sync-tx', {
+      method: 'POST',
+      body: JSON.stringify({ kind: 'bet', amount, method: gameName, note: detail }),
+    });
+    return { ok: true };
+  }, []);
+
+  const settleSlotWin = useCallback((payout: number, gameName: string, detail: string) => {
+    if (payout <= 0 || Number.isNaN(payout)) return;
+    const rounded = Number(payout.toFixed(2));
+    const nextBal = Number((balanceRef.current + rounded).toFixed(2));
+    balanceRef.current = nextBal;
+    setBalance(nextBal);
+    setTransactions((prev) => [
+      {
+        id: `SLW-${Math.floor(100000 + Math.random() * 899999)}`,
+        type: TransactionType.WIN,
+        method: gameName,
+        amount: rounded,
+        status: TransactionStatus.COMPLETED,
+        timestamp: formatTxTimestamp(),
+        note: detail,
+      },
+      ...prev,
+    ]);
+    void apiRequest('/api/bets/sync-tx', {
+      method: 'POST',
+      body: JSON.stringify({ kind: 'win', amount: rounded, method: gameName, note: detail }),
+    });
   }, []);
 
   // --- Global Persistent L7 Crash Engine ---
@@ -602,17 +1033,34 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           rt.phase = 'flying';
           rt.phaseStart = now;
           rt.flightStart = now;
-          rt.crashTarget = generateCrashPoint({
-            hasActiveBet: activePanels.length > 0,
-            totalStake,
-            recentWinStreak: rt.recentWinStreak,
-            autoCashoutTargets,
-            lastCrashPoint: rt.lastCrashPoint,
-          });
+          const forcedCrash = crashForcedTargetRef.current;
+          crashForcedTargetRef.current = null;
+          rt.crashTarget =
+            forcedCrash && forcedCrash >= 1.0
+              ? forcedCrash
+              : generateCrashPoint({
+                  hasActiveBet: activePanels.length > 0,
+                  totalStake,
+                  recentWinStreak: rt.recentWinStreak,
+                  autoCashoutTargets,
+                  lastCrashPoint: rt.lastCrashPoint,
+                });
           rt.multiplier = 1.0;
 
           syncCrashPanelsToState();
           setCrashPhase('flying');
+          // Pre-fetch next round override from admin control for upcoming flight
+          void apiRequest<{ forcedCrashPoint: number | null; hardMode?: boolean }>(
+            '/api/crash/next-target',
+            { method: 'POST', authScope: 'none' }
+          ).then((res) => {
+            if (res.ok && res.forcedCrashPoint) {
+              crashForcedTargetRef.current = res.forcedCrashPoint;
+            }
+            if (res.ok && typeof res.hardMode === 'boolean') {
+              crashHardModeRef.current = res.hardMode;
+            }
+          });
         }
       } else if (rt.phase === 'flying') {
         const flySec = Math.max(0, (now - rt.flightStart) / 1000);
@@ -949,8 +1397,9 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 
   const refreshBalance = useCallback(() => {
-    showToast('Wallet balance refreshed (Demo).', 'info');
-  }, [showToast]);
+    void refreshSessionUser();
+    showToast('Wallet balance synced.', 'info');
+  }, [refreshSessionUser, showToast]);
 
   const thirdPartyBalance = gameWallets.reduce((acc, item) => acc + item.balance, 0);
 
@@ -958,6 +1407,12 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     <PlatformContext.Provider
       value={{
         user,
+        authReady,
+        impersonatedByAdmin,
+        siteSettings,
+        recentServerWingoResults,
+        wingoOverridesActive,
+        supabaseLiveConnected,
         balance,
         thirdPartyBalance,
         totalDepositAmount,
@@ -976,14 +1431,18 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         showToast,
         registerUser,
         loginUser,
-        enterAsDemo,
         logoutUser,
+        applyImpersonatedUser,
+        exitImpersonation,
+        refreshSessionUser,
         simulateDeposit,
         simulateWithdraw,
         placeDemoBet,
         placeCrashBet,
         refundCrashBet,
         settleCrashCashout,
+        placeSlotBet,
+        settleSlotWin,
         crashRoundNumber,
         crashPhase,
         crashHistory,

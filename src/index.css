@@ -190,3 +190,90 @@
   transform: scale(0.94);
 }
 
+/* L7 Super Ace true vertical reel spinning & cascade physics */
+@keyframes saReelLoop {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes saReelBounceStop {
+  0% {
+    transform: translate3d(0, -24px, 0);
+  }
+  60% {
+    transform: translate3d(0, 7px, 0);
+  }
+  85% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes saCascadeDrop {
+  0% {
+    transform: translate3d(0, -34px, 0);
+    opacity: 0.55;
+  }
+  70% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes saGoldToWildFlip {
+  0% {
+    transform: scale(0.85) rotateY(0deg);
+  }
+  50% {
+    transform: scale(1.12) rotateY(180deg);
+  }
+  100% {
+    transform: scale(1) rotateY(360deg);
+  }
+}
+
+@keyframes saComboPop {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.sa-reel-spinning {
+  animation: saReelLoop 0.22s linear infinite;
+  will-change: transform;
+}
+
+.sa-reel-stopped {
+  animation: saReelBounceStop 0.24s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+.sa-card-drop {
+  animation: saCascadeDrop 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+}
+
+.sa-gold-flip {
+  animation: saGoldToWildFlip 0.48s ease-out forwards;
+}
+
+.sa-combo-pop {
+  animation: saComboPop 0.32s cubic-bezier(0.18, 1.3, 0.35, 1) forwards;
+}

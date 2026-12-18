@@ -39,6 +39,14 @@ export interface DemoUser {
   inviteCode: string;
   createdAt: string;
   isGuest?: boolean;
+  referredBy?: string | null;
+  balance?: number;
+  totalDeposit?: number;
+  totalWithdraw?: number;
+  hasDeposited?: boolean;
+  isBanned?: boolean;
+  banReason?: string | null;
+  lastLoginAt?: string | null;
 }
 
 export interface WinGoResult {

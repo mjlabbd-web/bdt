@@ -76,22 +76,34 @@ const CASINO_GAMES: ExtraGameItem[] = [
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const { hasDeposited, showToast } = usePlatform();
+  const { hasDeposited, siteSettings, showToast } = usePlatform();
 
   const [activeCategory, setActiveCategory] = useState<HomeCategory>('all');
   const [bannerIndex, setBannerIndex] = useState(0);
   const [selectedGame, setSelectedGame] = useState<ExtraGameItem | null>(null);
 
+  const liveBanners = siteSettings.banners.filter((b) => b.active && b.src);
+  const bannersToRender = liveBanners.length > 0 ? liveBanners : HOME_BANNERS;
+
   useEffect(() => {
+    setBannerIndex((prev) => (prev >= bannersToRender.length ? 0 : prev));
+  }, [bannersToRender.length]);
+
+  useEffect(() => {
+    if (bannersToRender.length <= 1) return;
     const timer = window.setInterval(() => {
-      setBannerIndex((prev) => (prev + 1) % HOME_BANNERS.length);
+      setBannerIndex((prev) => (prev + 1) % bannersToRender.length);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [bannersToRender.length]);
 
-  const currentBanner = HOME_BANNERS[bannerIndex];
+  const currentBanner = bannersToRender[bannerIndex % bannersToRender.length] || HOME_BANNERS[0];
 
   const handleExtraGameClick = (game: ExtraGameItem) => {
+    if (game.id === 'super-ace') {
+      navigate('/super-ace');
+      return;
+    }
     setSelectedGame(game);
   };
 
@@ -151,9 +163,9 @@ export const HomePage: React.FC = () => {
             </button>
 
             <div className="absolute bottom-2 left-3 flex items-center gap-1.5">
-              {HOME_BANNERS.map((b, idx) => (
+              {bannersToRender.map((b, idx) => (
                 <button
-                  key={b.src}
+                  key={b.src + idx}
                   type="button"
                   onClick={() => setBannerIndex(idx)}
                   aria-label={`Show banner ${idx + 1}`}

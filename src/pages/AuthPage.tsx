@@ -1,42 +1,78 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Phone, Ticket } from 'lucide-react';
 import { BrandLogo } from '../components/BrandIllustrations';
 import { usePlatform } from '../context/PlatformContext';
 
+function readInviteFromUrl(searchParams: URLSearchParams): string {
+  const fromHash = searchParams.get('invite') || searchParams.get('ref') || searchParams.get('code');
+  if (fromHash) return fromHash.trim();
+  if (typeof window !== 'undefined' && window.location.search) {
+    const outer = new URLSearchParams(window.location.search);
+    const fromOuter = outer.get('invite') || outer.get('ref') || outer.get('code');
+    if (fromOuter) return fromOuter.trim();
+  }
+  return '';
+}
+
 export const AuthPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { registerUser, loginUser, enterAsDemo } = usePlatform();
+  const { registerUser, loginUser, siteSettings, user } = usePlatform();
 
-  const [tab, setTab] = useState<'register' | 'login'>('register');
+  const initialTab = searchParams.get('tab') === 'login' ? 'login' : 'register';
+  const [tab, setTab] = useState<'register' | 'login'>(initialTab);
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [inviteCode, setInviteCode] = useState(searchParams.get('invite') || '97971872597');
+  const [inviteCode, setInviteCode] = useState(
+    () => readInviteFromUrl(searchParams) || siteSettings.defaultInviteCode || '97971872597'
+  );
   const [showPass, setShowPass] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    const detected = readInviteFromUrl(searchParams);
+    if (detected) {
+      setInviteCode(detected);
+      setTab('register');
+    } else if (!inviteCode && siteSettings.defaultInviteCode) {
+      setInviteCode(siteSettings.defaultInviteCode);
+    }
+  }, [searchParams, siteSettings.defaultInviteCode]);
+
+  useEffect(() => {
+    if (user && !user.isBanned) {
+      navigate('/', { replace: true });
+    }
+  }, [user, navigate]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSubmitting(true);
 
-    if (tab === 'register') {
-      const res = registerUser({ phone, password, confirmPassword, inviteCode });
-      if (!res.ok) {
-        setError(res.error || 'Registration failed');
+    try {
+      if (tab === 'register') {
+        const res = await registerUser({ phone, password, confirmPassword, inviteCode });
+        if (!res.ok) {
+          setError(res.error || 'Registration failed');
+          return;
+        }
+        navigate('/', { replace: true });
         return;
       }
-      navigate('/');
-      return;
-    }
 
-    const res = loginUser({ phone, password });
-    if (!res.ok) {
-      setError(res.error || 'Login failed');
-      return;
+      const res = await loginUser({ phone, password });
+      if (!res.ok) {
+        setError(res.error || 'Login failed');
+        return;
+      }
+      navigate('/', { replace: true });
+    } finally {
+      setSubmitting(false);
     }
-    navigate('/');
   };
 
   return (
@@ -45,7 +81,7 @@ export const AuthPage: React.FC = () => {
       <div className="l7-hero-wave pt-8 pb-12 px-4 flex flex-col items-center text-center text-white rounded-b-[32px] shadow-md">
         <BrandLogo variant="white" size="lg" />
         <p className="text-xs font-medium text-white/90 mt-2">
-          LOTTERY7 · Demo Account Access
+          {siteSettings.siteName} · {tab === 'register' ? 'Create Your Account' : 'Member Sign In'}
         </p>
       </div>
 
@@ -79,6 +115,12 @@ export const AuthPage: React.FC = () => {
               Login
             </button>
           </div>
+
+          {tab === 'register' && !siteSettings.registrationEnabled && (
+            <div className="rounded-xl bg-amber-950/60 border border-amber-500/40 px-3 py-2 text-xs font-semibold text-amber-200">
+              Registration is temporarily paused by administrator.
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Phone Number */}
@@ -165,22 +207,50 @@ export const AuthPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-full l7-cta-gradient text-white text-sm font-extrabold shadow-md active:scale-[0.99] transition-transform cursor-pointer"
+              disabled={submitting || (tab === 'register' && !siteSettings.registrationEnabled)}
+              className="w-full py-3 rounded-full l7-cta-gradient text-white text-sm font-extrabold shadow-md active:scale-[0.99] transition-transform cursor-pointer disabled:opacity-50"
             >
-              {tab === 'register' ? 'Register Now' : 'Login'}
+              {submitting
+                ? tab === 'register'
+                  ? 'Creating Account...'
+                  : 'Signing In...'
+                : tab === 'register'
+                  ? 'Register Now'
+                  : 'Login'}
             </button>
           </form>
 
-          <button
-            type="button"
-            onClick={() => {
-              enterAsDemo();
-              navigate('/');
-            }}
-            className="w-full py-2.5 rounded-full border border-[#38BDF8]/50 text-[#60C5FF] text-xs font-bold hover:bg-white/5 transition-colors cursor-pointer"
-          >
-            Continue with Demo Account
-          </button>
+          <p className="text-center text-xs text-slate-400">
+            {tab === 'register' ? (
+              <>
+                Already have an account?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab('login');
+                    setError(null);
+                  }}
+                  className="text-[#38BDF8] font-bold hover:underline cursor-pointer"
+                >
+                  Login here
+                </button>
+              </>
+            ) : (
+              <>
+                New member?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab('register');
+                    setError(null);
+                  }}
+                  className="text-[#38BDF8] font-bold hover:underline cursor-pointer"
+                >
+                  Register now
+                </button>
+              </>
+            )}
+          </p>
         </div>
       </div>
     </div>

@@ -5,9 +5,13 @@ import { ModalSheet } from '../components/ModalSheet';
 import { usePlatform } from '../context/PlatformContext';
 
 export const PromotionPage: React.FC = () => {
-  const { user, showToast } = usePlatform();
-  const inviteCode = user?.inviteCode || '97971872597';
-  const inviteUrl = `https://lottery7.demo/#/auth?invite=${inviteCode}`;
+  const { user, siteSettings, showToast } = usePlatform();
+  const inviteCode = user?.inviteCode || siteSettings.defaultInviteCode || '97971872597';
+  const origin =
+    typeof window !== 'undefined' && window.location.origin
+      ? window.location.origin
+      : 'https://lottery7.site';
+  const inviteUrl = `${origin}/#/auth?tab=register&invite=${encodeURIComponent(inviteCode)}`;
 
   const [activeSheet, setActiveSheet] = useState<
     null | 'invite' | 'partner' | 'subordinate' | 'commission'

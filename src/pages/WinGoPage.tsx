@@ -7,6 +7,7 @@ import { ModalSheet } from '../components/ModalSheet';
 import { WinGoBottomTabs } from '../components/WinGoBottomTabs';
 import { WinGoResultPopup } from '../components/WinGoResultPopup';
 import { usePlatform } from '../context/PlatformContext';
+import { apiRequest } from '../services/apiClient';
 import {
   createInitialHistory,
   evaluateSelectionWin,
@@ -37,6 +38,7 @@ export const WinGoPage: React.FC = () => {
     balance,
     bets,
     hasDeposited,
+    recentServerWingoResults,
     placeDemoBet,
     settleBetsForPeriod,
     refreshBalance,
@@ -96,6 +98,20 @@ export const WinGoPage: React.FC = () => {
     setPeriodId(pid);
   }, [mode]);
 
+  // Merge authoritative real-time results broadcast from Admin/Server
+  useEffect(() => {
+    const serverList = recentServerWingoResults[mode];
+    if (!serverList || serverList.length === 0) return;
+    setHistoryByMode((prev) => {
+      const existing = prev[mode] || [];
+      const seen = new Set(serverList.map((r) => r.period));
+      const merged = [...serverList, ...existing.filter((r) => !seen.has(r.period))]
+        .sort((a, b) => b.period.localeCompare(a.period))
+        .slice(0, 50);
+      return { ...prev, [mode]: merged };
+    });
+  }, [mode, recentServerWingoResults]);
+
   useEffect(() => {
     const timer = setInterval(() => {
       const nextRem = getRemainingSeconds(mode);
@@ -107,25 +123,39 @@ export const WinGoPage: React.FC = () => {
         periodRef.current = nextPeriod;
         setPeriodId(nextPeriod);
 
-        const result = simulateDrawResult(finishedPeriod);
-        setHistoryByMode((prev) => ({
-          ...prev,
-          [mode]: [result, ...prev[mode]].slice(0, 50),
-        }));
+        // Fetch authoritative server result (respects Admin Panel WinGo number manipulation globally!)
+        void apiRequest<{ result?: WinGoResult }>(
+          `/api/wingo/result?mode=${encodeURIComponent(mode)}&period=${encodeURIComponent(finishedPeriod)}`,
+          { authScope: 'none' }
+        )
+          .then((res) => {
+            const result = res.ok && res.result ? res.result : simulateDrawResult(finishedPeriod);
+            setHistoryByMode((prev) => ({
+              ...prev,
+              [mode]: [result, ...prev[mode].filter((r) => r.period !== result.period)].slice(0, 50),
+            }));
 
-        const settlement = settleBetsForPeriod(finishedPeriod, (bet) => {
-          const mult = evaluateSelectionWin(bet.selection, result);
-          return mult > 0 ? Number((bet.amount * mult).toFixed(2)) : 0;
-        });
-        if (settlement.hadBets) {
-          setResultPopup({
-            open: true,
-            won: settlement.won,
-            payout: settlement.totalPayout,
-            staked: settlement.totalStaked,
-            result,
+            const settlement = settleBetsForPeriod(finishedPeriod, (bet) => {
+              const mult = evaluateSelectionWin(bet.selection, result);
+              return mult > 0 ? Number((bet.amount * mult).toFixed(2)) : 0;
+            });
+            if (settlement.hadBets) {
+              setResultPopup({
+                open: true,
+                won: settlement.won,
+                payout: settlement.totalPayout,
+                staked: settlement.totalStaked,
+                result,
+              });
+            }
+          })
+          .catch(() => {
+            const fallback = simulateDrawResult(finishedPeriod);
+            setHistoryByMode((prev) => ({
+              ...prev,
+              [mode]: [fallback, ...prev[mode].filter((r) => r.period !== fallback.period)].slice(0, 50),
+            }));
           });
-        }
       }
     }, 1000);
 
